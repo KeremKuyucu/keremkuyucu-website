@@ -13,8 +13,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
-    const category = getCategoryBySlug(slug);
-    if (!category) return { title: "Proje Bulunamadı" };
+    const category = getCategoryBySlug(slug, "en");
+    if (!category) return { title: "Project Not Found" };
 
     return {
         title: `${category.info.name} - Kerem Kuyucu`,
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             description: category.info.description,
             url: `https://keremkk.com.tr/projects/${slug}`,
             siteName: "Kerem Kuyucu",
-            locale: "tr_TR",
+            locale: "en_US",
             type: "website",
         },
     };
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectDetailPage({ params }: PageProps) {
     const { slug } = await params;
-    const category = getCategoryBySlug(slug);
+    const category = getCategoryBySlug(slug, "en");
 
     if (!category) {
         notFound();
@@ -43,6 +43,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             categoryKey={category.key}
             categoryInfo={category.info}
             projects={category.projects}
+            lang="en"
         />
     );
 }

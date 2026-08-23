@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import HeroSection from "@/app/components/home/HeroSection";
@@ -25,10 +25,10 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative overflow-x-hidden min-h-screen">
+    <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 overflow-x-hidden">
       <Navbar />
-      <HeroSection />
-      <TechStackSection />
+      <HeroSection lang="en" />
+      <TechStackSection lang="en" />
       <FooterComponent />
     </main>
   );

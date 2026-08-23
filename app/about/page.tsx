@@ -1,12 +1,12 @@
 "use client";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import AboutHero from "@/app/components/about/AboutHero";
 import EducationSkills from "@/app/components/about/EducationSkills";
 import CertificatesSection from "@/app/components/about/CertificatesSection";
 
-export default function Hakkimda() {
+export default function AboutPage() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -25,13 +25,13 @@ export default function Hakkimda() {
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 overflow-x-hidden">
       <Navbar />
-      <AboutHero />
+      <AboutHero lang="en" />
 
       {/* Main Content Grid */}
       <section className="py-20 px-6 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-12">
-          <EducationSkills />
-          <CertificatesSection />
+          <EducationSkills lang="en" />
+          <CertificatesSection lang="en" />
         </div>
       </section>
 
