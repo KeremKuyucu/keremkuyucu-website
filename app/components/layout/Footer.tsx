@@ -202,7 +202,7 @@ const FooterComponent: React.FC = () => {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/KeremKuyucu/keremkk-website"
+              href="https://github.com/KeremKuyucu/keremkuyucu-website"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-1.5 text-xs font-medium text-gray-400 dark:text-gray-500 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"

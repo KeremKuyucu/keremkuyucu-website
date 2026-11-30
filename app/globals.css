@@ -6,7 +6,7 @@
 
 :root {
   --transition-standard: 0.4s ease-out;
-  --background: #ededed;
+  --background: #f9fafb;
   --foreground: #171717;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -82,14 +82,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Richer dark background instead of pitch black */
-    --background: #0B0E14;
-    --foreground: #F8FAFC;
-  }
 }
 
 @media screen and (max-width: 640px) {
@@ -283,8 +275,8 @@ html {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: #0B0E14;
+  --foreground: #F8FAFC;
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);

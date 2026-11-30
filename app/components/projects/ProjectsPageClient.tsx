@@ -11,7 +11,7 @@ interface ProjectsPageClientProps {
 
 const ProjectsPageClient: React.FC<ProjectsPageClientProps> = ({ lang = "en" }) => {
   return (
-    <main className="min-h-screen overflow-x-hidden relative">
+    <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 overflow-x-hidden relative">
       <Navbar />
 
       {/* Hyperspeed background */}
@@ -20,16 +20,10 @@ const ProjectsPageClient: React.FC<ProjectsPageClientProps> = ({ lang = "en" }) 
           <ProjectsSection lang={lang} />
         </div>
         {/* Smooth fade to footer */}
-        <div
-          className="absolute bottom-0 left-0 w-full h-48 z-20 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to bottom, transparent, var(--background))",
-          }}
-        />
+        <div className="absolute bottom-0 left-0 w-full h-48 z-20 pointer-events-none bg-gradient-to-b from-transparent to-gray-50 dark:to-black" />
       </div>
 
-      <div className="relative z-20 bg-[var(--background)] flex flex-col">
+      <div className="relative z-20 bg-gray-50 dark:bg-black transition-colors duration-300 flex flex-col">
         <FooterComponent />
       </div>
     </main>

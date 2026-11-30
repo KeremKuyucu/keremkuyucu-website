@@ -152,7 +152,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
     const closeLabel = lang === "tr" ? "Kapat" : "Close";
 
     return (
-        <main className="min-h-screen bg-transparent overflow-x-hidden relative">
+        <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 overflow-x-hidden relative">
             {/* Page-wide background orbs */}
             <div className="fixed inset-0 pointer-events-none z-0">
                 <div
@@ -294,7 +294,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                                                     <img
                                                         src={resolvedSrc}
                                                         alt={project.altText}
-                                                        className="w-full h-auto max-h-[420px] object-contain rounded-xl border border-gray-200/80 dark:border-white/10 shadow-2xl shadow-black/15 dark:shadow-black/50 bg-gray-950/90 transition-transform duration-300 ease-out group-hover/img:scale-[1.015]"
+                                                        className="w-full h-auto max-h-[420px] object-contain rounded-xl border border-gray-200/80 dark:border-white/10 shadow-2xl shadow-black/15 dark:shadow-black/50 bg-gray-100 dark:bg-gray-950/90 transition-transform duration-300 ease-out group-hover/img:scale-[1.015]"
                                                         onError={() =>
                                                             setImageErrors((prev) => ({ ...prev, [index]: true }))
                                                         }

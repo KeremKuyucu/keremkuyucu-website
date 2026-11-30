@@ -85,7 +85,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
         {
             imageUrl: "/imgs/projects/geogame.png",
             altText: "GeoGame",
-            title: "GeoGame - Flutter Version",
+            title: "GeoGame",
             description: "Cross-platform geography educational game offering rich animations, stateful gameplay, and leaderboard integration.",
             longDescription: "GeoGame is a cross-platform educational game that tests and improves geography knowledge through interactive game modes including capitals, flags, distance estimation, and continent-based levels. Available on Android, Windows, and Web with English and Turkish support. Utilizes Supabase for leaderboards and user profile management as part of an open-source ecosystem.",
             features: ["Cross-platform architecture", "Advanced state management", "Modern UI/UX", "Open source"],
@@ -170,7 +170,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
         {
             imageUrl: "/imgs/projects/geogame.png",
             altText: "GeoGame",
-            title: "GeoGame - Flutter Versiyonu",
+            title: "GeoGame",
             description: "Platformlar arası tutarlı deneyim sunan, zengin animasyonlu ve genişletilebilir coğrafya öğrenme platformu.",
             longDescription: "GeoGame, coğrafya bilgisini interaktif oyun modlarıyla test eden ve geliştiren cross-platform bir eğitici oyundur. Başkent, bayrak, mesafe tahmini ve kıta bazlı seviyeler içerir. Android, Windows ve web platformlarında çalışır; İngilizce ve Türkçe dil desteği sunar. Supabase ile liderlik tablosu ve kullanıcı profili yönetimi sağlar.",
             features: ["Cross-platform mimari", "Gelişmiş state yönetimi", "Modern UI/UX", "Açık kaynak"],

@@ -1,8 +1,10 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import { FaHome, FaUser, FaCode, FaEnvelope } from "react-icons/fa";
+import { Sun, Moon, Monitor } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
 
 interface NavbarProps {
@@ -14,6 +16,30 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
   const isTr = pathname === "/tr" || pathname.startsWith("/tr/");
   const lang: Language = isTr ? "tr" : "en";
   const t = translations[lang].nav;
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const themeOptions = [
+    {
+      id: "light",
+      icon: Sun,
+      label: isTr ? "Açık tema" : "Light theme",
+    },
+    {
+      id: "system",
+      icon: Monitor,
+      label: isTr ? "Otomatik (Sistem)" : "Auto (System)",
+    },
+    {
+      id: "dark",
+      icon: Moon,
+      label: isTr ? "Koyu tema" : "Dark theme",
+    },
+  ] as const;
 
   const basePath = isTr ? "/tr" : "";
 
@@ -86,33 +112,63 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
             })}
           </div>
 
-          {/* Language Switcher */}
-          {showLangSwitcher && (
-            <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-semibold">
-              <Link
-                href={enHref}
-                aria-label="Switch to English"
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  !isTr
-                    ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
-                    : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-                }`}
-              >
-                EN
-              </Link>
-              <Link
-                href={trHref}
-                aria-label="Türkçeye geç"
-                className={`px-2.5 py-1 rounded-lg transition-all ${
-                  isTr
-                    ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
-                    : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-                }`}
-              >
-                TR
-              </Link>
+          {/* Language & Theme Switchers */}
+          <div className="flex items-center gap-2">
+            {showLangSwitcher && (
+              <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-semibold">
+                <Link
+                  href={enHref}
+                  aria-label="Switch to English"
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    !isTr
+                      ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
+                      : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                  }`}
+                >
+                  EN
+                </Link>
+                <Link
+                  href={trHref}
+                  aria-label="Türkçeye geç"
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    isTr
+                      ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
+                      : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                  }`}
+                >
+                  TR
+                </Link>
+              </div>
+            )}
+
+            {/* Theme Switcher (Light / System / Dark) */}
+            <div
+              role="group"
+              aria-label={isTr ? "Tema seçimi" : "Theme switcher"}
+              className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              {themeOptions.map(({ id, icon: Icon, label }) => {
+                const active = mounted && theme === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setTheme(id)}
+                    aria-label={label}
+                    aria-pressed={active}
+                    title={label}
+                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                      active
+                        ? "bg-white dark:bg-gray-700 text-violet-600 dark:text-violet-400 shadow-sm"
+                        : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </nav>

@@ -1209,7 +1209,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                     required
                                     placeholder={
                                         formData.type === "website"
-                                            ? "Örn: KeremKK Portföy veya API Sunucusu"
+                                            ? "Örn: KeremKuyucu Portföy veya API Sunucusu"
                                             : formData.type === "tcp"
                                                 ? "Örn: Oracle VPS (SSH) veya Minecraft"
                                                 : formData.type === "udp"
