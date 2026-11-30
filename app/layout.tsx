@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import WebsiteVisitorTracker from "@/app/components/analytics/WebsiteVisitorTracker";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/app/components/providers/ThemeProvider";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -85,11 +86,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
+    <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
       <body className={`${productSans.className} antialiased`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange={false}
+        >
         {children}
         <Analytics />
         <WebsiteVisitorTracker />
+        </ThemeProvider>
       </body>
     </html>
   );

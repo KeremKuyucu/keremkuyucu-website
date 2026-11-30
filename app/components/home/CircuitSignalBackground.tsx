@@ -59,11 +59,9 @@ const CircuitSignalBackground: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    let isDark =
-      darkQuery.matches || document.documentElement.classList.contains("dark");
+    let isDark = document.documentElement.classList.contains("dark");
     let reducedMotion = reducedMotionQuery.matches;
 
     let width = 0;
@@ -335,8 +333,8 @@ const CircuitSignalBackground: React.FC = () => {
       }
     };
 
-    const handleThemeChange = (e: MediaQueryListEvent) => {
-      isDark = e.matches || document.documentElement.classList.contains("dark");
+    const handleThemeChange = () => {
+      isDark = document.documentElement.classList.contains("dark");
       if (reducedMotion) {
         render(performance.now());
       }
@@ -648,7 +646,11 @@ const CircuitSignalBackground: React.FC = () => {
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("click", handleClick);
-    darkQuery.addEventListener("change", handleThemeChange);
+    const themeObserver = new MutationObserver(handleThemeChange);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
     reducedMotionQuery.addEventListener("change", handleMotionChange);
 
     rafId = requestAnimationFrame(render);
@@ -658,7 +660,7 @@ const CircuitSignalBackground: React.FC = () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("click", handleClick);
-      darkQuery.removeEventListener("change", handleThemeChange);
+      themeObserver.disconnect();
       reducedMotionQuery.removeEventListener("change", handleMotionChange);
     };
   }, []);

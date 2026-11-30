@@ -115,7 +115,7 @@ export async function sendMonitorAlertEmail({
         </div>
 
         <div style="border-top: 1px solid #f3f4f6; padding-top: 16px; text-align: center; color: #9ca3af; font-size: 11px;">
-            <span>KeremKK Otomatik Sunucu & Web İzleme Servisi</span> • <span>${escapeHtml(formattedDate)}</span>
+            <span>KeremKuyucu Otomatik Sunucu & Web İzleme Servisi</span> • <span>${escapeHtml(formattedDate)}</span>
         </div>
     </div>
     `;
@@ -189,7 +189,7 @@ export async function sendBatchMonitorAlertEmail(
         </div>
 
         <div style="border-top: 1px solid #f3f4f6; padding-top: 16px; text-align: center; color: #9ca3af; font-size: 11px;">
-            <span>KeremKK Otomatik Sunucu & Web İzleme Servisi</span> • <span>${escapeHtml(formattedDate)}</span>
+            <span>KeremKuyucu Otomatik Sunucu & Web İzleme Servisi</span> • <span>${escapeHtml(formattedDate)}</span>
         </div>
     </div>
     `;

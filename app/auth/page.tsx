@@ -22,7 +22,7 @@ export default function AuthHomePage() {
           Shared Authentication Service
         </div>
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-          KeremKK
+          KeremKuyucu
           <br />
           <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
             Auth

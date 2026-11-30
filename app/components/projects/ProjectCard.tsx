@@ -110,7 +110,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       />
 
       {/* Framed Mockup Viewport */}
-      <div className="relative w-full h-full rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-lg shadow-black/15 dark:shadow-black/50 bg-gray-900">
+      <div className="relative w-full h-full rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-lg shadow-black/15 dark:shadow-black/50 bg-gray-100 dark:bg-gray-900">
         <img
           src={imageError ? fallbackImage : imageUrl}
           alt={altText}

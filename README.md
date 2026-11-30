@@ -1,4 +1,4 @@
-# keremkk-website
+# keremkuyucu-website
 
 Personal portfolio website, shared authentication portal, and personal admin dashboard for **Kerem Kuyucu** ([keremkuyucu.com.tr](https://keremkuyucu.com.tr)).
 
@@ -11,7 +11,7 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
   - Live GitHub repository metadata (stars, forks, last commit, status) via `/api/github`.
   - Contact form submission backed by Supabase (`/api/contact`).
 - **Shared Authentication Portal (`/auth` & `/auth/[...slug]`)**
-  - Central portal for applications using KeremKK Auth, including localized Terms of Service, Privacy Policy, and Account Deletion pages.
+  - Central portal for applications using KK Auth, including localized Terms of Service, Privacy Policy, and Account Deletion pages.
 - **URL Shortener (`/go/[slug]`)**
   - Redirects short slugs to target URLs with click tracking stored in Supabase.
 - **Admin Dashboard (`/admin`)**
@@ -47,8 +47,8 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
 1. Clone the repository and install dependencies:
 
    ```bash
-   git clone https://github.com/KeremKuyucu/keremkk-website.git
-   cd keremkk-website
+   git clone https://github.com/KeremKuyucu/keremkuyucu-website.git
+   cd keremkuyucu-website
    npm install
    ```
 

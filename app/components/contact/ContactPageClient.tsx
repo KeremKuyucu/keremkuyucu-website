@@ -111,7 +111,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
     };
 
     return (
-        <main className="min-h-screen bg-transparent overflow-x-hidden relative">
+        <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 overflow-x-hidden relative">
             {/* Page-wide background orbs */}
             <div className="fixed inset-0 pointer-events-none z-0">
                 <div className="absolute top-[5%] left-[-5%] w-[600px] h-[600px] bg-violet-500/15 rounded-full blur-[150px]" />
@@ -145,7 +145,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
                     <div className="grid lg:grid-cols-5 gap-12">
                         {/* Contact Form */}
                         <div className="lg:col-span-3 scroll-reveal">
-                            <div className="relative bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl rounded-3xl border border-gray-200/50 dark:border-gray-800/50 p-8 shadow-xl">
+                            <div className="relative bg-white/80 dark:bg-gray-900/60 backdrop-blur-xl rounded-3xl border border-gray-200/80 dark:border-gray-800/50 p-8 shadow-xl">
                                 {/* Decorative gradient */}
                                 <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500" />
 
@@ -194,7 +194,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
                                                 value={formData.name}
                                                 onChange={handleChange}
                                                 placeholder={t.namePlaceholder}
-                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300"
+                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300"
                                                 required
                                             />
                                         </div>
@@ -208,7 +208,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
                                                 value={formData.email}
                                                 onChange={handleChange}
                                                 placeholder={t.emailPlaceholder}
-                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300"
+                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300"
                                                 required
                                             />
                                         </div>
@@ -222,7 +222,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
                                                 value={formData.subject}
                                                 onChange={handleChange}
                                                 placeholder={t.subjectPlaceholder}
-                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300"
+                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300"
                                                 required
                                             />
                                         </div>
@@ -236,7 +236,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
                                                 onChange={handleChange}
                                                 placeholder={t.messagePlaceholder}
                                                 rows={5}
-                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300 resize-none"
+                                                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300 resize-none"
                                                 required
                                             />
                                         </div>
@@ -276,7 +276,7 @@ const ContactPageClient: React.FC<ContactPageClientProps> = ({ lang = "en" }) =>
                         <div className="lg:col-span-2 scroll-reveal" style={{ transitionDelay: "0.2s" }}>
                             <div className="space-y-6">
                                 {/* Quick Contact Card */}
-                                <div className="bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl rounded-3xl border border-gray-200/50 dark:border-gray-800/50 p-8">
+                                <div className="bg-white/80 dark:bg-gray-900/60 backdrop-blur-xl rounded-3xl border border-gray-200/80 dark:border-gray-800/50 p-8 shadow-sm dark:shadow-none">
                                     <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                                         {t.otherChannels}
                                     </h3>
