@@ -1,6 +1,7 @@
 "use client";
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
+import { buildCsvContent } from "@/lib/csv";
 import {
     FaEnvelope,
     FaClock,
@@ -44,36 +45,63 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
     const [searchQuery, setSearchQuery] = useState("");
     const [copiedField, setCopiedField] = useState<string | null>(null);
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const hasAutoSelectedRef = useRef<boolean>(false);
 
-    const fetchMessages = useCallback(async (isSilent = false) => {
+    const fetchMessages = useCallback(async (isSilent = false, signal?: AbortSignal) => {
         if (!isSilent) setIsLoading(true);
         setIsRefreshing(true);
         setError("");
         try {
             const res = await fetch("/api/admin/messages", {
-                headers: getAuthHeaders(authToken)
+                headers: getAuthHeaders(authToken),
+                signal
             });
 
             if (res.ok) {
                 const data = await res.json();
-                const list = data.messages || [];
+                const list: ContactMessage[] = Array.isArray(data.messages) ? data.messages : [];
                 setMessages(list);
-                if (list.length > 0 && !selectedMessage) {
-                    setSelectedMessage(list[0]);
+
+                const isInitialLoad = !hasAutoSelectedRef.current;
+                if (isInitialLoad) {
+                    hasAutoSelectedRef.current = true;
                 }
+                const isDesktop =
+                    typeof window !== "undefined" &&
+                    typeof window.matchMedia === "function" &&
+                    window.matchMedia("(min-width: 768px)").matches;
+
+                setSelectedMessage(prev => {
+                    if (prev) {
+                        const updated = list.find(m => m.id === prev.id);
+                        if (updated) return updated;
+                        return isDesktop ? (list[0] ?? null) : null;
+                    }
+                    if (isInitialLoad && isDesktop) {
+                        return list[0] ?? null;
+                    }
+                    return null;
+                });
             } else {
                 setError("Mesajlar alınamadı.");
             }
-        } catch (err) {
+        } catch (err: unknown) {
+            if (err instanceof DOMException && err.name === "AbortError") {
+                return;
+            }
             setError("Bağlantı hatası.");
         } finally {
-            setIsLoading(false);
-            setIsRefreshing(false);
+            if (!signal?.aborted) {
+                setIsLoading(false);
+                setIsRefreshing(false);
+            }
         }
-    }, [authToken, selectedMessage]);
+    }, [authToken]);
 
     useEffect(() => {
-        fetchMessages();
+        const controller = new AbortController();
+        fetchMessages(false, controller.signal);
+        return () => controller.abort();
     }, [fetchMessages]);
 
     // Handle single message delete
@@ -91,10 +119,15 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
 
             if (res.ok) {
                 setMessages(prev => prev.filter(m => m.id !== id));
-                if (selectedMessage?.id === id) {
+                setSelectedMessage(prev => {
+                    if (prev?.id !== id) return prev;
                     const remaining = messages.filter(m => m.id !== id);
-                    setSelectedMessage(remaining.length > 0 ? remaining[0] : null);
-                }
+                    const isDesktop =
+                        typeof window !== "undefined" &&
+                        typeof window.matchMedia === "function" &&
+                        window.matchMedia("(min-width: 768px)").matches;
+                    return isDesktop ? (remaining[0] ?? null) : null;
+                });
             } else {
                 alert("Mesaj silinemedi.");
             }
@@ -178,17 +211,21 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
     const exportCSV = () => {
         if (filteredMessages.length === 0) return;
         const headers = ["ID", "Tarih", "Gonderen", "E-posta", "Konu", "Mesaj", "User Agent"];
-        const rows = filteredMessages.map(m => [
-            `"${m.id || ""}"`,
-            `"${new Date(m.timestamp).toISOString()}"`,
-            `"${(m.name || "").replace(/"/g, '""')}"`,
-            `"${(m.email || "").replace(/"/g, '""')}"`,
-            `"${(m.subject || "").replace(/"/g, '""')}"`,
-            `"${(m.message || "").replace(/"/g, '""')}"`,
-            `"${(m.user_agent || "").replace(/"/g, '""')}"`
-        ]);
+        const rows = filteredMessages.map(m => {
+            const parsedDate = new Date(m.timestamp);
+            const isoDate = isNaN(parsedDate.getTime()) ? "" : parsedDate.toISOString();
+            return [
+                m.id ?? "",
+                isoDate,
+                m.name ?? "",
+                m.email ?? "",
+                m.subject ?? "",
+                m.message ?? "",
+                m.user_agent ?? ""
+            ];
+        });
 
-        const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+        const csvContent = buildCsvContent(headers, rows);
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -197,6 +234,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 0);
     };
 
     // Export JSON

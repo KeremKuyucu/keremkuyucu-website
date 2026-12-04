@@ -1,90 +1,150 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendEmail } from "@/lib/email";
+import { escapeHtml, sendEmail } from "@/lib/email";
+import { checkRateLimit, getClientIp, isLocalhostIp } from "@/lib/rate-limiter";
 
-
-
-// In-memory sliding window rate limiter
 // Max 3 contact messages per IP within 5 minutes
-const rateLimitMap = new Map<string, { count: number; firstRequestTime: number }>();
-const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 3;
+const MAX_BODY_BYTES = 16 * 1024; // 16 KB
+const EMAIL_REGEX = /^[^\s@?,;&<>"']+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-function checkRateLimit(ip: string): boolean {
-    if (ip === "unknown" || ip === "127.0.0.1" || ip === "::1") return false;
+type ParsedBodyResult =
+    | { ok: true; data: Record<string, unknown> }
+    | { ok: false; status: 400 | 413; error: string };
 
-    const now = Date.now();
-    const record = rateLimitMap.get(ip);
-
-    // Prune stale records if map grows large
-    if (rateLimitMap.size > 500) {
-        for (const [key, val] of rateLimitMap.entries()) {
-            if (now - val.firstRequestTime > RATE_LIMIT_WINDOW_MS) {
-                rateLimitMap.delete(key);
-            }
+async function readJsonBodyWithLimit(
+    request: NextRequest,
+    maxBytes: number
+): Promise<ParsedBodyResult> {
+    const contentLengthHeader = request.headers.get("content-length");
+    if (contentLengthHeader) {
+        const declaredLength = Number(contentLengthHeader);
+        if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+            return { ok: false, status: 413, error: "İstek boyutu çok büyük." };
         }
     }
 
-    if (!record) {
-        rateLimitMap.set(ip, { count: 1, firstRequestTime: now });
-        return false;
+    let rawText: string;
+    if (request.body) {
+        const reader = request.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let totalBytes = 0;
+
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                if (value) {
+                    totalBytes += value.byteLength;
+                    if (totalBytes > maxBytes) {
+                        await reader.cancel().catch(() => undefined);
+                        return { ok: false, status: 413, error: "İstek boyutu çok büyük." };
+                    }
+                    chunks.push(value);
+                }
+            }
+        } catch {
+            return { ok: false, status: 400, error: "Geçersiz istek gövdesi." };
+        }
+
+        const merged = new Uint8Array(totalBytes);
+        let offset = 0;
+        for (const chunk of chunks) {
+            merged.set(chunk, offset);
+            offset += chunk.byteLength;
+        }
+        rawText = new TextDecoder().decode(merged);
+    } else {
+        try {
+            rawText = await request.text();
+        } catch {
+            return { ok: false, status: 400, error: "Geçersiz istek gövdesi." };
+        }
+        if (Buffer.byteLength(rawText, "utf8") > maxBytes) {
+            return { ok: false, status: 413, error: "İstek boyutu çok büyük." };
+        }
     }
 
-    if (now - record.firstRequestTime > RATE_LIMIT_WINDOW_MS) {
-        rateLimitMap.set(ip, { count: 1, firstRequestTime: now });
-        return false;
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(rawText);
+    } catch {
+        return { ok: false, status: 400, error: "Geçersiz JSON formatı." };
     }
 
-    record.count += 1;
-    return record.count > MAX_REQUESTS_PER_WINDOW;
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+        return { ok: false, status: 400, error: "Geçersiz istek formatı." };
+    }
+
+    return { ok: true, data: parsed as Record<string, unknown> };
+}
+
+function sanitizeHeaderValue(text: string): string {
+    let out = "";
+    for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i);
+        out += code < 32 || code === 127 ? " " : text[i];
+    }
+    return out.replace(/\s+/g, " ").trim();
 }
 
 export async function POST(request: NextRequest) {
     try {
-        const body = await request.json();
-        const { name, email, subject, message, website_url } = body;
+        // 1. Extract client IP directly from server/proxy headers
+        const ipAddress = getClientIp(request);
+        const userAgent = (request.headers.get("user-agent") || "unknown").slice(0, 500);
 
-        // 1. Honeypot check: If the hidden honeypot field is filled, it's an automated bot
-        if (website_url && String(website_url).trim().length > 0) {
+        // 2. Rate limiting check (never exempt "unknown"; only exempt localhost in local dev)
+        const isDevLocalhost =
+            process.env.NODE_ENV === "development" && isLocalhostIp(ipAddress);
+
+        if (!isDevLocalhost) {
+            const rateResult = checkRateLimit(
+                `contact_api_${ipAddress}`,
+                MAX_REQUESTS_PER_WINDOW,
+                RATE_LIMIT_WINDOW_MS
+            );
+
+            if (!rateResult.allowed) {
+                return NextResponse.json(
+                    { error: "Çok fazla istek gönderdiniz. Lütfen birkaç dakika sonra tekrar deneyin." },
+                    {
+                        status: 429,
+                        headers: {
+                            "Retry-After": rateResult.retryAfter.toString(),
+                            "X-RateLimit-Limit": rateResult.limit.toString(),
+                            "X-RateLimit-Remaining": "0",
+                            "X-RateLimit-Reset": rateResult.resetAt.toString(),
+                        },
+                    }
+                );
+            }
+        }
+
+        // 3. Enforce body size limit and parse JSON safely
+        const bodyResult = await readJsonBodyWithLimit(request, MAX_BODY_BYTES);
+        if (!bodyResult.ok) {
+            return NextResponse.json({ error: bodyResult.error }, { status: bodyResult.status });
+        }
+
+        const { name, email, subject, message, website_url } = bodyResult.data;
+
+        // 4. Honeypot check: If the hidden honeypot field is filled, it's an automated bot
+        if (website_url !== undefined && website_url !== null && String(website_url).trim().length > 0) {
             // Silently drop and pretend success to mislead spam bots
             return NextResponse.json({ success: true, message: "Mesajınız başarıyla gönderildi!" });
         }
 
-        // 2. Extract reliable client network & device information from headers
-        const rawIp =
-            request.headers.get("x-forwarded-for") ||
-            request.headers.get("x-real-ip") ||
-            "unknown";
-        const ipAddress = rawIp.split(",")[0].trim();
-        const userAgent = request.headers.get("user-agent") || "unknown";
-
-        // 3. Rate limiting check (prevent spam floods)
-        if (checkRateLimit(ipAddress)) {
-            return NextResponse.json(
-                { error: "Çok fazla istek gönderdiniz. Lütfen birkaç dakika sonra tekrar deneyin." },
-                { status: 429 }
-            );
-        }
-
-        // 4. Validation
-        if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) {
+        // 5. Validation
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof subject !== "string" ||
+            typeof message !== "string"
+        ) {
             return NextResponse.json(
                 { error: "Lütfen tüm alanları doldurun." },
-                { status: 400 }
-            );
-        }
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            return NextResponse.json(
-                { error: "Lütfen geçerli bir e-posta adresi girin." },
-                { status: 400 }
-            );
-        }
-
-        if (name.length > 100 || email.length > 200 || subject.length > 200 || message.length > 5000) {
-            return NextResponse.json(
-                { error: "Giriş alanları çok uzun." },
                 { status: 400 }
             );
         }
@@ -94,7 +154,33 @@ export async function POST(request: NextRequest) {
         const cleanSubject = subject.trim();
         const cleanMessage = message.trim();
 
-        // 5. Save to Supabase (with backward compatibility for ip_address column)
+        if (!cleanName || !cleanEmail || !cleanSubject || !cleanMessage) {
+            return NextResponse.json(
+                { error: "Lütfen tüm alanları doldurun." },
+                { status: 400 }
+            );
+        }
+
+        if (!EMAIL_REGEX.test(cleanEmail)) {
+            return NextResponse.json(
+                { error: "Lütfen geçerli bir e-posta adresi girin." },
+                { status: 400 }
+            );
+        }
+
+        if (
+            cleanName.length > 100 ||
+            cleanEmail.length > 200 ||
+            cleanSubject.length > 200 ||
+            cleanMessage.length > 5000
+        ) {
+            return NextResponse.json(
+                { error: "Giriş alanları çok uzun." },
+                { status: 400 }
+            );
+        }
+
+        // 6. Save to Supabase (with backward compatibility for ip_address column)
         const supabase = createAdminClient();
 
         let insertError = null;
@@ -130,9 +216,10 @@ export async function POST(request: NextRequest) {
             throw insertError;
         }
 
-        // 6. Notifications
+        // 7. Notifications
         // --- Option A: Resend Email Notification (Direct to Proton Mail / Inbox) ---
         try {
+            const safeMailtoEmail = encodeURIComponent(cleanEmail);
             const emailHtml = `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 28px; background-color: #ffffff; border-radius: 18px; border: 1px solid #e5e7eb;">
                 <div style="border-bottom: 2px solid #8b5cf6; padding-bottom: 16px; margin-bottom: 24px;">
@@ -148,7 +235,7 @@ export async function POST(request: NextRequest) {
                     <tr>
                         <td style="padding: 8px 0; color: #6b7280; font-size: 13px;"><strong>E-posta:</strong></td>
                         <td style="padding: 8px 0; color: #8b5cf6; font-size: 14px; font-weight: bold;">
-                            <a href="mailto:${escapeHtml(cleanEmail)}" style="color: #8b5cf6; text-decoration: none;">${escapeHtml(cleanEmail)}</a>
+                            <a href="mailto:${safeMailtoEmail}" style="color: #8b5cf6; text-decoration: none;">${escapeHtml(cleanEmail)}</a>
                         </td>
                     </tr>
                     <tr>
@@ -167,7 +254,7 @@ export async function POST(request: NextRequest) {
                 </div>
 
                 <div style="text-align: center; margin: 28px 0;">
-                    <a href="mailto:${escapeHtml(cleanEmail)}?subject=Re: ${encodeURIComponent(cleanSubject)}" style="display: inline-block; background-color: #8b5cf6; color: #ffffff; text-decoration: none; padding: 13px 32px; border-radius: 12px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);">
+                    <a href="mailto:${safeMailtoEmail}?subject=Re:%20${encodeURIComponent(cleanSubject)}" style="display: inline-block; background-color: #8b5cf6; color: #ffffff; text-decoration: none; padding: 13px 32px; border-radius: 12px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);">
                         ✉️ ${escapeHtml(cleanName)} Kişisine Yanıt Ver
                     </a>
                 </div>
@@ -178,14 +265,22 @@ export async function POST(request: NextRequest) {
             </div>
             `;
 
-            await sendEmail({
-                replyTo: cleanEmail,
-                subject: `📨 Yeni İletişim Mesajı: ${cleanSubject} (${cleanName})`,
+            const safeHeaderSubject = sanitizeHeaderValue(cleanSubject);
+            const safeHeaderName = sanitizeHeaderValue(cleanName);
+
+            const emailRes = await sendEmail({
+                replyTo: sanitizeHeaderValue(cleanEmail),
+                subject: `📨 Yeni İletişim Mesajı: ${safeHeaderSubject} (${safeHeaderName})`,
                 html: emailHtml,
             });
+
+            if (!emailRes.success) {
+                console.error("Resend notification failed:", emailRes.error);
+            }
         } catch (resendErr) {
             console.error("Resend notification error:", resendErr);
         }
+
         return NextResponse.json({ success: true, message: "Mesajınız başarıyla gönderildi!" });
     } catch (error) {
         console.error("Contact form error:", error);
@@ -194,14 +289,4 @@ export async function POST(request: NextRequest) {
             { status: 500 }
         );
     }
-}
-
-// Helper to escape HTML characters
-function escapeHtml(text: string): string {
-    return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
 }

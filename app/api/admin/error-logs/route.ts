@@ -2,6 +2,17 @@ import { NextResponse } from "next/server";
 import { validateSession, extractAuthToken } from "@/lib/server-utils";
 import { createAdminClient } from "@/lib/supabase/admin";
 
+function sanitizeSearchQuery(raw: string): string {
+    return raw
+        .trim()
+        .slice(0, 120)
+        .replace(/[,()"*]/g, "")
+        .replace(/\\/g, "\\\\")
+        .replace(/%/g, "\\%")
+        .replace(/_/g, "\\_")
+        .trim();
+}
+
 export async function GET(request: Request) {
     const token = extractAuthToken(request);
     if (!(await validateSession(token))) {
@@ -15,7 +26,8 @@ export async function GET(request: Request) {
         const searchParam = url.searchParams.get("search");
 
         const isAll = limitParam.toLowerCase() === "all";
-        const targetLimit = isAll ? 5000 : Math.max(parseInt(limitParam, 10) || 300, 10);
+        const parsedLimit = parseInt(limitParam, 10) || 300;
+        const targetLimit = isAll ? 5000 : Math.min(Math.max(parsedLimit, 10), 5000);
 
         const supabase = createAdminClient();
 
@@ -30,9 +42,11 @@ export async function GET(request: Request) {
         }
 
         if (searchParam && searchParam.trim()) {
-            const s = searchParam.trim().replace(/[,()]/g, "");
+            const s = sanitizeSearchQuery(searchParam);
             if (s) {
-                query = query.or(`message.ilike.%${s}%,event.ilike.%${s}%,uid.ilike.%${s}%,ip_address.ilike.%${s}%`);
+                query = query.or(
+                    `message.ilike.%${s}%,event.ilike.%${s}%,uid.ilike.%${s}%,ip_address.ilike.%${s}%,app_name.ilike.%${s}%`
+                );
             }
         }
 
@@ -54,6 +68,7 @@ export async function GET(request: Request) {
                     logs: [],
                     total_count: 0,
                     users: {},
+                    apps: [],
                     tableMissing: true,
                     error: "Table 'app_error_logs' does not exist yet. Please create it in Supabase.",
                 });
@@ -63,8 +78,41 @@ export async function GET(request: Request) {
 
         const errorLogs = logs || [];
 
-        // Map unique UIDs to Supabase users (auth.users and profiles)
-        const uniqueUids = Array.from(new Set(errorLogs.map((l) => l.uid).filter(Boolean)));
+        // Fetch distinct app names across error logs so app filter options do not collapse
+        let apps: string[] = [];
+        try {
+            const { data: appRows } = await supabase
+                .from("app_error_logs")
+                .select("app_name")
+                .order("created_at", { ascending: false })
+                .limit(5000);
+
+            const appSet = new Set<string>();
+            if (Array.isArray(appRows)) {
+                for (const row of appRows) {
+                    if (typeof row.app_name === "string" && row.app_name.trim()) {
+                        appSet.add(row.app_name.trim());
+                    }
+                }
+            }
+            for (const log of errorLogs) {
+                if (typeof log.app_name === "string" && log.app_name.trim()) {
+                    appSet.add(log.app_name.trim());
+                }
+            }
+            apps = Array.from(appSet).sort((a, b) => a.localeCompare(b));
+        } catch (e) {
+            console.error("Error fetching distinct app names for error-logs:", e);
+            apps = Array.from(
+                new Set(
+                    errorLogs
+                        .map((l) => (typeof l.app_name === "string" ? l.app_name.trim() : ""))
+                        .filter(Boolean)
+                )
+            ).sort((a, b) => a.localeCompare(b));
+        }
+
+        // Map UIDs to Supabase users (auth.users and profiles)
         const usersMap: Record<string, { name: string; email?: string; avatar_url?: string }> = {};
 
         try {
@@ -119,6 +167,7 @@ export async function GET(request: Request) {
             logs: errorLogs,
             total_count: count ?? errorLogs.length,
             users: usersMap,
+            apps,
         });
     } catch (error) {
         console.error("Admin Error Logs GET error:", error);
