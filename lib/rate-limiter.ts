@@ -1,22 +1,37 @@
+import { isIP } from "node:net";
+
 interface RateLimitEntry {
     count: number;
     resetAt: number; // Milliseconds timestamp
 }
 
-// In-memory store for rate limiting (per serverless instance)
+// In-memory store for rate limiting (per server/serverless instance)
 const rateLimitStore = new Map<string, RateLimitEntry>();
+const MAX_STORE_ENTRIES = 5_000;
+const CLEANUP_INTERVAL_MS = 60_000;
 
-// Clean up expired entries every 2 minutes
 let lastCleanup = Date.now();
-function cleanupExpired() {
-    const now = Date.now();
-    if (now - lastCleanup < 120_000) return;
+
+function cleanupExpired(now: number, force = false): void {
+    if (!force && now - lastCleanup < CLEANUP_INTERVAL_MS) return;
     lastCleanup = now;
 
     for (const [key, entry] of rateLimitStore.entries()) {
         if (now > entry.resetAt) {
             rateLimitStore.delete(key);
         }
+    }
+}
+
+function evictIfNeeded(now: number): void {
+    if (rateLimitStore.size < MAX_STORE_ENTRIES) return;
+
+    cleanupExpired(now, true);
+
+    while (rateLimitStore.size >= MAX_STORE_ENTRIES) {
+        const oldestKey = rateLimitStore.keys().next().value;
+        if (oldestKey === undefined) break;
+        rateLimitStore.delete(oldestKey);
     }
 }
 
@@ -37,17 +52,22 @@ export function checkRateLimit(
     limit = 60,
     windowMs = 60_000
 ): RateLimitResult {
-    cleanupExpired();
-
     const now = Date.now();
+    cleanupExpired(now);
+
     const entry = rateLimitStore.get(identifier);
 
     if (!entry || now > entry.resetAt) {
-        // Window expired or first request
+        if (entry) {
+            rateLimitStore.delete(identifier);
+        } else {
+            evictIfNeeded(now);
+        }
+
         const newResetAt = now + windowMs;
         rateLimitStore.set(identifier, {
             count: 1,
-            resetAt: newResetAt
+            resetAt: newResetAt,
         });
 
         return {
@@ -55,7 +75,7 @@ export function checkRateLimit(
             limit,
             remaining: Math.max(0, limit - 1),
             resetAt: Math.ceil(newResetAt / 1000),
-            retryAfter: 0
+            retryAfter: 0,
         };
     }
 
@@ -69,7 +89,7 @@ export function checkRateLimit(
             limit,
             remaining: 0,
             resetAt: Math.ceil(entry.resetAt / 1000),
-            retryAfter
+            retryAfter,
         };
     }
 
@@ -78,25 +98,70 @@ export function checkRateLimit(
         limit,
         remaining: Math.max(0, limit - entry.count),
         resetAt: Math.ceil(entry.resetAt / 1000),
-        retryAfter: 0
+        retryAfter: 0,
     };
 }
 
-/**
- * Extracts client IP from standard proxy and CDN request headers.
- */
-export function getClientIp(request: Request): string {
-    const forwarded = request.headers.get("x-forwarded-for");
-    if (forwarded) {
-        const first = forwarded.split(",")[0].trim();
-        if (first) return first;
+function normalizeIpCandidate(raw: string | null): string | null {
+    if (!raw) return null;
+    let candidate = raw.trim();
+    if (!candidate) return null;
+
+    // Handle bracketed IPv6 with optional port: [::1]:12345
+    const bracketedIpv6 = candidate.match(/^\[([^\]]+)\](?::\d+)?$/);
+    if (bracketedIpv6) {
+        candidate = bracketedIpv6[1];
+    } else {
+        // Handle IPv4 with optional port: 1.2.3.4:12345
+        const ipv4WithPort = candidate.match(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/);
+        if (ipv4WithPort) {
+            candidate = ipv4WithPort[1];
+        }
     }
 
-    const realIp = request.headers.get("x-real-ip");
-    if (realIp) return realIp.trim();
+    // Strictly validate IPv4 / IPv6 using Node's net.isIP
+    if (isIP(candidate) === 0) {
+        return null;
+    }
 
-    const cfConnectingIp = request.headers.get("cf-connecting-ip");
-    if (cfConnectingIp) return cfConnectingIp.trim();
+    return candidate.toLowerCase();
+}
 
-    return "127.0.0.1";
+function extractRightmostForwardedIp(headerValue: string | null): string | null {
+    if (!headerValue) return null;
+    const parts = headerValue.split(",");
+    for (let i = parts.length - 1; i >= 0; i -= 1) {
+        const normalized = normalizeIpCandidate(parts[i]);
+        if (normalized) return normalized;
+    }
+    return null;
+}
+
+export function isLocalhostIp(ip: string): boolean {
+    return ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+}
+
+/**
+ * Extracts client IP preferring platform/server-managed headers over spoofable client chains.
+ * Only trusts cf-connecting-ip when TRUST_CF_CONNECTING_IP === "true".
+ * Falls back to "unknown" when no valid IP header is available.
+ */
+export function getClientIp(request: Request): string {
+    if (process.env.TRUST_CF_CONNECTING_IP === "true") {
+        const cfConnectingIp = normalizeIpCandidate(request.headers.get("cf-connecting-ip"));
+        if (cfConnectingIp) return cfConnectingIp;
+    }
+
+    const vercelForwarded = extractRightmostForwardedIp(
+        request.headers.get("x-vercel-forwarded-for")
+    );
+    if (vercelForwarded) return vercelForwarded;
+
+    const realIp = normalizeIpCandidate(request.headers.get("x-real-ip"));
+    if (realIp) return realIp;
+
+    const forwarded = extractRightmostForwardedIp(request.headers.get("x-forwarded-for"));
+    if (forwarded) return forwarded;
+
+    return "unknown";
 }

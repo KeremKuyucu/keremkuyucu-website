@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
     FaBug,
@@ -23,7 +23,6 @@ import {
     FaChevronRight,
     FaTerminal,
     FaFire,
-    FaMobileAlt,
     FaCode,
     FaDatabase
 } from "react-icons/fa";
@@ -36,7 +35,7 @@ export interface AppErrorLog {
     event: string;
     message: string;
     stack_trace?: string | null;
-    metadata?: any;
+    metadata?: unknown;
     ip_address?: string;
     user_agent?: string;
     created_at: string;
@@ -53,18 +52,21 @@ interface ErrorLogsManagerProps {
     onNavigate?: (moduleId: string) => void;
 }
 
-export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsManagerProps) {
+export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
     const [logs, setLogs] = useState<AppErrorLog[]>([]);
+    const [knownApps, setKnownApps] = useState<string[]>([]);
     const [usersMap, setUsersMap] = useState<Record<string, UserProfileInfo>>({});
     const [totalInDb, setTotalInDb] = useState<number>(0);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
     const [tableMissing, setTableMissing] = useState<boolean>(false);
+    const [error, setError] = useState<string | null>(null);
 
     // Filters
     const [selectedApp, setSelectedApp] = useState<string>("all");
     const [selectedPlatform, setSelectedPlatform] = useState<string>("all");
     const [searchQuery, setSearchQuery] = useState<string>("");
+    const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>("");
     const [fetchLimit, setFetchLimit] = useState<string>("300");
 
     // Modal & Selection
@@ -77,51 +79,136 @@ export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsMan
     const [currentPage, setCurrentPage] = useState<number>(1);
     const pageSize = 25;
 
-    // Fetch data
+    const abortControllerRef = useRef<AbortController | null>(null);
+
+    // Debounce search query (300ms) so typing does not fire a fetch per keystroke
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearchQuery(searchQuery);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [searchQuery]);
+
+    // Fetch data with AbortController to cancel stale requests
     const fetchErrorLogs = useCallback(async (isSilent = false) => {
         if (!authToken) return;
+
+        abortControllerRef.current?.abort();
+        const controller = new AbortController();
+        abortControllerRef.current = controller;
+
         if (!isSilent) setIsLoading(true);
         else setIsRefreshing(true);
+        setError(null);
 
         try {
             const params = new URLSearchParams();
             if (fetchLimit) params.set("limit", fetchLimit);
             if (selectedApp && selectedApp !== "all") params.set("app", selectedApp);
-            if (searchQuery.trim()) params.set("search", searchQuery.trim());
+            if (debouncedSearchQuery.trim()) params.set("search", debouncedSearchQuery.trim());
 
             const res = await fetch(`/api/admin/error-logs?${params.toString()}`, {
                 headers: getAuthHeaders(authToken),
+                signal: controller.signal,
             });
 
-            if (!res.ok) throw new Error("Hata logları yüklenemedi");
+            if (!res.ok) {
+                let serverMsg = "";
+                try {
+                    const errBody = await res.json();
+                    if (errBody && typeof errBody.error === "string") {
+                        serverMsg = errBody.error;
+                    }
+                } catch {
+                    // Ignore non-JSON error responses
+                }
+
+                if (res.status === 401) {
+                    throw new Error("Oturum süresi doldu veya yetkisiz erişim (401). Lütfen tekrar giriş yapın.");
+                }
+                throw new Error(serverMsg || `Hata logları yüklenemedi (HTTP ${res.status})`);
+            }
 
             const data = await res.json();
+            if (controller.signal.aborted) return;
+
             if (data.tableMissing) {
                 setTableMissing(true);
                 setLogs([]);
                 setTotalInDb(0);
+                setSelectedIds(new Set());
             } else {
+                const fetchedLogs: AppErrorLog[] = Array.isArray(data.logs) ? data.logs : [];
+                const apiApps: string[] = Array.isArray(data.apps)
+                    ? data.apps.filter((a: unknown): a is string => typeof a === "string" && a.trim().length > 0)
+                    : [];
+
                 setTableMissing(false);
-                setLogs(data.logs || []);
-                setTotalInDb(data.total_count || 0);
+                setLogs(fetchedLogs);
+                setTotalInDb(typeof data.total_count === "number" ? data.total_count : fetchedLogs.length);
                 if (data.users) setUsersMap(data.users);
+
+                // Preserve known apps across filter selections so dropdown never collapses
+                setKnownApps((prev) => {
+                    const merged = new Set<string>(prev);
+                    for (const app of apiApps) merged.add(app);
+                    for (const log of fetchedLogs) {
+                        if (log.app_name) merged.add(log.app_name);
+                    }
+                    return Array.from(merged).sort((a, b) => a.localeCompare(b));
+                });
+
+                // Prune any selected IDs no longer in the loaded set
+                const validIds = new Set(fetchedLogs.map((l) => l.id));
+                setSelectedIds((prev) => {
+                    if (prev.size === 0) return prev;
+                    const next = new Set<string>();
+                    prev.forEach((id) => {
+                        if (validIds.has(id)) next.add(id);
+                    });
+                    return next.size === prev.size ? prev : next;
+                });
             }
         } catch (err) {
+            if (
+                (err instanceof DOMException && err.name === "AbortError") ||
+                (err instanceof Error && err.name === "AbortError")
+            ) {
+                return;
+            }
             console.error("Fetch error logs error:", err);
+            setError(
+                err instanceof Error && err.message
+                    ? err.message
+                    : "Hata logları yüklenirken bir ağ hatası oluştu."
+            );
         } finally {
-            setIsLoading(false);
-            setIsRefreshing(false);
+            if (abortControllerRef.current === controller) {
+                setIsLoading(false);
+                setIsRefreshing(false);
+            }
         }
-    }, [authToken, fetchLimit, selectedApp, searchQuery]);
+    }, [authToken, fetchLimit, selectedApp, debouncedSearchQuery]);
 
     useEffect(() => {
         fetchErrorLogs();
+        return () => {
+            abortControllerRef.current?.abort();
+        };
     }, [fetchErrorLogs]);
 
-    // Unique apps and platforms
+    // Unique apps and platforms (preserving known apps even when filtered)
     const uniqueApps = useMemo(() => {
-        return Array.from(new Set(logs.map((l) => l.app_name).filter(Boolean)));
-    }, [logs]);
+        const merged = new Set<string>(knownApps);
+        for (const log of logs) {
+            if (log.app_name) merged.add(log.app_name);
+        }
+        if (selectedApp !== "all") {
+            merged.add(selectedApp);
+        }
+        return Array.from(merged).sort((a, b) => a.localeCompare(b));
+    }, [knownApps, logs, selectedApp]);
 
     const uniquePlatforms = useMemo(() => {
         return Array.from(new Set(logs.map((l) => l.platform).filter(Boolean)));
@@ -155,6 +242,12 @@ export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsMan
         const start = (currentPage - 1) * pageSize;
         return filteredLogs.slice(start, start + pageSize);
     }, [filteredLogs, currentPage, pageSize]);
+
+    useEffect(() => {
+        if (currentPage > totalPages) {
+            setCurrentPage(totalPages);
+        }
+    }, [currentPage, totalPages]);
 
     // Top error clusters / patterns
     const topErrorPatterns = useMemo(() => {
@@ -215,18 +308,28 @@ export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsMan
     const handleDeleteSingle = async (id: string) => {
         if (!confirm("Bu hata kaydını silmek istediğinize emin misiniz?")) return;
         setIsDeleting(true);
+        setError(null);
         try {
             const res = await fetch("/api/admin/error-logs", {
                 method: "DELETE",
                 headers: getAuthHeaders(authToken, { "Content-Type": "application/json" }),
                 body: JSON.stringify({ id }),
             });
-            if (res.ok) {
-                setLogs((prev) => prev.filter((l) => l.id !== id));
-                if (selectedLog?.id === id) setSelectedLog(null);
+            if (!res.ok) {
+                throw new Error(`Hata kaydı silinemedi (HTTP ${res.status})`);
             }
+            setLogs((prev) => prev.filter((l) => l.id !== id));
+            setTotalInDb((prev) => Math.max(0, prev - 1));
+            setSelectedIds((prev) => {
+                if (!prev.has(id)) return prev;
+                const next = new Set(prev);
+                next.delete(id);
+                return next;
+            });
+            setSelectedLog((prev) => (prev?.id === id ? null : prev));
         } catch (e) {
             console.error("Silme hatası:", e);
+            setError(e instanceof Error ? e.message : "Hata kaydı silinirken bir hata oluştu.");
         } finally {
             setIsDeleting(false);
         }
@@ -235,21 +338,32 @@ export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsMan
     // Bulk delete
     const handleDeleteSelected = async () => {
         if (selectedIds.size === 0) return;
-        if (!confirm(`Seçilen ${selectedIds.size} adet hata kaydını silmek istediğinize emin misiniz?`)) return;
+        const idsToDelete = new Set(selectedIds);
+        const deletedCount = idsToDelete.size;
+        if (!confirm(`Seçilen ${deletedCount} adet hata kaydını silmek istediğinize emin misiniz?`)) return;
 
         setIsDeleting(true);
+        setError(null);
         try {
             const res = await fetch("/api/admin/error-logs", {
                 method: "DELETE",
                 headers: getAuthHeaders(authToken, { "Content-Type": "application/json" }),
-                body: JSON.stringify({ ids: Array.from(selectedIds) }),
+                body: JSON.stringify({ ids: Array.from(idsToDelete) }),
             });
-            if (res.ok) {
-                setLogs((prev) => prev.filter((l) => !selectedIds.has(l.id)));
-                setSelectedIds(new Set());
+            if (!res.ok) {
+                throw new Error(`Seçilen kayıtlar silinemedi (HTTP ${res.status})`);
             }
+            setLogs((prev) => prev.filter((l) => !idsToDelete.has(l.id)));
+            setTotalInDb((prev) => Math.max(0, prev - deletedCount));
+            setSelectedIds((prev) => {
+                const next = new Set(prev);
+                idsToDelete.forEach((id) => next.delete(id));
+                return next;
+            });
+            setSelectedLog((prev) => (prev && idsToDelete.has(prev.id) ? null : prev));
         } catch (e) {
             console.error("Toplu silme hatası:", e);
+            setError(e instanceof Error ? e.message : "Seçilen kayıtlar silinirken bir hata oluştu.");
         } finally {
             setIsDeleting(false);
         }
@@ -261,22 +375,37 @@ export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsMan
         if (!confirm(`DİKKAT: ${appLabel} TÜM hata kayıtları kalıcı olarak silinecek. Emin misiniz?`)) return;
 
         setIsDeleting(true);
+        setError(null);
         try {
             const res = await fetch("/api/admin/error-logs", {
                 method: "DELETE",
                 headers: getAuthHeaders(authToken, { "Content-Type": "application/json" }),
                 body: JSON.stringify({ clear_all: true, app: selectedApp }),
             });
-            if (res.ok) {
-                if (selectedApp === "all") {
-                    setLogs([]);
-                } else {
-                    setLogs((prev) => prev.filter((l) => l.app_name !== selectedApp));
-                }
+            if (!res.ok) {
+                throw new Error(`Kayıtlar temizlenemedi (HTTP ${res.status})`);
+            }
+            if (selectedApp === "all") {
+                setLogs([]);
+                setTotalInDb(0);
                 setSelectedIds(new Set());
+                setSelectedLog(null);
+            } else {
+                const removedIds = new Set(
+                    logs.filter((l) => l.app_name === selectedApp).map((l) => l.id)
+                );
+                setLogs((prev) => prev.filter((l) => l.app_name !== selectedApp));
+                setTotalInDb(0);
+                setSelectedIds((prev) => {
+                    const next = new Set(prev);
+                    removedIds.forEach((id) => next.delete(id));
+                    return next;
+                });
+                setSelectedLog((prev) => (prev && prev.app_name === selectedApp ? null : prev));
             }
         } catch (e) {
             console.error("Tümünü silme hatası:", e);
+            setError(e instanceof Error ? e.message : "Kayıtlar temizlenirken bir hata oluştu.");
         } finally {
             setIsDeleting(false);
         }
@@ -290,11 +419,22 @@ export default function ErrorLogsManager({ authToken, onNavigate }: ErrorLogsMan
     };
 
     // Selection helpers
+    const isAllPageSelected =
+        paginatedLogs.length > 0 && paginatedLogs.every((l) => selectedIds.has(l.id));
+
     const toggleSelectAll = () => {
-        if (selectedIds.size === paginatedLogs.length && paginatedLogs.length > 0) {
-            setSelectedIds(new Set());
+        if (isAllPageSelected) {
+            setSelectedIds((prev) => {
+                const next = new Set(prev);
+                paginatedLogs.forEach((l) => next.delete(l.id));
+                return next;
+            });
         } else {
-            setSelectedIds(new Set(paginatedLogs.map((l) => l.id)));
+            setSelectedIds((prev) => {
+                const next = new Set(prev);
+                paginatedLogs.forEach((l) => next.add(l.id));
+                return next;
+            });
         }
     };
 
@@ -440,6 +580,24 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                 </div>
             </div>
 
+            {/* Error Alert Banner */}
+            {error && (
+                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start sm:items-center gap-2.5 text-sm">
+                        <FaExclamationTriangle className="text-red-500 shrink-0 mt-0.5 sm:mt-0" />
+                        <span>{error}</span>
+                    </div>
+                    <button
+                        onClick={() => fetchErrorLogs(false)}
+                        disabled={isLoading || isRefreshing}
+                        className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 transition shrink-0 self-start sm:self-auto"
+                    >
+                        <FaSync className={isLoading || isRefreshing ? "animate-spin" : ""} />
+                        Tekrar Dene
+                    </button>
+                </div>
+            )}
+
             {/* Table Missing Alert */}
             {tableMissing && (
                 <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 space-y-3">
@@ -546,7 +704,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             return (
                                 <button
                                     key={idx}
-                                    onClick={() => setSearchQuery(pat.event)}
+                                    onClick={() => {
+                                        setSearchQuery(pat.event);
+                                        setCurrentPage(1);
+                                    }}
                                     className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/60 border border-gray-100 dark:border-white/5 hover:border-red-500/40 text-left transition space-y-2 group"
                                 >
                                     <div className="flex items-center justify-between gap-2">
@@ -583,7 +744,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
                     <input
                         type="text"
-                        placeholder="Hata mesajı, event, UID veya IP ara..."
+                        placeholder="Hata mesajı, event, uygulama, UID veya IP ara..."
                         value={searchQuery}
                         onChange={(e) => {
                             setSearchQuery(e.target.value);
@@ -593,7 +754,10 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     />
                     {searchQuery && (
                         <button
-                            onClick={() => setSearchQuery("")}
+                            onClick={() => {
+                                setSearchQuery("");
+                                setCurrentPage(1);
+                            }}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 text-xs"
                         >
                             <FaTimes />
@@ -660,7 +824,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                 <th className="p-3.5 pl-4 w-10">
                                     <input
                                         type="checkbox"
-                                        checked={paginatedLogs.length > 0 && selectedIds.size === paginatedLogs.length}
+                                        checked={isAllPageSelected}
                                         onChange={toggleSelectAll}
                                         className="rounded border-gray-300 dark:border-zinc-700 text-red-600 focus:ring-red-500"
                                     />
@@ -681,6 +845,20 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                                     <td colSpan={8} className="p-12 text-center text-gray-400">
                                         <FaSync className="animate-spin text-2xl mx-auto text-red-500 mb-2" />
                                         Hata kayıtları yükleniyor...
+                                    </td>
+                                </tr>
+                            ) : error && paginatedLogs.length === 0 ? (
+                                <tr>
+                                    <td colSpan={8} className="p-12 text-center text-red-500 dark:text-red-400 space-y-3">
+                                        <FaExclamationTriangle className="text-3xl mx-auto" />
+                                        <p className="text-sm font-medium">{error}</p>
+                                        <button
+                                            onClick={() => fetchErrorLogs(false)}
+                                            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition"
+                                        >
+                                            <FaSync />
+                                            Tekrar Dene
+                                        </button>
                                     </td>
                                 </tr>
                             ) : paginatedLogs.length === 0 ? (
@@ -975,7 +1153,7 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                             )}
 
                             {/* Metadata */}
-                            {selectedLog.metadata && (
+                            {Boolean(selectedLog.metadata) && (
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
                                         <span className="font-bold text-gray-900 dark:text-white flex items-center gap-1.5">

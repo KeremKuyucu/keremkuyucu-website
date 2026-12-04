@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
+import { buildCsvContent } from "@/lib/csv";
 import {
     FaChartBar,
     FaChartLine,
@@ -978,19 +979,19 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
         if (filteredLogs.length === 0) return;
         const headers = ["ID", "Tarih", "Olay (Event)", "Uygulama", "Platform", "Kullanici (UID)", "IP", "Ulke", "Sehir", "User Agent"];
         const rows = filteredLogs.map(log => [
-            `"${log.id || ""}"`,
-            `"${log.timestamp || ""}"`,
-            `"${log.event || ""}"`,
-            `"${log.app_name || ""}"`,
-            `"${log.platform || ""}"`,
-            `"${log.uid || ""}"`,
-            `"${log.ip_address || ""}"`,
-            `"${log.metadata?.country || ""}"`,
-            `"${log.metadata?.city || ""}"`,
-            `"${(log.user_agent || "").replace(/"/g, '""')}"`
+            log.id ?? "",
+            log.timestamp ?? "",
+            log.event ?? "",
+            log.app_name ?? "",
+            log.platform ?? "",
+            log.uid ?? "",
+            log.ip_address ?? "",
+            log.metadata?.country ?? "",
+            log.metadata?.city ?? "",
+            log.user_agent ?? ""
         ]);
 
-        const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+        const csvContent = buildCsvContent(headers, rows);
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -999,6 +1000,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 0);
     };
 
     const exportJSON = () => {
