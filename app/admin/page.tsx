@@ -20,7 +20,8 @@ import {
     FaChevronRight,
     FaExternalLinkAlt,
     FaShieldAlt,
-    FaBug
+    FaBug,
+    FaFilm
 } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { createClient } from "@/lib/supabase/client";
@@ -127,6 +128,11 @@ const MonitorManager = dynamic<AdminModuleProps>(
     { loading: () => <ModuleLoadingSkeleton />, ssr: false }
 );
 
+const MediaManager = dynamic<AdminModuleProps>(
+    () => import("@/app/components/admin/MediaManager"),
+    { loading: () => <ModuleLoadingSkeleton />, ssr: false }
+);
+
 // --- Admin Modules Configuration ---
 interface AdminModule {
     id: string;
@@ -189,6 +195,12 @@ const MODULES: AdminModule[] = [
         label: "Monitör",
         icon: FaServer,
         component: MonitorManager
+    },
+    {
+        id: "media",
+        label: "Medya",
+        icon: FaFilm,
+        component: MediaManager
     }
 ];
 
