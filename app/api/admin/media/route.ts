@@ -375,6 +375,117 @@ export async function POST(request: Request) {
         });
     }
 
+    if (action === "init_upload") {
+        const filename =
+            typeof body.filename === "string" ? body.filename.trim() : "";
+        const title = typeof body.title === "string" ? body.title.trim() : "";
+        const totalBytes = Number(body.totalBytes);
+        const mediaType =
+            body.mediaType === "series"
+                ? "series"
+                : body.mediaType === "movie"
+                ? "movie"
+                : null;
+
+        if (!filename) {
+            return NextResponse.json(
+                { error: "Dosya adı zorunludur." },
+                { status: 400 }
+            );
+        }
+
+        if (!Number.isInteger(totalBytes) || totalBytes <= 0) {
+            return NextResponse.json(
+                { error: "Geçerli bir dosya boyutu (totalBytes) zorunludur." },
+                { status: 400 }
+            );
+        }
+
+        if (!title) {
+            return NextResponse.json(
+                { error: "Başlık alanı zorunludur." },
+                { status: 400 }
+            );
+        }
+
+        if (!mediaType) {
+            return NextResponse.json(
+                { error: "Medya türü 'movie' veya 'series' olmalıdır." },
+                { status: 400 }
+            );
+        }
+
+        const payload: Record<string, unknown> = {
+            filename,
+            totalBytes,
+            title,
+            mediaType,
+        };
+
+        if (body.year !== undefined && body.year !== null && body.year !== "") {
+            const parsedYear = Number(body.year);
+            if (!Number.isInteger(parsedYear) || parsedYear < 1900 || parsedYear > 2100) {
+                return NextResponse.json(
+                    { error: "Yıl 1900 ile 2100 arasında bir tam sayı olmalıdır." },
+                    { status: 400 }
+                );
+            }
+            payload.year = parsedYear;
+        }
+
+        if (body.season !== undefined && body.season !== null && body.season !== "") {
+            const parsedSeason = Number(body.season);
+            if (!Number.isInteger(parsedSeason) || parsedSeason < 1 || parsedSeason > 999) {
+                return NextResponse.json(
+                    { error: "Sezon numarası geçerli bir pozitif tam sayı olmalıdır." },
+                    { status: 400 }
+                );
+            }
+            payload.season = parsedSeason;
+        }
+
+        if (body.episode !== undefined && body.episode !== null && body.episode !== "") {
+            const parsedEpisode = Number(body.episode);
+            if (!Number.isInteger(parsedEpisode) || parsedEpisode < 1 || parsedEpisode > 9999) {
+                return NextResponse.json(
+                    { error: "Bölüm numarası geçerli bir pozitif tam sayı olmalıdır." },
+                    { status: 400 }
+                );
+            }
+            payload.episode = parsedEpisode;
+        }
+
+        const upstream = await fetchMediaServer<{
+            ok?: boolean;
+            uploadId?: string;
+            uploadToken?: string;
+            chunkSize?: number;
+            expiresAt?: string | number;
+            targetRelativePath?: string;
+        }>(config, "/uploads/init", {
+            method: "POST",
+            body: payload,
+            timeoutMs: ACTION_TIMEOUT_MS,
+        });
+
+        if (!upstream.ok) {
+            return NextResponse.json(
+                { error: upstream.error || "Yükleme oturumu başlatılamadı." },
+                { status: upstream.status }
+            );
+        }
+
+        return NextResponse.json({
+            ok: true,
+            uploadBaseUrl: config.apiUrl,
+            uploadId: upstream.data?.uploadId,
+            uploadToken: upstream.data?.uploadToken,
+            chunkSize: upstream.data?.chunkSize,
+            expiresAt: upstream.data?.expiresAt,
+            targetRelativePath: upstream.data?.targetRelativePath,
+        });
+    }
+
     return NextResponse.json(
         { error: "Geçersiz işlem türü." },
         { status: 400 }

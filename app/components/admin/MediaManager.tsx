@@ -7,6 +7,8 @@ import {
     FaTv,
     FaHdd,
     FaCloudDownloadAlt,
+    FaCloudUploadAlt,
+    FaFileVideo,
     FaSync,
     FaPlus,
     FaTrash,
@@ -90,6 +92,166 @@ interface MediaManagerProps {
 
 const ACTIVE_JOB_STATUSES = new Set(["queued", "downloading", "processing"]);
 const POLL_INTERVAL_MS = 3000;
+const ALLOWED_UPLOAD_EXTENSIONS = new Set([".mp4", ".mkv", ".webm", ".mov", ".m4v", ".avi"]);
+const DEFAULT_UPLOAD_CHUNK_BYTES = 40 * 1024 * 1024;
+const MAX_CHUNK_RETRIES = 2;
+
+interface ParsedUploadMeta {
+    cleanTitle: string;
+    mediaType: MediaType;
+    season: number | null;
+    episode: number | null;
+    year: number | null;
+}
+
+function getFileExtension(filename: string): string {
+    const idx = filename.lastIndexOf(".");
+    if (idx <= 0) return ".mp4";
+    const ext = filename.slice(idx).toLowerCase();
+    return ALLOWED_UPLOAD_EXTENSIONS.has(ext) ? ext : ".mp4";
+}
+
+function sanitizePreviewSegment(value: string): string {
+    return value
+        .replace(/[<>:"/\\|?*\x00-\x1f]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function parseMediaMetadataFromFilename(filename: string): ParsedUploadMeta {
+    const withoutExt = filename.replace(/\.(mp4|mkv|webm|mov|m4v|avi)$/i, "");
+    let working = withoutExt.replace(/[._]+/g, " ").replace(/\s+/g, " ").trim();
+
+    let mediaType: MediaType = "movie";
+    let season: number | null = null;
+    let episode: number | null = null;
+    let year: number | null = null;
+
+    const seriesPatterns: Array<{
+        regex: RegExp;
+        extract: (m: RegExpMatchArray) => { s: number; e: number };
+    }> = [
+        {
+            regex: /\bS(\d{1,2})\s*[-.]?\s*E(\d{1,3})\b/i,
+            extract: (m) => ({ s: Number(m[1]), e: Number(m[2]) }),
+        },
+        {
+            regex: /\b(\d{1,2})x(\d{1,3})\b/i,
+            extract: (m) => ({ s: Number(m[1]), e: Number(m[2]) }),
+        },
+        {
+            regex: /(\d{1,2})\.?\s*Sezon\s*[-–—]?\s*(\d{1,3})\.?\s*B[oö]l[uü]m/i,
+            extract: (m) => ({ s: Number(m[1]), e: Number(m[2]) }),
+        },
+        {
+            regex: /Sezon\s*(\d{1,2})\s*[-–—]?\s*B[oö]l[uü]m\s*(\d{1,3})/i,
+            extract: (m) => ({ s: Number(m[1]), e: Number(m[2]) }),
+        },
+        {
+            regex: /Season\s*(\d{1,2})\s*[-–—]?\s*Episode\s*(\d{1,3})/i,
+            extract: (m) => ({ s: Number(m[1]), e: Number(m[2]) }),
+        },
+        {
+            regex: /(\d{1,3})\.?\s*B[oö]l[uü]m/i,
+            extract: (m) => ({ s: 1, e: Number(m[1]) }),
+        },
+        {
+            regex: /B[oö]l[uü]m\s*(\d{1,3})/i,
+            extract: (m) => ({ s: 1, e: Number(m[1]) }),
+        },
+    ];
+
+    for (const pattern of seriesPatterns) {
+        const match = working.match(pattern.regex);
+        if (match && match.index !== undefined) {
+            const parsed = pattern.extract(match);
+            if (parsed.s >= 1 && parsed.e >= 1) {
+                mediaType = "series";
+                season = parsed.s;
+                episode = parsed.e;
+                working = working.slice(0, match.index).trim();
+                break;
+            }
+        }
+    }
+
+    // Extract release year (prefer parenthesized/bracketed, else trailing 4-digit year)
+    const bracketYearMatch = working.match(/[\[(]((?:19|20)\d{2})[\])]/);
+    if (bracketYearMatch && bracketYearMatch.index !== undefined) {
+        year = Number(bracketYearMatch[1]);
+        working = `${working.slice(0, bracketYearMatch.index)} ${working.slice(
+            bracketYearMatch.index + bracketYearMatch[0].length
+        )}`.trim();
+    } else if (mediaType === "movie") {
+        const bareYearMatches = [...working.matchAll(/\b((?:19|20)\d{2})\b/g)];
+        if (bareYearMatches.length > 0) {
+            const lastMatch = bareYearMatches[bareYearMatches.length - 1];
+            const idx = lastMatch.index ?? 0;
+            const before = working.slice(0, idx).trim();
+            if (before.length > 0) {
+                year = Number(lastMatch[1]);
+                working = before;
+            }
+        }
+    }
+
+    // Strip common release/encoding noise tags
+    const noiseRegex =
+        /\b(2160p|1080p|720p|480p|4k|uhd|hdr10?|web[-\s]?dl|webrip|bluray|bdrip|dvdrip|hdrip|remux|x264|x265|h\.?264|h\.?265|hevc|av1|aac|ac3|dts|ddp5\.?1|10bit|dual|tr|dublaj|altyaz[ıi]l[ıi]|turkce)\b/gi;
+    const cleaned = working
+        .replace(noiseRegex, " ")
+        .replace(/[\[\](){}]+/g, " ")
+        .replace(/[-–—\s]+$/g, "")
+        .replace(/^[-–—\s]+/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    return {
+        cleanTitle: cleaned || withoutExt.trim(),
+        mediaType,
+        season,
+        episode,
+        year,
+    };
+}
+
+function buildPreviewJellyfinPath(params: {
+    filename: string;
+    title: string;
+    mediaType: MediaType;
+    year: string;
+    season: string;
+    episode: string;
+}): string {
+    const ext = getFileExtension(params.filename);
+    const safeTitle = sanitizePreviewSegment(params.title) || "Başlıksız";
+    if (params.mediaType === "series") {
+        const sNum = Math.max(1, Number.parseInt(params.season || "1", 10) || 1);
+        const eNum = Math.max(1, Number.parseInt(params.episode || "1", 10) || 1);
+        const ss = String(sNum).padStart(2, "0");
+        const ee = String(eNum).padStart(2, "0");
+        return `Diziler/${safeTitle}/Season ${ss}/${safeTitle} S${ss}E${ee}${ext}`;
+    }
+    const yNum = Number.parseInt(params.year || "", 10);
+    const folderAndBase =
+        Number.isInteger(yNum) && yNum >= 1900 && yNum <= 2100
+            ? `${safeTitle} (${yNum})`
+            : safeTitle;
+    return `Filmler/${folderAndBase}/${folderAndBase}${ext}`;
+}
+
+interface ChunkUploadError {
+    status?: number;
+    aborted?: boolean;
+    retryable: boolean;
+    message: string;
+}
+
+interface ActiveUploadSession {
+    uploadBaseUrl: string;
+    uploadId: string;
+    uploadToken: string;
+}
 
 function formatBytes(bytes?: number | null): string {
     if (bytes === undefined || bytes === null || !Number.isFinite(bytes) || bytes < 0) {
@@ -253,6 +415,28 @@ export default function MediaManager({ authToken }: MediaManagerProps) {
     const [formError, setFormError] = useState<string | null>(null);
     const [isSubmittingJob, setIsSubmittingJob] = useState<boolean>(false);
 
+    // Collapsible direct chunked PC upload state
+    const [isUploadOpen, setIsUploadOpen] = useState<boolean>(false);
+    const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
+    const [uploadFile, setUploadFile] = useState<File | null>(null);
+    const [uploadMediaType, setUploadMediaType] = useState<MediaType>("series");
+    const [uploadTitle, setUploadTitle] = useState<string>("");
+    const [uploadYear, setUploadYear] = useState<string>("");
+    const [uploadSeason, setUploadSeason] = useState<string>("1");
+    const [uploadEpisode, setUploadEpisode] = useState<string>("1");
+    const [uploadError, setUploadError] = useState<string | null>(null);
+    const [isUploading, setIsUploading] = useState<boolean>(false);
+    const [uploadStage, setUploadStage] = useState<string>("");
+    const [uploadProgress, setUploadProgress] = useState<number>(0);
+    const [uploadedBytes, setUploadedBytes] = useState<number>(0);
+    const [uploadSpeedBps, setUploadSpeedBps] = useState<number>(0);
+    const [uploadEtaSeconds, setUploadEtaSeconds] = useState<number | null>(null);
+    const [uploadChunkInfo, setUploadChunkInfo] = useState<{ current: number; total: number } | null>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
+    const uploadCancelledRef = useRef<boolean>(false);
+    const activeUploadSessionRef = useRef<ActiveUploadSession | null>(null);
+
     // Per-job action loading state
     const [busyJobIds, setBusyJobIds] = useState<Record<string, boolean>>({});
 
@@ -276,6 +460,20 @@ export default function MediaManager({ authToken }: MediaManagerProps) {
         return () => {
             if (noticeTimerRef.current) {
                 clearTimeout(noticeTimerRef.current);
+            }
+            if (uploadXhrRef.current) {
+                uploadCancelledRef.current = true;
+                uploadXhrRef.current.abort();
+                uploadXhrRef.current = null;
+            }
+            if (activeUploadSessionRef.current) {
+                const { uploadBaseUrl, uploadId, uploadToken } = activeUploadSessionRef.current;
+                activeUploadSessionRef.current = null;
+                fetch(`${uploadBaseUrl}/uploads/${encodeURIComponent(uploadId)}`, {
+                    method: "DELETE",
+                    headers: { "X-Upload-Token": uploadToken },
+                    keepalive: true,
+                }).catch(() => null);
             }
         };
     }, []);
@@ -571,6 +769,414 @@ export default function MediaManager({ authToken }: MediaManagerProps) {
         }
     };
 
+    const handleSelectUploadFile = useCallback((file: File | null) => {
+        setUploadError(null);
+        if (!file) {
+            setUploadFile(null);
+            return;
+        }
+        const dotIdx = file.name.lastIndexOf(".");
+        const ext = dotIdx > 0 ? file.name.slice(dotIdx).toLowerCase() : "";
+        if (ext && !ALLOWED_UPLOAD_EXTENSIONS.has(ext) && !file.type.startsWith("video/")) {
+            setUploadError(
+                "Desteklenen video formatları: .mp4, .mkv, .webm, .mov, .m4v, .avi"
+            );
+            return;
+        }
+        if (file.size <= 0) {
+            setUploadError("Seçilen dosya boş görünüyor.");
+            return;
+        }
+
+        setUploadFile(file);
+        const parsed = parseMediaMetadataFromFilename(file.name);
+        setUploadTitle(parsed.cleanTitle);
+        setUploadMediaType(parsed.mediaType);
+        setUploadYear(parsed.year ? String(parsed.year) : "");
+        setUploadSeason(parsed.season ? String(parsed.season) : "1");
+        setUploadEpisode(parsed.episode ? String(parsed.episode) : "1");
+    }, []);
+
+    const uploadSingleChunk = useCallback(
+        (
+            session: ActiveUploadSession,
+            chunk: Blob,
+            offset: number,
+            totalBytes: number,
+            startedAtMs: number
+        ): Promise<{ receivedBytes: number }> => {
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                uploadXhrRef.current = xhr;
+
+                const url = `${session.uploadBaseUrl}/uploads/${encodeURIComponent(
+                    session.uploadId
+                )}/chunk?offset=${offset}`;
+
+                xhr.open("PUT", url, true);
+                xhr.setRequestHeader("X-Upload-Token", session.uploadToken);
+                xhr.setRequestHeader("Content-Type", "application/octet-stream");
+
+                xhr.upload.onprogress = (event) => {
+                    const loadedInChunk = event.lengthComputable
+                        ? Math.min(chunk.size, event.loaded)
+                        : Math.min(chunk.size, event.loaded);
+                    const currentTotalUploaded = Math.min(totalBytes, offset + loadedInChunk);
+                    const elapsedSec = Math.max(0.25, (Date.now() - startedAtMs) / 1000);
+                    const speed = currentTotalUploaded / elapsedSec;
+                    const remaining = Math.max(0, totalBytes - currentTotalUploaded);
+                    const pct = totalBytes > 0 ? (currentTotalUploaded / totalBytes) * 100 : 0;
+
+                    setUploadedBytes(currentTotalUploaded);
+                    setUploadProgress(Math.min(99.9, pct));
+                    setUploadSpeedBps(speed);
+                    setUploadEtaSeconds(speed > 0 ? remaining / speed : null);
+                };
+
+                xhr.onload = () => {
+                    uploadXhrRef.current = null;
+                    let data: Record<string, unknown> | null = null;
+                    try {
+                        data = xhr.responseText ? (JSON.parse(xhr.responseText) as Record<string, unknown>) : null;
+                    } catch {
+                        data = null;
+                    }
+
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        const received =
+                            typeof data?.receivedBytes === "number"
+                                ? data.receivedBytes
+                                : offset + chunk.size;
+                        resolve({ receivedBytes: received });
+                        return;
+                    }
+
+                    const rawMsg =
+                        (typeof data?.error === "string" && data.error) ||
+                        (typeof data?.detail === "string" && data.detail) ||
+                        (typeof data?.message === "string" && data.message) ||
+                        "";
+
+                    if (xhr.status === 507) {
+                        const err: ChunkUploadError = {
+                            status: 507,
+                            retryable: false,
+                            message:
+                                rawMsg ||
+                                "100 GB medya kotası aşıldı! Yeni yükleme için kütüphaneden dosya silin.",
+                        };
+                        reject(err);
+                        return;
+                    }
+
+                    const err: ChunkUploadError = {
+                        status: xhr.status,
+                        retryable: xhr.status >= 500,
+                        message: rawMsg || `Parça yükleme hatası (HTTP ${xhr.status}).`,
+                    };
+                    reject(err);
+                };
+
+                xhr.onerror = () => {
+                    uploadXhrRef.current = null;
+                    const err: ChunkUploadError = {
+                        status: 0,
+                        retryable: true,
+                        message: "Medya sunucusuna bağlantı kesildi (CORS veya ağ hatası).",
+                    };
+                    reject(err);
+                };
+
+                xhr.ontimeout = () => {
+                    uploadXhrRef.current = null;
+                    const err: ChunkUploadError = {
+                        status: 0,
+                        retryable: true,
+                        message: "Parça yükleme zaman aşımına uğradı.",
+                    };
+                    reject(err);
+                };
+
+                xhr.onabort = () => {
+                    uploadXhrRef.current = null;
+                    const err: ChunkUploadError = {
+                        aborted: true,
+                        retryable: false,
+                        message: "Yükleme iptal edildi.",
+                    };
+                    reject(err);
+                };
+
+                xhr.send(chunk);
+            });
+        },
+        []
+    );
+
+    const cancelRemoteUploadSession = useCallback(async (session: ActiveUploadSession | null) => {
+        if (!session) return;
+        try {
+            await fetch(
+                `${session.uploadBaseUrl}/uploads/${encodeURIComponent(session.uploadId)}`,
+                {
+                    method: "DELETE",
+                    headers: { "X-Upload-Token": session.uploadToken },
+                }
+            );
+        } catch {
+            // Best-effort cleanup
+        }
+    }, []);
+
+    const handleCancelUpload = useCallback(async () => {
+        uploadCancelledRef.current = true;
+        if (uploadXhrRef.current) {
+            uploadXhrRef.current.abort();
+            uploadXhrRef.current = null;
+        }
+        const session = activeUploadSessionRef.current;
+        activeUploadSessionRef.current = null;
+        await cancelRemoteUploadSession(session);
+        setIsUploading(false);
+        setUploadStage("");
+        setUploadSpeedBps(0);
+        setUploadEtaSeconds(null);
+        setUploadChunkInfo(null);
+        showNotice("error", "Yükleme iptal edildi ve geçici dosyalar temizlendi.");
+    }, [cancelRemoteUploadSession, showNotice]);
+
+    const handleStartUpload = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setUploadError(null);
+
+        if (!uploadFile) {
+            setUploadError("Lütfen yüklenecek bir video dosyası seçin.");
+            return;
+        }
+
+        const cleanTitle = uploadTitle.trim();
+        if (!cleanTitle) {
+            setUploadError("Film veya dizi başlığı zorunludur.");
+            return;
+        }
+
+        const initPayload: Record<string, unknown> = {
+            action: "init_upload",
+            filename: uploadFile.name,
+            totalBytes: uploadFile.size,
+            title: cleanTitle,
+            mediaType: uploadMediaType,
+        };
+
+        if (uploadMediaType === "movie" && uploadYear.trim()) {
+            const parsedYear = Number(uploadYear.trim());
+            if (!Number.isInteger(parsedYear) || parsedYear < 1900 || parsedYear > 2100) {
+                setUploadError("Yıl 1900-2100 arasında geçerli bir sayı olmalıdır.");
+                return;
+            }
+            initPayload.year = parsedYear;
+        }
+
+        if (uploadMediaType === "series") {
+            if (uploadSeason.trim()) {
+                const parsedSeason = Number(uploadSeason.trim());
+                if (!Number.isInteger(parsedSeason) || parsedSeason < 1) {
+                    setUploadError("Sezon numarası 1 veya daha büyük bir tam sayı olmalıdır.");
+                    return;
+                }
+                initPayload.season = parsedSeason;
+            }
+            if (uploadEpisode.trim()) {
+                const parsedEpisode = Number(uploadEpisode.trim());
+                if (!Number.isInteger(parsedEpisode) || parsedEpisode < 1) {
+                    setUploadError("Bölüm numarası 1 veya daha büyük bir tam sayı olmalıdır.");
+                    return;
+                }
+                initPayload.episode = parsedEpisode;
+            }
+        }
+
+        uploadCancelledRef.current = false;
+        setIsUploading(true);
+        setUploadProgress(0);
+        setUploadedBytes(0);
+        setUploadSpeedBps(0);
+        setUploadEtaSeconds(null);
+        setUploadChunkInfo(null);
+        setUploadStage("Yükleme oturumu başlatılıyor...");
+
+        let session: ActiveUploadSession | null = null;
+        try {
+            // 1. Initialize short-lived upload session via Next.js admin proxy (never exposes MEDIA_API_KEY)
+            const initRes = await fetch("/api/admin/media", {
+                method: "POST",
+                headers: getAuthHeaders(authToken, { "Content-Type": "application/json" }),
+                body: JSON.stringify(initPayload),
+            });
+            const initData = await initRes.json().catch(() => null);
+
+            if (!initRes.ok || !initData?.uploadId || !initData?.uploadToken || !initData?.uploadBaseUrl) {
+                const message =
+                    initRes.status === 507
+                        ? initData?.error ||
+                          "Bu dosya 100 GB medya kotasını aşıyor! Kütüphaneden yer açın."
+                        : initData?.error || `Yükleme başlatılamadı (HTTP ${initRes.status}).`;
+                setUploadError(message);
+                showNotice("error", message);
+                return;
+            }
+
+            session = {
+                uploadBaseUrl: String(initData.uploadBaseUrl).replace(/\/+$/, ""),
+                uploadId: String(initData.uploadId),
+                uploadToken: String(initData.uploadToken),
+            };
+            activeUploadSessionRef.current = session;
+
+            const chunkSize =
+                typeof initData.chunkSize === "number" && initData.chunkSize > 0
+                    ? initData.chunkSize
+                    : DEFAULT_UPLOAD_CHUNK_BYTES;
+            const totalBytes = uploadFile.size;
+            const totalChunks = Math.max(1, Math.ceil(totalBytes / chunkSize));
+            const startedAtMs = Date.now();
+
+            // 2. Upload chunks sequentially directly to media-worker using scoped X-Upload-Token
+            let offset = 0;
+            let chunkIndex = 0;
+            while (offset < totalBytes) {
+                if (uploadCancelledRef.current) {
+                    return;
+                }
+
+                chunkIndex += 1;
+                const end = Math.min(totalBytes, offset + chunkSize);
+                const chunk = uploadFile.slice(offset, end);
+                setUploadChunkInfo({ current: chunkIndex, total: totalChunks });
+                setUploadStage(`Parça ${chunkIndex} / ${totalChunks} yükleniyor...`);
+
+                let uploadedOffset = offset;
+                let attempt = 0;
+                while (true) {
+                    if (uploadCancelledRef.current) {
+                        return;
+                    }
+                    try {
+                        const result = await uploadSingleChunk(
+                            session,
+                            chunk,
+                            offset,
+                            totalBytes,
+                            startedAtMs
+                        );
+                        uploadedOffset = result.receivedBytes;
+                        break;
+                    } catch (err) {
+                        const chunkErr = err as ChunkUploadError;
+                        if (chunkErr?.aborted || uploadCancelledRef.current) {
+                            return;
+                        }
+                        if (chunkErr?.retryable && attempt < MAX_CHUNK_RETRIES) {
+                            attempt += 1;
+                            setUploadStage(
+                                `Ağ kesintisi — Parça ${chunkIndex}/${totalChunks} yeniden deneniyor (${attempt}/${MAX_CHUNK_RETRIES})...`
+                            );
+                            await new Promise((resolve) =>
+                                setTimeout(resolve, 1000 * attempt)
+                            );
+                            continue;
+                        }
+                        throw new Error(chunkErr?.message || "Parça yüklenirken hata oluştu.");
+                    }
+                }
+
+                offset = Math.max(end, uploadedOffset);
+                setUploadedBytes(Math.min(totalBytes, offset));
+                setUploadProgress(Math.min(99.9, (offset / totalBytes) * 100));
+            }
+
+            if (uploadCancelledRef.current) {
+                return;
+            }
+
+            // 3. Finalize upload & trigger Jellyfin library refresh
+            setUploadStage("Dosya doğrulanıyor ve Jellyfin yenileniyor...");
+            const completeRes = await fetch(
+                `${session.uploadBaseUrl}/uploads/${encodeURIComponent(session.uploadId)}/complete`,
+                {
+                    method: "POST",
+                    headers: {
+                        "X-Upload-Token": session.uploadToken,
+                        Accept: "application/json",
+                    },
+                }
+            );
+            const completeData = await completeRes.json().catch(() => null);
+            if (!completeRes.ok) {
+                const errMsg =
+                    completeData?.error ||
+                    completeData?.detail ||
+                    completeData?.message ||
+                    `Yükleme tamamlanamadı (HTTP ${completeRes.status}).`;
+                throw new Error(String(errMsg));
+            }
+
+            activeUploadSessionRef.current = null;
+            setUploadProgress(100);
+            setUploadedBytes(totalBytes);
+            showNotice("success", "Sunucuya yüklendi ve Jellyfin yenilendi");
+
+            setUploadFile(null);
+            if (fileInputRef.current) {
+                fileInputRef.current.value = "";
+            }
+            if (uploadMediaType === "series" && uploadEpisode.trim()) {
+                const nextEp = Number(uploadEpisode.trim());
+                if (Number.isInteger(nextEp) && nextEp >= 1) {
+                    setUploadEpisode(String(nextEp + 1));
+                }
+            }
+            setIsUploadOpen(false);
+            fetchMediaState(true);
+        } catch (err) {
+            if (!uploadCancelledRef.current) {
+                const message =
+                    err instanceof Error ? err.message : "Dosya yükleme sırasında hata oluştu.";
+                setUploadError(message);
+                showNotice("error", message);
+                if (activeUploadSessionRef.current) {
+                    const failedSession = activeUploadSessionRef.current;
+                    activeUploadSessionRef.current = null;
+                    await cancelRemoteUploadSession(failedSession);
+                }
+            }
+        } finally {
+            uploadXhrRef.current = null;
+            setIsUploading(false);
+            setUploadStage("");
+            setUploadSpeedBps(0);
+            setUploadEtaSeconds(null);
+            setUploadChunkInfo(null);
+        }
+    };
+
+    const uploadPreviewPath = useMemo(() => {
+        if (!uploadFile) return null;
+        return buildPreviewJellyfinPath({
+            filename: uploadFile.name,
+            title: uploadTitle,
+            mediaType: uploadMediaType,
+            year: uploadYear,
+            season: uploadSeason,
+            episode: uploadEpisode,
+        });
+    }, [uploadFile, uploadTitle, uploadMediaType, uploadYear, uploadSeason, uploadEpisode]);
+
+    const uploadExceedsQuota = useMemo(() => {
+        if (!uploadFile || !status) return false;
+        return uploadFile.size > status.remainingQuotaBytes;
+    }, [uploadFile, status]);
+
     const quotaPercent = useMemo(() => {
         if (!status) return 0;
         if (typeof status.quotaPercent === "number" && Number.isFinite(status.quotaPercent)) {
@@ -760,7 +1366,23 @@ export default function MediaManager({ authToken }: MediaManagerProps) {
                         <button
                             type="button"
                             onClick={() => {
+                                setIsUploadOpen((prev) => !prev);
+                                setIsFormOpen(false);
+                                setUploadError(null);
+                            }}
+                            className="px-4 py-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer"
+                        >
+                            {isUploadOpen ? <FaChevronUp /> : <FaCloudUploadAlt />}
+                            <span>Bilgisayardan Yükle</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => {
                                 setIsFormOpen((prev) => !prev);
+                                if (!isUploading) {
+                                    setIsUploadOpen(false);
+                                }
                                 setFormError(null);
                             }}
                             className="px-4 py-2.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-violet-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer"
@@ -859,6 +1481,351 @@ export default function MediaManager({ authToken }: MediaManagerProps) {
                     </div>
                 )}
             </div>
+
+            {/* Collapsible Direct PC Chunked Upload Card */}
+            {isUploadOpen && (
+                <form
+                    onSubmit={handleStartUpload}
+                    className="bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl p-5 sm:p-6 rounded-3xl border border-cyan-500/30 shadow-sm space-y-4"
+                >
+                    <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                            <FaCloudUploadAlt className="text-cyan-500 text-lg" />
+                            <div>
+                                <h3 className="text-base font-extrabold text-gray-900 dark:text-white">
+                                    Bilgisayardan Yükle (Doğrudan Parçalı Yükleme)
+                                </h3>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">
+                                    Büyük MP4/MKV dosyaları 40 MB parçalar halinde doğrudan medya sunucusuna aktarılır.
+                                </p>
+                            </div>
+                        </div>
+                        {!isUploading && (
+                            <button
+                                type="button"
+                                onClick={() => setIsUploadOpen(false)}
+                                className="p-2 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                                title="Kapat"
+                            >
+                                <FaTimes />
+                            </button>
+                        )}
+                    </div>
+
+                    {/* Drag & Drop File Picker */}
+                    <div
+                        onDragOver={(e) => {
+                            e.preventDefault();
+                            if (!isUploading) setIsDraggingFile(true);
+                        }}
+                        onDragLeave={() => setIsDraggingFile(false)}
+                        onDrop={(e) => {
+                            e.preventDefault();
+                            setIsDraggingFile(false);
+                            if (isUploading) return;
+                            const dropped = e.dataTransfer.files?.[0] ?? null;
+                            if (dropped) {
+                                handleSelectUploadFile(dropped);
+                            }
+                        }}
+                        onClick={() => {
+                            if (!isUploading) {
+                                fileInputRef.current?.click();
+                            }
+                        }}
+                        className={`rounded-2xl border-2 border-dashed p-5 sm:p-6 transition-all text-center ${
+                            isUploading
+                                ? "border-cyan-500/30 bg-cyan-500/5 cursor-default"
+                                : isDraggingFile
+                                ? "border-cyan-500 bg-cyan-500/10 cursor-pointer"
+                                : "border-gray-300 dark:border-zinc-700 hover:border-cyan-500/60 bg-gray-50/60 dark:bg-zinc-950/40 cursor-pointer"
+                        }`}
+                    >
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="video/*,.mp4,.mkv,.webm,.mov,.m4v,.avi"
+                            disabled={isUploading}
+                            onChange={(e) => {
+                                const file = e.target.files?.[0] ?? null;
+                                handleSelectUploadFile(file);
+                            }}
+                            className="hidden"
+                        />
+
+                        {uploadFile ? (
+                            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                                        <FaFileVideo />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-sm font-bold text-gray-900 dark:text-white truncate">
+                                            {uploadFile.name}
+                                        </p>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                                            Boyut:{" "}
+                                            <span className="font-bold text-gray-700 dark:text-gray-200">
+                                                {formatBytes(uploadFile.size)}
+                                            </span>
+                                            {status && (
+                                                <>
+                                                    {" "}
+                                                    • Kalan kota:{" "}
+                                                    <span
+                                                        className={
+                                                            uploadExceedsQuota
+                                                                ? "font-bold text-red-600 dark:text-red-400"
+                                                                : "font-bold text-emerald-600 dark:text-emerald-400"
+                                                        }
+                                                    >
+                                                        {formatBytes(status.remainingQuotaBytes)}
+                                                    </span>
+                                                </>
+                                            )}
+                                        </p>
+                                    </div>
+                                </div>
+                                {!isUploading && (
+                                    <button
+                                        type="button"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setUploadFile(null);
+                                            setUploadError(null);
+                                            if (fileInputRef.current) {
+                                                fileInputRef.current.value = "";
+                                            }
+                                        }}
+                                        className="px-3 py-1.5 rounded-xl bg-gray-200/80 dark:bg-zinc-800 hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 text-xs font-bold text-gray-600 dark:text-gray-300 transition-colors shrink-0 cursor-pointer"
+                                    >
+                                        Değiştir
+                                    </button>
+                                )}
+                            </div>
+                        ) : (
+                            <div className="space-y-1.5">
+                                <div className="w-11 h-11 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xl mx-auto">
+                                    <FaCloudUploadAlt />
+                                </div>
+                                <p className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                                    Video dosyasını sürükleyip bırakın veya seçmek için tıklayın
+                                </p>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">
+                                    MP4, MKV, WEBM, MOV, M4V, AVI • Dosya adından Dizi/Film, Sezon/Bölüm veya Yıl otomatik algılanır
+                                </p>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Quota Overflow Pre-warning */}
+                    {uploadExceedsQuota && uploadFile && status && (
+                        <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center gap-2">
+                            <FaExclamationTriangle className="shrink-0" />
+                            <span>
+                                Seçilen dosya ({formatBytes(uploadFile.size)}) kalan 100 GB medya kotasını (
+                                {formatBytes(status.remainingQuotaBytes)}) aşıyor. Lütfen önce kütüphaneden yer açın.
+                            </span>
+                        </div>
+                    )}
+
+                    {/* Media Type Segmented Toggle */}
+                    <div className="inline-flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl">
+                        <button
+                            type="button"
+                            disabled={isUploading}
+                            onClick={() => setUploadMediaType("series")}
+                            className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-60 ${
+                                uploadMediaType === "series"
+                                    ? "bg-white dark:bg-zinc-700 text-violet-600 dark:text-violet-300 shadow-sm"
+                                    : "text-gray-500 hover:text-gray-900 dark:hover:text-white"
+                            }`}
+                        >
+                            <FaTv /> Dizi
+                        </button>
+                        <button
+                            type="button"
+                            disabled={isUploading}
+                            onClick={() => setUploadMediaType("movie")}
+                            className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-60 ${
+                                uploadMediaType === "movie"
+                                    ? "bg-white dark:bg-zinc-700 text-fuchsia-600 dark:text-fuchsia-300 shadow-sm"
+                                    : "text-gray-500 hover:text-gray-900 dark:hover:text-white"
+                            }`}
+                        >
+                            <FaFilm /> Film
+                        </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold text-gray-600 dark:text-gray-300">
+                                {uploadMediaType === "series" ? "Dizi Adı" : "Film Adı"}
+                            </label>
+                            <input
+                                type="text"
+                                required
+                                disabled={isUploading}
+                                placeholder={
+                                    uploadMediaType === "series"
+                                        ? "Örn: Breaking Bad"
+                                        : "Örn: Dune Part Two"
+                                }
+                                value={uploadTitle}
+                                onChange={(e) => setUploadTitle(e.target.value)}
+                                className="w-full px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 border border-transparent focus:border-cyan-500 focus:outline-none text-sm placeholder-gray-400 disabled:opacity-60"
+                            />
+                        </div>
+
+                        {uploadMediaType === "series" ? (
+                            <div className="grid grid-cols-2 gap-3">
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-bold text-gray-600 dark:text-gray-300">
+                                        Sezon
+                                    </label>
+                                    <input
+                                        type="number"
+                                        min={1}
+                                        max={999}
+                                        disabled={isUploading}
+                                        placeholder="1"
+                                        value={uploadSeason}
+                                        onChange={(e) => setUploadSeason(e.target.value)}
+                                        className="w-full px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 border border-transparent focus:border-cyan-500 focus:outline-none text-sm placeholder-gray-400 disabled:opacity-60"
+                                    />
+                                </div>
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-bold text-gray-600 dark:text-gray-300">
+                                        Bölüm
+                                    </label>
+                                    <input
+                                        type="number"
+                                        min={1}
+                                        max={9999}
+                                        disabled={isUploading}
+                                        placeholder="1"
+                                        value={uploadEpisode}
+                                        onChange={(e) => setUploadEpisode(e.target.value)}
+                                        className="w-full px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 border border-transparent focus:border-cyan-500 focus:outline-none text-sm placeholder-gray-400 disabled:opacity-60"
+                                    />
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="space-y-1.5">
+                                <label className="text-xs font-bold text-gray-600 dark:text-gray-300">
+                                    Yıl (Opsiyonel)
+                                </label>
+                                <input
+                                    type="number"
+                                    min={1900}
+                                    max={2100}
+                                    disabled={isUploading}
+                                    placeholder="2024"
+                                    value={uploadYear}
+                                    onChange={(e) => setUploadYear(e.target.value)}
+                                    className="w-full px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 border border-transparent focus:border-cyan-500 focus:outline-none text-sm placeholder-gray-400 disabled:opacity-60"
+                                />
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Live Jellyfin Destination Path Preview */}
+                    {uploadPreviewPath && (
+                        <div className="px-3.5 py-2.5 rounded-xl bg-gray-100/80 dark:bg-zinc-950/70 border border-gray-200/70 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
+                            <span className="font-bold text-gray-500 dark:text-gray-400 shrink-0">
+                                Hedef Jellyfin Yolu:
+                            </span>
+                            <span
+                                className="font-mono text-gray-800 dark:text-cyan-300 truncate"
+                                title={uploadPreviewPath}
+                            >
+                                /srv/media/{uploadPreviewPath}
+                            </span>
+                        </div>
+                    )}
+
+                    {/* Real-time Chunked Upload Progress */}
+                    {isUploading && uploadFile && (
+                        <div className="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/25 space-y-2.5">
+                            <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                                <span className="text-cyan-700 dark:text-cyan-300">
+                                    {uploadStage || "Yükleniyor..."}
+                                </span>
+                                <span className="text-gray-900 dark:text-white">
+                                    %{uploadProgress.toFixed(1)}
+                                </span>
+                            </div>
+
+                            <div className="w-full h-2.5 bg-gray-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                                <div
+                                    className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 transition-all duration-200"
+                                    style={{ width: `${Math.max(1, uploadProgress)}%` }}
+                                />
+                            </div>
+
+                            <div className="flex items-center justify-between gap-2 flex-wrap text-xs text-gray-500 dark:text-gray-400 font-semibold">
+                                <span>
+                                    {formatBytes(uploadedBytes)} / {formatBytes(uploadFile.size)}
+                                    {uploadChunkInfo
+                                        ? ` • Parça ${uploadChunkInfo.current}/${uploadChunkInfo.total}`
+                                        : ""}
+                                </span>
+                                <span className="flex items-center gap-3">
+                                    {uploadSpeedBps > 0 && (
+                                        <span className="text-cyan-600 dark:text-cyan-400">
+                                            {formatSpeed(uploadSpeedBps)}
+                                        </span>
+                                    )}
+                                    {uploadEtaSeconds !== null && (
+                                        <span>Kalan: {formatEta(uploadEtaSeconds)}</span>
+                                    )}
+                                </span>
+                            </div>
+                        </div>
+                    )}
+
+                    {uploadError && (
+                        <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center gap-2">
+                            <FaExclamationTriangle className="shrink-0" />
+                            <span>{uploadError}</span>
+                        </div>
+                    )}
+
+                    <div className="flex items-center justify-end gap-2.5 pt-1">
+                        {isUploading ? (
+                            <button
+                                type="button"
+                                onClick={handleCancelUpload}
+                                className="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-600 dark:text-red-400 border border-red-500/30 text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer"
+                            >
+                                <FaStop className="text-xs" />
+                                <span>İptal Et</span>
+                            </button>
+                        ) : (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsUploadOpen(false);
+                                        setUploadError(null);
+                                    }}
+                                    className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300 text-sm font-bold hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                                >
+                                    Vazgeç
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={!uploadFile || uploadExceedsQuota}
+                                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-violet-600 text-white text-sm font-bold shadow-lg shadow-cyan-500/20 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                                >
+                                    <FaCloudUploadAlt />
+                                    <span>Sunucuya Yükle</span>
+                                </button>
+                            </>
+                        )}
+                    </div>
+                </form>
+            )}
 
             {/* Collapsible New Download Form */}
             {isFormOpen && (
