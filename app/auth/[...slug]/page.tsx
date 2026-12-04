@@ -13,6 +13,7 @@ import {
   TosContent,
   DeleteAccountContent,
 } from "@/app/data/auth-content";
+import { buildAuthDocMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string[] }>;
@@ -31,10 +32,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const doc = contentMap ? contentMap[parsed.lang] : null;
   if (!doc) return { title: "Page Not Found" };
 
-  return {
-    title: doc.metadata.title,
-    description: doc.metadata.description,
-  };
+  return buildAuthDocMetadata(
+    parsed.lang,
+    parsed.pageSlug,
+    doc.metadata.title,
+    doc.metadata.description
+  );
 }
 
 export default async function DynamicAuthPage({ params }: PageProps) {

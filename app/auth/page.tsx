@@ -3,11 +3,34 @@ import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import AuthAppCards from "@/app/components/auth/AuthAppCards";
 import type { Metadata } from "next";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
+
+const AUTH_HOME_URL = `${SITE_URL}/auth`;
+const AUTH_HOME_TITLE = "Kerem Kuyucu – Apps & Authentication";
+const AUTH_HOME_DESCRIPTION =
+  "Learn about applications developed by Kerem Kuyucu and the shared authentication service.";
 
 export const metadata: Metadata = {
-  title: "Kerem Kuyucu – Apps & Authentication",
-  description:
-    "Learn about applications developed by Kerem Kuyucu and the shared authentication service.",
+  title: AUTH_HOME_TITLE,
+  description: AUTH_HOME_DESCRIPTION,
+  alternates: {
+    canonical: AUTH_HOME_URL,
+  },
+  openGraph: {
+    title: AUTH_HOME_TITLE,
+    description: AUTH_HOME_DESCRIPTION,
+    url: AUTH_HOME_URL,
+    siteName: "Kerem Kuyucu",
+    locale: "en_US",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: AUTH_HOME_TITLE,
+    description: AUTH_HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function AuthHomePage() {
@@ -34,11 +57,11 @@ export default function AuthHomePage() {
         </p>
         <p className="text-gray-500 dark:text-gray-500 text-sm">
           By signing in, you agree to our shared{" "}
-          <Link href="/auth/en/tos" className="text-blue-600 dark:text-blue-400 hover:underline">
+          <Link href="/auth/eng/tos" className="text-blue-600 dark:text-blue-400 hover:underline">
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link href="/auth/en/privacy" className="text-blue-600 dark:text-blue-400 hover:underline">
+          <Link href="/auth/eng/privacy" className="text-blue-600 dark:text-blue-400 hover:underline">
             Privacy Policy
           </Link>
           .
@@ -66,19 +89,19 @@ export default function AuthHomePage() {
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
             <Link
-              href="/auth/en/privacy"
+              href="/auth/eng/privacy"
               className="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
               Privacy Policy →
             </Link>
             <Link
-              href="/auth/en/tos"
+              href="/auth/eng/tos"
               className="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
               Terms of Service →
             </Link>
             <Link
-              href="/auth/en/delete-account"
+              href="/auth/eng/delete-account"
               className="text-sm text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
             >
               Delete Account →
