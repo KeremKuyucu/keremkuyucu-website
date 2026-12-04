@@ -8,6 +8,7 @@ import WebsiteVisitorTracker from "@/app/components/analytics/WebsiteVisitorTrac
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/app/components/providers/ThemeProvider";
+import HtmlLangSync from "@/app/components/layout/HtmlLangSync";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -94,6 +95,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
+        <HtmlLangSync />
         {children}
         <Analytics />
         <WebsiteVisitorTracker />

@@ -1,7 +1,8 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategoryBySlug, getAllCategorySlugs } from "@/app/data/projects";
 import ProjectDetailClient from "@/app/components/projects/ProjectDetailClient";
+import { buildLocalizedPageMetadata } from "@/lib/seo";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -18,32 +19,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     const mainImage = category.projects[0]?.imageUrl || "/imgs/logo.png";
 
-    return {
+    return buildLocalizedPageMetadata({
         title: `${category.info.name} - Kerem Kuyucu`,
         description: category.info.description,
-        openGraph: {
-            title: `${category.info.name} - Kerem Kuyucu`,
-            description: category.info.description,
-            url: `https://keremkuyucu.com.tr/tr/projects/${slug}`,
-            siteName: "Kerem Kuyucu",
-            locale: "tr_TR",
-            type: "website",
-            images: [
-                {
-                    url: mainImage,
-                    width: 1200,
-                    height: 630,
-                    alt: category.info.name,
-                },
-            ],
+        lang: "tr",
+        enPath: `/projects/${slug}`,
+        trPath: `/tr/projects/${slug}`,
+        type: "website",
+        image: {
+            url: mainImage,
+            width: 1200,
+            height: 630,
+            alt: category.info.name,
         },
-        twitter: {
-            card: "summary_large_image",
-            title: `${category.info.name} - Kerem Kuyucu`,
-            description: category.info.description,
-            images: [mainImage],
-        },
-    };
+    });
 }
 
 export default async function TurkishProjectDetailPage({ params }: PageProps) {
