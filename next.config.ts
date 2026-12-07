@@ -8,7 +8,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://drdepo.sanayi.gov.tr https://*.supabase.co https://lh3.googleusercontent.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://media-api.keremkuyucu.com.tr https://va.vercel-scripts.com https://vitals.vercel-insights.com https://api.iconify.design https://api.unisvg.com https://api.simplesvg.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://va.vercel-scripts.com https://vitals.vercel-insights.com https://api.iconify.design https://api.unisvg.com https://api.simplesvg.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
