@@ -160,7 +160,6 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
             ],
             techStack: ["Next.js", "Supabase", "Resend", "Tailwind CSS", "TypeScript"],
             githubLink: "https://github.com/KeremKuyucu/egl-yillik",
-            viewLink: "https://egl.keremkuyucu.com.tr",
         }
     ]
 };
@@ -242,7 +241,6 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
             ],
             techStack: ["Next.js", "Supabase", "Resend", "Tailwind CSS", "TypeScript"],
             githubLink: "https://github.com/KeremKuyucu/egl-yillik",
-            viewLink: "https://egl.keremkuyucu.com.tr",
         }
     ]
 };
