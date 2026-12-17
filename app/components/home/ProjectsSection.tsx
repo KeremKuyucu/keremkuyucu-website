@@ -95,7 +95,7 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
         </span>
 
         <div
-          className={`w-full ${stageAspect} rounded-[16px] overflow-hidden bg-white/85 shadow-sm`}
+          className={`w-full ${stageAspect} rounded-[16px] overflow-hidden bg-md-showcase-card shadow-sm`}
         >
           <img
             src={imageError ? fallbackImage : project.imageUrl}

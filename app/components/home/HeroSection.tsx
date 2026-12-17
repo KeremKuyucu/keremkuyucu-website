@@ -233,8 +233,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
                     onClick={() => setActiveTrack(track.id)}
                     className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs sm:text-sm font-medium m3-shape-transition cursor-pointer ${
                       selected
-                        ? "bg-white text-md-showcase-on shadow-xs"
-                        : "text-md-showcase-pill-on hover:bg-white/40"
+                        ? "bg-md-showcase-pill-active text-md-showcase-pill-active-on shadow-xs"
+                        : "text-md-showcase-pill-on hover:bg-md-showcase-card/50"
                     }`}
                   >
                     <Icon className="w-4 h-4" aria-hidden="true" />
@@ -250,7 +250,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
           </div>
 
           {/* Active Track Preview Surface */}
-          <div className="rounded-[24px] bg-white/80 p-5 flex-1 flex flex-col justify-between">
+          <div className="rounded-[24px] bg-md-showcase-card p-5 flex-1 flex flex-col justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-md-showcase-pill-active">
                 {currentTrack.label}

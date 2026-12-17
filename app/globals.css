@@ -22,6 +22,7 @@
 
   /* High-contrast showcase stage (card media top & hero bento) */
   --md-showcase: #e8e2f8;
+  --md-showcase-card: #ffffff;
   --md-showcase-on: #1d192b;
   --md-showcase-pill: #cfc0ff;
   --md-showcase-pill-on: #21104d;
@@ -90,13 +91,14 @@
   --md-surface-container-high: #2b2932;
   --md-surface-container-highest: #36343f;
 
-  /* High-contrast light lavender showcase stage on dark cards (m3.material.io signature) */
-  --md-showcase: #eae5fa;
-  --md-showcase-on: #1c1a24;
-  --md-showcase-pill: #cbb9ff;
-  --md-showcase-pill-on: #24144f;
-  --md-showcase-pill-active: #5a4b8a;
-  --md-showcase-pill-active-on: #ffffff;
+  /* Deep tonal showcase stage for dark mode (zero harsh light blocks) */
+  --md-showcase: #2a2438;
+  --md-showcase-card: #1a1724;
+  --md-showcase-on: #eee8fb;
+  --md-showcase-pill: #3b3252;
+  --md-showcase-pill-on: #eaddff;
+  --md-showcase-pill-active: #d0bcff;
+  --md-showcase-pill-active-on: #2b1361;
 
   --md-on-surface: #e6e1e9;
   --md-on-surface-variant: #c9c4d0;
@@ -157,6 +159,7 @@
   --md-surface-container-high: #e5eae0;
   --md-surface-container-highest: #dfe4da;
   --md-showcase: #dcefd6;
+  --md-showcase-card: #ffffff;
   --md-showcase-on: #102011;
   --md-showcase-pill: #b4dfb0;
   --md-showcase-pill-on: #0b2910;
@@ -177,12 +180,13 @@
   --md-surface-container: #1d221d;
   --md-surface-container-high: #272d27;
   --md-surface-container-highest: #323932;
-  --md-showcase: #e2f2de;
-  --md-showcase-on: #102011;
-  --md-showcase-pill: #b4dfb0;
-  --md-showcase-pill-on: #0b2910;
-  --md-showcase-pill-active: #2e6b3a;
-  --md-showcase-pill-active-on: #ffffff;
+  --md-showcase: #212e23;
+  --md-showcase-card: #151e17;
+  --md-showcase-on: #dff2dd;
+  --md-showcase-pill: #2e4231;
+  --md-showcase-pill-on: #c4f0c4;
+  --md-showcase-pill-active: #9fd8a3;
+  --md-showcase-pill-active-on: #063915;
   --md-primary: #9fd8a3;
   --md-on-primary: #063915;
   --md-primary-container: #1f5129;
@@ -201,6 +205,7 @@
   --md-surface-container-high: #e4e9f4;
   --md-surface-container-highest: #dde3ef;
   --md-showcase: #dce6fb;
+  --md-showcase-card: #ffffff;
   --md-showcase-on: #0e1b33;
   --md-showcase-pill: #b3ccff;
   --md-showcase-pill-on: #072255;
@@ -221,12 +226,13 @@
   --md-surface-container: #1d2028;
   --md-surface-container-high: #272b34;
   --md-surface-container-highest: #323640;
-  --md-showcase: #e2eafd;
-  --md-showcase-on: #0e1b33;
-  --md-showcase-pill: #b3ccff;
-  --md-showcase-pill-on: #072255;
-  --md-showcase-pill-active: #2857a4;
-  --md-showcase-pill-active-on: #ffffff;
+  --md-showcase: #1e283b;
+  --md-showcase-card: #141b29;
+  --md-showcase-on: #e1ebff;
+  --md-showcase-pill: #2b3a57;
+  --md-showcase-pill-on: #d6e3ff;
+  --md-showcase-pill-active: #aac7ff;
+  --md-showcase-pill-active-on: #002f68;
   --md-primary: #aac7ff;
   --md-on-primary: #002f68;
   --md-primary-container: #17448c;
@@ -245,6 +251,7 @@
   --md-surface-container-high: #f1e3de;
   --md-surface-container-highest: #ebdcd6;
   --md-showcase: #fae2d9;
+  --md-showcase-card: #ffffff;
   --md-showcase-on: #2c150e;
   --md-showcase-pill: #f7beaa;
   --md-showcase-pill-on: #471808;
@@ -265,12 +272,13 @@
   --md-surface-container: #251e1c;
   --md-surface-container-high: #302825;
   --md-surface-container-highest: #3c322f;
-  --md-showcase: #fae6de;
-  --md-showcase-on: #2c150e;
-  --md-showcase-pill: #f7beaa;
-  --md-showcase-pill-on: #471808;
-  --md-showcase-pill-active: #964930;
-  --md-showcase-pill-active-on: #ffffff;
+  --md-showcase: #33231e;
+  --md-showcase-card: #221714;
+  --md-showcase-on: #fce6de;
+  --md-showcase-pill: #4a322a;
+  --md-showcase-pill-on: #ffdbd0;
+  --md-showcase-pill-active: #ffb59d;
+  --md-showcase-pill-active-on: #5b1d0a;
   --md-primary: #ffb59d;
   --md-on-primary: #5b1d0a;
   --md-primary-container: #78331c;
@@ -295,6 +303,7 @@
   --color-md-surface-container-high: var(--md-surface-container-high);
   --color-md-surface-container-highest: var(--md-surface-container-highest);
   --color-md-showcase: var(--md-showcase);
+  --color-md-showcase-card: var(--md-showcase-card);
   --color-md-showcase-on: var(--md-showcase-on);
   --color-md-showcase-pill: var(--md-showcase-pill);
   --color-md-showcase-pill-on: var(--md-showcase-pill-on);

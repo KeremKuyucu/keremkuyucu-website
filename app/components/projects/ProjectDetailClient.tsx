@@ -153,7 +153,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                           })
                         }
                         aria-label={`${project.title} — ${t.zoom}`}
-                        className="group relative w-full cursor-zoom-in rounded-[18px] overflow-hidden bg-white/85 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary"
+                        className="group relative w-full cursor-zoom-in rounded-[18px] overflow-hidden bg-md-showcase-card shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary"
                       >
                         <img
                           src={resolvedSrc}
