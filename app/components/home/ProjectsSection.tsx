@@ -10,6 +10,7 @@ import {
   Lock,
   Star,
 } from "lucide-react";
+import { SiGoogleplay } from "react-icons/si";
 import { getCategoryInfo, getProjectsByCategory } from "@/app/data/projects";
 import { Project, ProjectPlatform } from "@/app/types";
 import { translations, Language } from "@/app/data/translations";
@@ -202,23 +203,37 @@ const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
             )}
           </div>
 
-          {extraGithub && (
-            <a
-              href={extraGithub}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center h-9 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface text-xs font-medium transition-colors"
-            >
-              {t.github}
-            </a>
-          )}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {project.playStoreLink && (
+              <a
+                href={project.playStoreLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-xs font-medium transition-opacity"
+              >
+                <SiGoogleplay className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Google Play</span>
+              </a>
+            )}
 
-          {isPrivate && (
-            <span className="inline-flex items-center gap-1 h-9 px-3 rounded-full bg-md-surface-container-high text-xs font-medium text-md-on-surface-variant">
-              <Lock className="w-3 h-3" aria-hidden="true" />
-              <span>{t.privateRepo}</span>
-            </span>
-          )}
+            {extraGithub && (
+              <a
+                href={extraGithub}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center h-9 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface text-xs font-medium transition-colors"
+              >
+                {t.github}
+              </a>
+            )}
+
+            {isPrivate && (
+              <span className="inline-flex items-center gap-1 h-9 px-3 rounded-full bg-md-surface-container-high text-xs font-medium text-md-on-surface-variant">
+                <Lock className="w-3 h-3" aria-hidden="true" />
+                <span>{t.privateRepo}</span>
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </article>

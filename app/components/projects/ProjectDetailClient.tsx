@@ -13,6 +13,7 @@ import {
   Star,
   X,
 } from "lucide-react";
+import { SiGoogleplay } from "react-icons/si";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import { Project, CategoryInfo } from "@/app/types";
@@ -301,6 +302,19 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                               </a>
                             )}
                           </>
+                        )}
+
+                        {project.playStoreLink && (
+                          <a
+                            href={project.playStoreLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-sm font-medium transition-opacity"
+                          >
+                            <SiGoogleplay className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>Google Play</span>
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
                         )}
 
                         {isPrivate && (

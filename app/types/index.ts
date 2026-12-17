@@ -14,6 +14,7 @@ export interface Project {
   features: string[];
   techStack?: string[];
   viewLink?: string;
+  playStoreLink?: string;
   githubLink?: string;
   longDescription?: string;
 }
