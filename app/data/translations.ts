@@ -140,7 +140,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       achievementLabel: "TÜBİTAK 2204-A · 2025",
       achievementValue: "Bursa Regional 3rd Place",
       achievementDetail:
-        "Correlation analysis of Arctic and Turkey climate data in Python.",
+        "Correlation analysis of Arctic and Turkey climate data.",
       educationTitle: "Education",
       currentBadge: "Current",
       skillsTitle: "Stack",
@@ -249,7 +249,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       achievementLabel: "TÜBİTAK 2204-A · 2025",
       achievementValue: "Bursa Bölge 3.'lüğü",
       achievementDetail:
-        "Python ile Arktik ve Türkiye iklim verilerinin korelasyon analizi.",
+        "Arktik ve Türkiye iklim verilerinin korelasyon analizi.",
       educationTitle: "Eğitim",
       currentBadge: "Devam ediyor",
       skillsTitle: "Teknolojiler",
