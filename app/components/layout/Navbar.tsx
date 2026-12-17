@@ -4,8 +4,25 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Monitor } from "lucide-react";
+import {
+  FolderKanban,
+  Home,
+  Mail,
+  Moon,
+  Palette,
+  Sun,
+  User,
+} from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
+
+type M3Seed = "lavender" | "sage" | "ocean" | "terracotta";
+
+const SEEDS: { id: M3Seed; label: string; swatch: string }[] = [
+  { id: "lavender", label: "Lavender", swatch: "#9A82DB" },
+  { id: "sage", label: "Sage", swatch: "#6AA873" },
+  { id: "ocean", label: "Ocean", swatch: "#6B9BF2" },
+  { id: "terracotta", label: "Terracotta", swatch: "#DC8267" },
+];
 
 interface NavbarProps {
   showLangSwitcher?: boolean;
@@ -16,27 +33,73 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
   const isTr = pathname === "/tr" || pathname.startsWith("/tr/");
   const lang: Language = isTr ? "tr" : "en";
   const t = translations[lang].nav;
-  const { theme, setTheme } = useTheme();
+
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const themeOptions = [
-    { id: "light", icon: Sun, label: isTr ? "Açık tema" : "Light theme" },
-    { id: "system", icon: Monitor, label: isTr ? "Sistem teması" : "System theme" },
-    { id: "dark", icon: Moon, label: isTr ? "Koyu tema" : "Dark theme" },
-  ] as const;
+  const [activeSection, setActiveSection] = useState<string>("top");
+  const [seed, setSeed] = useState<M3Seed>("lavender");
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const homePath = isTr ? "/tr" : "/";
   const isHomePage = pathname === "/" || pathname === "/tr";
+  const isProjectDetail = pathname.includes("/projects/");
 
-  const navLinks = [
-    { href: isHomePage ? "#projects" : `${homePath}#projects`, label: t.projects },
-    { href: isHomePage ? "#about" : `${homePath}#about`, label: t.about },
-    { href: isHomePage ? "#contact" : `${homePath}#contact`, label: t.contact },
-  ];
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const saved = localStorage.getItem("m3-seed") as M3Seed | null;
+      if (saved && SEEDS.some((s) => s.id === saved)) {
+        setSeed(saved);
+        if (saved === "lavender") {
+          document.documentElement.removeAttribute("data-m3-seed");
+        } else {
+          document.documentElement.setAttribute("data-m3-seed", saved);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isHomePage) return;
+
+    const sectionIds = ["top", "projects", "about", "contact"];
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 220;
+      let current = "top";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isHomePage]);
+
+  const applySeed = (nextSeed: M3Seed) => {
+    setSeed(nextSeed);
+    setPaletteOpen(false);
+    if (nextSeed === "lavender") {
+      document.documentElement.removeAttribute("data-m3-seed");
+    } else {
+      document.documentElement.setAttribute("data-m3-seed", nextSeed);
+    }
+    try {
+      localStorage.setItem("m3-seed", nextSeed);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  };
 
   const getLanguageHref = (targetLang: "en" | "tr") => {
     if (targetLang === "tr") {
@@ -48,98 +111,253 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
     return stripped || "/";
   };
 
-  const enHref = getLanguageHref("en");
-  const trHref = getLanguageHref("tr");
+  const toggleLangHref = getLanguageHref(isTr ? "en" : "tr");
+
+  const destinations = [
+    {
+      id: "top",
+      href: isHomePage ? "#top" : homePath,
+      label: t.home,
+      icon: Home,
+    },
+    {
+      id: "projects",
+      href: isHomePage ? "#projects" : `${homePath}#projects`,
+      label: t.projects,
+      icon: FolderKanban,
+    },
+    {
+      id: "about",
+      href: isHomePage ? "#about" : `${homePath}#about`,
+      label: t.about,
+      icon: User,
+    },
+    {
+      id: "contact",
+      href: isHomePage ? "#contact" : `${homePath}#contact`,
+      label: t.contact,
+      icon: Mail,
+    },
+  ];
+
+  const isDestActive = (id: string) => {
+    if (isProjectDetail) return id === "projects";
+    if (isHomePage) return activeSection === id;
+    return false;
+  };
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-md-surface/95 backdrop-blur-sm border-b border-md-outline-variant/70">
-      <div className="max-w-5xl h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+    <>
+      {/* Desktop: M3 Navigation Rail (m3.material.io left rail) */}
+      <aside
+        aria-label={isTr ? "Ana gezinme" : "Primary navigation"}
+        className="hidden md:flex fixed inset-y-0 left-0 z-40 w-[88px] flex-col items-center justify-between py-5 bg-md-surface-container-low"
+      >
+        {/* Top Brand / Expressive FAB */}
         <Link
           href={homePath}
-          className="text-base sm:text-lg font-bold tracking-tight text-md-on-surface hover:text-md-primary transition-colors"
+          aria-label="Kerem Kuyucu"
+          className="w-14 h-14 rounded-[18px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-lg font-bold tracking-tight"
         >
-          Kerem Kuyucu
+          KK
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-4">
-          <nav aria-label={isTr ? "Ana gezinme" : "Primary navigation"} className="hidden sm:flex items-center gap-1">
-            {navLinks.map((link) => (
+        {/* Center Navigation Destinations */}
+        <nav className="flex flex-col items-center gap-3 w-full px-2">
+          {destinations.map(({ id, href, label, icon: Icon }) => {
+            const active = isDestActive(id);
+            return (
               <Link
-                key={link.href}
-                href={link.href}
-                className="px-3.5 py-2 rounded-full text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors"
+                key={id}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className="group flex flex-col items-center gap-1 w-full py-0.5 focus:outline-none"
               >
-                {link.label}
+                <span
+                  className={`w-14 h-8 rounded-full flex items-center justify-center m3-shape-transition ${
+                    active
+                      ? "bg-md-secondary-container text-md-on-secondary-container"
+                      : "text-md-on-surface-variant group-hover:bg-md-surface-container-high group-hover:text-md-on-surface"
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+                </span>
+                <span
+                  className={`text-[11px] leading-tight text-center transition-colors ${
+                    active
+                      ? "font-bold text-md-on-surface"
+                      : "font-medium text-md-on-surface-variant group-hover:text-md-on-surface"
+                  }`}
+                >
+                  {label}
+                </span>
               </Link>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          <div className="flex items-center gap-2">
-            {showLangSwitcher && (
-              <div
-                role="group"
-                aria-label={isTr ? "Dil seçimi" : "Language switcher"}
-                className="inline-flex rounded-full border border-md-outline-variant overflow-hidden text-xs font-medium"
-              >
-                <Link
-                  href={enHref}
-                  aria-label="English"
-                  aria-current={!isTr ? "true" : undefined}
-                  className={`px-2.5 py-1.5 transition-colors ${
-                    !isTr
-                      ? "bg-md-secondary-container text-md-on-secondary-container"
-                      : "text-md-on-surface-variant hover:bg-md-surface-container"
-                  }`}
-                >
-                  EN
-                </Link>
-                <Link
-                  href={trHref}
-                  aria-label="Türkçe"
-                  aria-current={isTr ? "true" : undefined}
-                  className={`px-2.5 py-1.5 border-l border-md-outline-variant transition-colors ${
-                    isTr
-                      ? "bg-md-secondary-container text-md-on-secondary-container"
-                      : "text-md-on-surface-variant hover:bg-md-surface-container"
-                  }`}
-                >
-                  TR
-                </Link>
-              </div>
-            )}
-
-            <div
-              role="group"
-              aria-label={isTr ? "Tema seçimi" : "Theme switcher"}
-              className="inline-flex rounded-full border border-md-outline-variant overflow-hidden"
+        {/* Bottom Controls: Language, Dynamic Color Seed, Dark/Light */}
+        <div className="relative flex flex-col items-center gap-2">
+          {showLangSwitcher && (
+            <Link
+              href={toggleLangHref}
+              title={isTr ? "Switch to English" : "Türkçeye geç"}
+              className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface text-xs font-bold flex items-center justify-center transition-colors"
             >
-              {themeOptions.map(({ id, icon: Icon, label }, idx) => {
-                const active = mounted && theme === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setTheme(id)}
-                    aria-label={label}
-                    aria-pressed={active}
-                    title={label}
-                    className={`p-1.5 cursor-pointer transition-colors ${
-                      idx > 0 ? "border-l border-md-outline-variant" : ""
-                    } ${
-                      active
-                        ? "bg-md-secondary-container text-md-on-secondary-container"
-                        : "text-md-on-surface-variant hover:bg-md-surface-container"
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                );
-              })}
+              {isTr ? "EN" : "TR"}
+            </Link>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setPaletteOpen((prev) => !prev)}
+            aria-label={isTr ? "Renk paleti" : "Color palette"}
+            aria-expanded={paletteOpen}
+            title={isTr ? "Material You renk paleti" : "Material You color seed"}
+            className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <Palette className="w-[18px] h-[18px]" aria-hidden="true" />
+          </button>
+
+          {paletteOpen && (
+            <div className="absolute left-[76px] bottom-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg">
+              {SEEDS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => applySeed(s.id)}
+                  title={s.label}
+                  aria-label={s.label}
+                  className={`w-7 h-7 rounded-full cursor-pointer transition-transform hover:scale-110 ${
+                    seed === s.id
+                      ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
+                      : ""
+                  }`}
+                  style={{ backgroundColor: s.swatch }}
+                />
+              ))}
             </div>
-          </div>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isTr ? "Temayı değiştir" : "Toggle theme"}
+            title={isTr ? "Açık / Koyu tema" : "Light / Dark theme"}
+            className="w-10 h-10 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center transition-colors cursor-pointer"
+          >
+            {mounted && resolvedTheme === "dark" ? (
+              <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
+            ) : (
+              <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+            )}
+          </button>
         </div>
-      </div>
-    </header>
+      </aside>
+
+      {/* Mobile: Compact Top App Bar */}
+      <header className="md:hidden sticky top-0 z-40 h-16 px-4 bg-md-surface/95 backdrop-blur-sm flex items-center justify-between">
+        <Link
+          href={homePath}
+          className="inline-flex items-center gap-2.5 text-base font-bold text-md-on-surface"
+        >
+          <span className="w-9 h-9 rounded-xl bg-md-primary-container text-md-on-primary-container text-sm font-bold flex items-center justify-center">
+            KK
+          </span>
+          <span>Kerem Kuyucu</span>
+        </Link>
+
+        <div className="relative flex items-center gap-1.5">
+          {showLangSwitcher && (
+            <Link
+              href={toggleLangHref}
+              className="h-9 px-3 rounded-full bg-md-surface-container text-md-on-surface text-xs font-bold inline-flex items-center justify-center"
+            >
+              {isTr ? "EN" : "TR"}
+            </Link>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setPaletteOpen((prev) => !prev)}
+            aria-label={isTr ? "Renk paleti" : "Color palette"}
+            className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center cursor-pointer"
+          >
+            <Palette className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          {paletteOpen && (
+            <div className="absolute right-0 top-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg">
+              {SEEDS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => applySeed(s.id)}
+                  title={s.label}
+                  aria-label={s.label}
+                  className={`w-7 h-7 rounded-full cursor-pointer ${
+                    seed === s.id
+                      ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
+                      : ""
+                  }`}
+                  style={{ backgroundColor: s.swatch }}
+                />
+              ))}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isTr ? "Temayı değiştir" : "Toggle theme"}
+            className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center cursor-pointer"
+          >
+            {mounted && resolvedTheme === "dark" ? (
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile: M3 Bottom Navigation Bar */}
+      <nav
+        aria-label={isTr ? "Mobil gezinme" : "Mobile navigation"}
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-[76px] px-2 bg-md-surface-container flex items-center justify-around"
+      >
+        {destinations.map(({ id, href, label, icon: Icon }) => {
+          const active = isDestActive(id);
+          return (
+            <Link
+              key={id}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className="flex flex-col items-center justify-center gap-1 flex-1 py-1"
+            >
+              <span
+                className={`w-14 h-8 rounded-full flex items-center justify-center m3-shape-transition ${
+                  active
+                    ? "bg-md-secondary-container text-md-on-secondary-container"
+                    : "text-md-on-surface-variant"
+                }`}
+              >
+                <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+              </span>
+              <span
+                className={`text-[11px] leading-tight ${
+                  active
+                    ? "font-bold text-md-on-surface"
+                    : "font-medium text-md-on-surface-variant"
+                }`}
+              >
+                {label}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+    </>
   );
 };
 

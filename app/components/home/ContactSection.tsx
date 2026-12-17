@@ -27,7 +27,9 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
     message: "",
     website_url: "",
   });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+    "idle"
+  );
   const [errorMessage, setErrorMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -110,14 +112,21 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
     }
   };
 
-  const inputClasses =
-    "w-full px-4 py-3 rounded-xl bg-md-surface-container-lowest border border-md-outline-variant text-sm text-md-on-surface placeholder:text-md-on-surface-variant/70 focus:outline-none focus:border-md-primary focus:ring-2 focus:ring-md-primary/20 transition-colors";
+  // True Material Design 3 Outlined Text Field classes (floating notch label)
+  const fieldInputClass =
+    "peer w-full px-4 pt-4 pb-3.5 rounded-[14px] bg-transparent border border-md-outline text-sm text-md-on-surface placeholder-transparent focus:outline-none focus:border-2 focus:border-md-primary transition-colors";
+  const fieldLabelClass =
+    "pointer-events-none absolute left-3 -top-2.5 px-1.5 bg-md-surface-container text-xs font-medium text-md-on-surface-variant transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-placeholder-shown:text-md-on-surface-variant/80 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-md-primary";
+
+  const otherLinks = socialLinks.filter(
+    (link) => !("isMailto" in link && link.isMailto)
+  );
 
   return (
-    <section id="contact" className="py-10 sm:py-14 border-t border-md-outline-variant/60">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface">
+    <section id="contact" className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div className="max-w-[1320px] mx-auto">
+        <div className="mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-md-on-surface">
             {t.sectionTitle}
           </h2>
           <p className="mt-1.5 text-sm sm:text-base text-md-on-surface-variant">
@@ -125,31 +134,31 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-          {/* Contact Form Card */}
-          <div className="lg:col-span-3 rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/80 p-5 sm:p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Left: M3 Floating-Label Form Card */}
+          <div className="lg:col-span-7 rounded-[28px] bg-md-surface-container p-6 sm:p-8">
             {status === "success" ? (
-              <div className="py-10 text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-md-tertiary-container text-md-on-tertiary-container mb-4">
-                  <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
+              <div className="py-12 text-center">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-md-primary-container text-md-on-primary-container mb-4">
+                  <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-md-on-surface">
+                <h3 className="text-xl font-bold text-md-on-surface">
                   {t.successTitle}
                 </h3>
-                <p className="mt-1.5 text-sm text-md-on-surface-variant">
+                <p className="mt-2 text-sm text-md-on-surface-variant">
                   {t.successSubtitle}
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-6 inline-flex items-center justify-center h-10 px-5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+                  className="mt-6 inline-flex items-center justify-center h-11 px-6 rounded-full bg-md-secondary-container text-md-on-secondary-container text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   {t.sendNewMessage}
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-base font-bold text-md-on-surface">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <h3 className="text-lg font-bold text-md-on-surface">
                   {t.formTitle}
                 </h3>
 
@@ -166,81 +175,73 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block text-xs font-medium text-md-on-surface-variant mb-1.5"
-                    >
-                      {t.nameLabel}
-                    </label>
+                  <div className="relative">
                     <input
                       id="contact-name"
                       type="text"
                       name="name"
+                      placeholder=" "
                       value={formData.name}
                       onChange={handleChange}
-                      className={inputClasses}
+                      className={fieldInputClass}
                       required
                     />
+                    <label htmlFor="contact-name" className={fieldLabelClass}>
+                      {t.nameLabel}
+                    </label>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block text-xs font-medium text-md-on-surface-variant mb-1.5"
-                    >
-                      {t.emailLabel}
-                    </label>
+                  <div className="relative">
                     <input
                       id="contact-email"
                       type="email"
                       name="email"
+                      placeholder=" "
                       value={formData.email}
                       onChange={handleChange}
-                      className={inputClasses}
+                      className={fieldInputClass}
                       required
                     />
+                    <label htmlFor="contact-email" className={fieldLabelClass}>
+                      {t.emailLabel}
+                    </label>
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="block text-xs font-medium text-md-on-surface-variant mb-1.5"
-                  >
-                    {t.subjectLabel}
-                  </label>
+                <div className="relative">
                   <input
                     id="contact-subject"
                     type="text"
                     name="subject"
+                    placeholder=" "
                     value={formData.subject}
                     onChange={handleChange}
-                    className={inputClasses}
+                    className={fieldInputClass}
                     required
                   />
+                  <label htmlFor="contact-subject" className={fieldLabelClass}>
+                    {t.subjectLabel}
+                  </label>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="block text-xs font-medium text-md-on-surface-variant mb-1.5"
-                  >
-                    {t.messageLabel}
-                  </label>
+                <div className="relative">
                   <textarea
                     id="contact-message"
                     name="message"
+                    placeholder=" "
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
-                    className={`${inputClasses} resize-none`}
+                    className={`${fieldInputClass} resize-none`}
                     required
                   />
+                  <label htmlFor="contact-message" className={fieldLabelClass}>
+                    {t.messageLabel}
+                  </label>
                 </div>
 
                 {status === "error" && (
-                  <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-md-error-container text-md-on-error-container text-sm">
+                  <div className="flex items-center gap-2 px-4 py-3 rounded-[16px] bg-md-error-container text-md-on-error-container text-sm font-medium">
                     <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{errorMessage}</span>
                   </div>
@@ -249,7 +250,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 disabled:opacity-50 transition-opacity cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 disabled:opacity-50 transition-opacity cursor-pointer"
                 >
                   {status === "loading" ? (
                     <>
@@ -267,68 +268,79 @@ const ContactSection: React.FC<ContactSectionProps> = ({ lang = "en" }) => {
             )}
           </div>
 
-          {/* Direct Links Card */}
-          <div className="lg:col-span-2 rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/80 p-5 sm:p-6 flex flex-col">
-            <h3 className="text-base font-bold text-md-on-surface mb-3">
-              {t.channelsTitle}
-            </h3>
+          {/* Right: Direct Links & Email Split Button */}
+          <div className="lg:col-span-5 rounded-[28px] bg-md-surface-container p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div>
+              <h3 className="text-lg font-bold text-md-on-surface mb-4">
+                {t.channelsTitle}
+              </h3>
 
-            <ul className="divide-y divide-md-outline-variant/60">
-              {socialLinks.map((link) => {
-                const isMailto = "isMailto" in link && link.isMailto;
-                const subtitle =
-                  link.id === "discord"
-                    ? t.directMessage
-                    : link.id === "signal"
-                    ? t.encryptedMessaging
-                    : link.handle;
+              {/* Email M3 Split Button */}
+              <div className="flex items-center gap-[2px] mb-4">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex-1 min-w-0 inline-flex items-center gap-2.5 h-12 px-4 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container text-sm font-medium"
+                >
+                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{CONTACT_EMAIL}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={t.copyEmail}
+                  className="shrink-0 inline-flex items-center gap-1.5 h-12 px-4 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container text-xs sm:text-sm font-medium cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4" aria-hidden="true" />
+                      <span>{t.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span>{t.copyEmail}</span>
+                    </>
+                  )}
+                </button>
+              </div>
 
-                return (
-                  <li key={link.id} className="py-3 first:pt-1 flex items-center justify-between gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                {otherLinks.map((link) => {
+                  const subtitle =
+                    link.id === "discord"
+                      ? t.directMessage
+                      : link.id === "signal"
+                      ? t.encryptedMessaging
+                      : link.handle;
+
+                  return (
                     <a
+                      key={link.id}
                       href={link.href}
-                      target={isMailto ? undefined : "_blank"}
-                      rel={isMailto ? undefined : "noopener noreferrer"}
-                      className="min-w-0 flex-1 group"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group rounded-[20px] bg-md-surface-container-high hover:bg-md-surface-container-highest px-4 py-3.5 flex items-center justify-between gap-3 transition-colors"
                     >
-                      <div className="flex items-center gap-1.5 text-sm font-medium text-md-on-surface group-hover:text-md-primary transition-colors">
-                        {isMailto && <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />}
-                        <span>{link.label}</span>
-                        {!isMailto && (
-                          <ArrowUpRight className="w-3.5 h-3.5 text-md-on-surface-variant" aria-hidden="true" />
-                        )}
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-md-on-surface group-hover:text-md-primary transition-colors">
+                          {link.label}
+                        </p>
+                        <p className="text-xs text-md-on-surface-variant truncate">
+                          {subtitle}
+                        </p>
                       </div>
-                      <p className="text-xs text-md-on-surface-variant truncate mt-0.5">
-                        {subtitle}
-                      </p>
+                      <ArrowUpRight
+                        className="w-4 h-4 text-md-on-surface-variant group-hover:text-md-primary shrink-0 transition-colors"
+                        aria-hidden="true"
+                      />
                     </a>
+                  );
+                })}
+              </div>
+            </div>
 
-                    {isMailto && (
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        className="shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-md-outline-variant text-xs font-medium text-md-on-surface hover:bg-md-surface-container transition-colors cursor-pointer"
-                      >
-                        {copied ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-md-tertiary" aria-hidden="true" />
-                            <span>{t.copied}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>{t.copyEmail}</span>
-                          </>
-                        )}
-                      </button>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="mt-auto pt-4 border-t border-md-outline-variant/60 flex items-center gap-2 text-xs text-md-on-surface-variant">
-              <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <div className="rounded-[20px] bg-md-surface-container-high px-4 py-3 flex items-center gap-2.5 text-xs text-md-on-surface-variant">
+              <Clock className="w-4 h-4 text-md-primary shrink-0" aria-hidden="true" />
               <span>{t.timezoneNote}</span>
             </div>
           </div>

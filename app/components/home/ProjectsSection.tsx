@@ -37,18 +37,20 @@ const extractRepoName = (githubLink: string): string | null => {
   return match ? match[1] : null;
 };
 
-interface ProjectCardItemProps {
+interface ExpressiveProjectCardProps {
   project: Project;
   categorySlug: string;
   ghData?: GithubRepoMeta;
   lang: Language;
+  layout: "large" | "medium" | "wide";
 }
 
-const ProjectCardItem: React.FC<ProjectCardItemProps> = ({
+const ExpressiveProjectCard: React.FC<ExpressiveProjectCardProps> = ({
   project,
   categorySlug,
   ghData,
   lang,
+  layout,
 }) => {
   const [imageError, setImageError] = useState(false);
   const t = translations[lang].projects;
@@ -56,32 +58,66 @@ const ProjectCardItem: React.FC<ProjectCardItemProps> = ({
     lang === "tr" ? `/tr/projects/${categorySlug}` : `/projects/${categorySlug}`;
   const isPrivate = ghData?.isPrivate ?? project.isPrivate;
 
+  const isWide = layout === "wide";
+  const stageAspect =
+    layout === "large"
+      ? "aspect-[16/10]"
+      : layout === "wide"
+      ? "aspect-[16/10] lg:aspect-auto lg:h-full"
+      : "aspect-[16/11]";
+
+  const secondaryAction = project.viewLink
+    ? { href: project.viewLink, label: t.live }
+    : project.githubLink && !isPrivate
+    ? { href: project.githubLink, label: t.github }
+    : null;
+
+  const extraGithub =
+    project.viewLink && project.githubLink && !isPrivate
+      ? project.githubLink
+      : null;
+
   return (
-    <article className="group flex flex-col h-full rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/80 overflow-hidden hover:bg-md-surface-container transition-colors">
-      <Link href={detailHref} className="block p-3 pb-0">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-md-surface-container-high border border-md-outline-variant/50">
+    <article
+      className={`group h-full rounded-[28px] bg-md-surface-container hover:bg-md-surface-container-highest transition-colors duration-200 overflow-hidden flex ${
+        isWide ? "flex-col lg:grid lg:grid-cols-12" : "flex-col"
+      }`}
+    >
+      {/* High-contrast full-bleed pastel showcase top (exact m3.material.io anatomy) */}
+      <Link
+        href={detailHref}
+        className={`relative block bg-md-showcase rounded-[24px] overflow-hidden p-4 sm:p-5 ${
+          isWide ? "lg:col-span-6" : ""
+        }`}
+      >
+        <span className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-md-showcase-pill text-md-showcase-pill-on">
+          {t.filters[project.platform]}
+        </span>
+
+        <div
+          className={`w-full ${stageAspect} rounded-[16px] overflow-hidden bg-white/85 shadow-sm`}
+        >
           <img
             src={imageError ? fallbackImage : project.imageUrl}
             alt={project.altText}
             loading="lazy"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             onError={() => setImageError(true)}
           />
         </div>
       </Link>
 
-      <div className="p-5 flex-1 flex flex-col">
-        <div className="flex items-start justify-between gap-3">
-          <Link href={detailHref} className="hover:text-md-primary transition-colors">
-            <h3 className="text-lg font-bold text-md-on-surface leading-snug">
-              {project.title}
-            </h3>
-          </Link>
-
-          <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-md-surface-container-high text-md-on-surface-variant">
-            {t.filters[project.platform]}
-          </span>
-        </div>
+      {/* Borderless dark/tonal card body */}
+      <div
+        className={`p-6 flex-1 flex flex-col ${
+          isWide ? "lg:col-span-6 lg:p-8 justify-center" : ""
+        }`}
+      >
+        <Link href={detailHref} className="inline-block">
+          <h3 className="text-xl font-bold text-md-on-surface group-hover:text-md-primary transition-colors leading-snug">
+            {project.title}
+          </h3>
+        </Link>
 
         {project.description && (
           <p className="mt-2 text-sm text-md-on-surface-variant leading-relaxed">
@@ -89,12 +125,26 @@ const ProjectCardItem: React.FC<ProjectCardItemProps> = ({
           </p>
         )}
 
+        {isWide && project.features.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {project.features.slice(0, 3).map((feat) => (
+              <li
+                key={feat}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-surface-container-high text-xs font-medium text-md-on-surface"
+              >
+                <Check className="w-3.5 h-3.5 text-md-primary" aria-hidden="true" />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
         {project.techStack && project.techStack.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 rounded-lg text-xs font-medium bg-md-surface-container-high text-md-on-surface-variant"
+                className="px-2.5 py-1 rounded-full text-xs font-medium bg-md-surface-container-high text-md-on-surface-variant"
               >
                 {tech}
               </span>
@@ -124,44 +174,51 @@ const ProjectCardItem: React.FC<ProjectCardItemProps> = ({
           </div>
         )}
 
+        {/* M3 Expressive Split Button Action Row */}
         <div className="mt-auto pt-5 flex flex-wrap items-center justify-between gap-2">
-          <Link
-            href={detailHref}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-md-primary-container text-md-on-primary-container text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity"
-          >
-            <span>{t.details}</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          <div className="inline-flex items-center gap-[2px]">
+            <Link
+              href={detailHref}
+              className={`inline-flex items-center gap-1.5 h-10 pl-4 pr-3.5 m3-shape-transition bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium ${
+                secondaryAction
+                  ? "rounded-l-full rounded-r-[6px] hover:rounded-full"
+                  : "rounded-full pr-4"
+              }`}
+            >
+              <span>{t.details}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
 
-          <div className="flex items-center gap-1">
-            {project.githubLink && !isPrivate && (
+            {secondaryAction && (
               <a
-                href={project.githubLink}
+                href={secondaryAction.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs sm:text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 pl-3.5 pr-4 rounded-l-[6px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container hover:opacity-92 text-xs sm:text-sm font-medium"
               >
-                <span>{t.github}</span>
-              </a>
-            )}
-            {project.viewLink && (
-              <a
-                href={project.viewLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs sm:text-sm font-medium text-md-primary hover:bg-md-primary/10 transition-colors"
-              >
-                <span>{t.live}</span>
+                <span>{secondaryAction.label}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
-            {isPrivate && (
-              <span className="inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-medium text-md-on-surface-variant">
-                <Lock className="w-3 h-3" aria-hidden="true" />
-                <span>{t.privateRepo}</span>
-              </span>
-            )}
           </div>
+
+          {extraGithub && (
+            <a
+              href={extraGithub}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center h-9 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface text-xs font-medium transition-colors"
+            >
+              {t.github}
+            </a>
+          )}
+
+          {isPrivate && (
+            <span className="inline-flex items-center gap-1 h-9 px-3 rounded-full bg-md-surface-container-high text-xs font-medium text-md-on-surface-variant">
+              <Lock className="w-3 h-3" aria-hidden="true" />
+              <span>{t.privateRepo}</span>
+            </span>
+          )}
         </div>
       </div>
     </article>
@@ -203,7 +260,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
         if (active && data) setGithubData(data);
       })
       .catch(() => {
-        // Ignore transient GitHub API errors
+        // Keep static card info
       });
 
     return () => {
@@ -218,12 +275,26 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
 
   const filterOptions: PlatformFilter[] = ["all", "mobile", "desktop", "web"];
 
+  const getBentoConfig = (
+    index: number,
+    total: number
+  ): { spanClass: string; layout: "large" | "medium" | "wide" } => {
+    if (filter === "all" && total >= 6) {
+      if (index < 2) return { spanClass: "md:col-span-3", layout: "large" };
+      if (index < 5) return { spanClass: "md:col-span-2", layout: "medium" };
+      return { spanClass: "md:col-span-6", layout: "wide" };
+    }
+    if (total === 1) return { spanClass: "md:col-span-6", layout: "wide" };
+    if (total === 2) return { spanClass: "md:col-span-3", layout: "large" };
+    return { spanClass: "md:col-span-2", layout: "medium" };
+  };
+
   return (
-    <section id="projects" className="py-10 sm:py-14 border-t border-md-outline-variant/60">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <section id="projects" className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div className="max-w-[1320px] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-md-on-surface">
               {t.sectionTitle}
             </h2>
             <p className="mt-1.5 text-sm sm:text-base text-md-on-surface-variant">
@@ -231,26 +302,37 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
             </p>
           </div>
 
+          {/* M3 Expressive Shape-Shifting Connected Button Group (Day | Week | Month style) */}
           <div
             role="group"
             aria-label={t.sectionTitle}
-            className="flex flex-wrap items-center gap-2"
+            className="inline-flex items-center gap-[3px] self-start md:self-auto"
           >
-            {filterOptions.map((option) => {
+            {filterOptions.map((option, idx) => {
               const selected = filter === option;
+              const isFirst = idx === 0;
+              const isLast = idx === filterOptions.length - 1;
+              const shapeClass = selected
+                ? "rounded-full"
+                : isFirst
+                ? "rounded-l-full rounded-r-[10px]"
+                : isLast
+                ? "rounded-l-[10px] rounded-r-full"
+                : "rounded-[10px]";
+
               return (
                 <button
                   key={option}
                   type="button"
                   onClick={() => setFilter(option)}
                   aria-pressed={selected}
-                  className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 h-10 px-4 sm:px-5 text-sm font-medium m3-shape-transition cursor-pointer ${shapeClass} ${
                     selected
-                      ? "bg-md-secondary-container text-md-on-secondary-container border-transparent"
-                      : "bg-transparent text-md-on-surface-variant border-md-outline-variant hover:bg-md-surface-container"
+                      ? "bg-md-showcase-pill-active text-md-showcase-pill-active-on"
+                      : "bg-md-showcase-pill text-md-showcase-pill-on hover:opacity-90"
                   }`}
                 >
-                  {selected && <Check className="w-3.5 h-3.5" aria-hidden="true" />}
+                  {selected && <Check className="w-4 h-4" aria-hidden="true" />}
                   <span>{t.filters[option]}</span>
                 </button>
               );
@@ -258,19 +340,27 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang = "en" }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {displayedProjects.map(({ project, categorySlug }) => {
+        {/* 2 + 3 + Wide Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+          {displayedProjects.map(({ project, categorySlug }, index) => {
             const repoName = project.githubLink
               ? extractRepoName(project.githubLink)
               : null;
+            const { spanClass, layout } = getBentoConfig(
+              index,
+              displayedProjects.length
+            );
+
             return (
-              <ProjectCardItem
-                key={`${categorySlug}-${project.title}`}
-                project={project}
-                categorySlug={categorySlug}
-                ghData={repoName ? githubData[repoName] : undefined}
-                lang={lang}
-              />
+              <div key={`${categorySlug}-${project.title}`} className={spanClass}>
+                <ExpressiveProjectCard
+                  project={project}
+                  categorySlug={categorySlug}
+                  ghData={repoName ? githubData[repoName] : undefined}
+                  lang={lang}
+                  layout={layout}
+                />
+              </div>
             );
           })}
         </div>

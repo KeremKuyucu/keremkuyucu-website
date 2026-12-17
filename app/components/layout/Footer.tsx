@@ -53,16 +53,16 @@ const FooterComponent: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-md-outline-variant/70 bg-md-surface-container-low">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-md-on-surface-variant">
-        <p>© {currentYear} Kerem Kuyucu</p>
+    <footer className="px-4 sm:px-6 lg:px-8 pt-4 pb-24 md:pb-8">
+      <div className="max-w-[1320px] mx-auto rounded-[28px] bg-md-surface-container px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-md-on-surface-variant">
+        <p className="font-medium">© {currentYear} Kerem Kuyucu</p>
 
         <div className="flex items-center gap-2">
           <a
             href="https://github.com/KeremKuyucu/keremkuyucu-website"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-md-surface-container text-md-on-surface-variant hover:text-md-on-surface transition-colors"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-surface-container-highest text-md-on-surface text-xs sm:text-sm font-medium transition-colors"
           >
             <Code2 className="w-4 h-4" aria-hidden="true" />
             <span>{t.sourceCode}</span>
@@ -72,7 +72,7 @@ const FooterComponent: React.FC = () => {
             type="button"
             onClick={scrollToTop}
             aria-label={t.backToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-md-outline-variant hover:bg-md-surface-container text-md-on-surface-variant hover:text-md-on-surface transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-md-secondary-container text-md-on-secondary-container hover:opacity-90 text-xs sm:text-sm font-medium transition-opacity cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" aria-hidden="true" />
             <span>{t.backToTop}</span>

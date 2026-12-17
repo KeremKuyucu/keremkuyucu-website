@@ -105,42 +105,44 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   const backHref = lang === "tr" ? "/tr#projects" : "/#projects";
 
   return (
-    <div className="min-h-screen flex flex-col bg-md-surface text-md-on-surface">
+    <div className="min-h-screen bg-md-surface text-md-on-surface">
       <Navbar />
 
-      <main className="flex-1 py-10 sm:py-14">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <Link
-            href={backHref}
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-md-surface-container-low border border-md-outline-variant/80 text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>{t.backToHome}</span>
-          </Link>
+      <div className="md:pl-[88px] flex flex-col min-h-screen">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+          <div className="max-w-[1320px] mx-auto">
+            <Link
+              href={backHref}
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-sm font-medium text-md-on-surface transition-colors mb-6"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>{t.backToHome}</span>
+            </Link>
 
-          <header className="max-w-3xl mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-md-on-surface">
-              {info.name}
-            </h1>
-            <p className="mt-2.5 text-base sm:text-lg text-md-on-surface-variant leading-relaxed">
-              {info.description}
-            </p>
-          </header>
+            <header className="rounded-[32px] bg-md-surface-container p-7 sm:p-10 mb-6">
+              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-md-on-surface">
+                {info.name}
+              </h1>
+              <p className="mt-3 text-base sm:text-lg text-md-on-surface-variant max-w-3xl leading-relaxed">
+                {info.description}
+              </p>
+            </header>
 
-          <div className="space-y-8">
-            {projects.map((project, index) => {
-              const ghData = getGhData(project.githubLink);
-              const isPrivate = ghData?.isPrivate ?? project.isPrivate;
-              const resolvedSrc = imageErrors[index] ? fallbackImage : project.imageUrl;
+            <div className="space-y-6">
+              {projects.map((project, index) => {
+                const ghData = getGhData(project.githubLink);
+                const isPrivate = ghData?.isPrivate ?? project.isPrivate;
+                const resolvedSrc = imageErrors[index]
+                  ? fallbackImage
+                  : project.imageUrl;
 
-              return (
-                <article
-                  key={`${categoryKey}-${project.title}`}
-                  className="rounded-[28px] bg-md-surface-container-low border border-md-outline-variant/80 overflow-hidden"
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-12">
-                    {/* Screenshot Column */}
-                    <div className="lg:col-span-6 p-4 sm:p-6 bg-md-surface-container border-b lg:border-b-0 lg:border-r border-md-outline-variant/60 flex items-center justify-center">
+                return (
+                  <article
+                    key={`${categoryKey}-${project.title}`}
+                    className="rounded-[28px] bg-md-surface-container overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+                  >
+                    {/* High-contrast pastel showcase stage */}
+                    <div className="lg:col-span-6 bg-md-showcase rounded-[24px] p-5 sm:p-7 flex items-center justify-center">
                       <button
                         type="button"
                         onClick={() =>
@@ -151,36 +153,36 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                           })
                         }
                         aria-label={`${project.title} — ${t.zoom}`}
-                        className="group relative w-full cursor-zoom-in rounded-[16px] overflow-hidden border border-md-outline-variant/60 bg-md-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary"
+                        className="group relative w-full cursor-zoom-in rounded-[18px] overflow-hidden bg-white/85 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary"
                       >
                         <img
                           src={resolvedSrc}
                           alt={project.altText}
-                          className="w-full h-auto max-h-[420px] object-contain"
+                          className="w-full h-auto max-h-[440px] object-contain"
                           onError={() =>
                             setImageErrors((prev) => ({ ...prev, [index]: true }))
                           }
                         />
-                        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-md-surface/90 border border-md-outline-variant text-xs font-medium text-md-on-surface">
+                        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-md-showcase-pill-active text-md-showcase-pill-active-on text-xs font-medium">
                           <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{t.zoom}</span>
                         </span>
                       </button>
                     </div>
 
-                    {/* Content Column */}
+                    {/* Content column */}
                     <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col">
                       <div className="flex items-start justify-between gap-3">
-                        <h2 className="text-2xl font-bold text-md-on-surface">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-md-on-surface">
                           {project.title}
                         </h2>
-                        <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-medium bg-md-surface-container-high text-md-on-surface-variant">
+                        <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-md-secondary-container text-md-on-secondary-container">
                           {t.filters[project.platform]}
                         </span>
                       </div>
 
                       {project.description && (
-                        <p className="mt-3 text-sm sm:text-base text-md-on-surface leading-relaxed">
+                        <p className="mt-3 text-base text-md-on-surface leading-relaxed">
                           {project.description}
                         </p>
                       )}
@@ -192,11 +194,11 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                       )}
 
                       {project.techStack && project.techStack.length > 0 && (
-                        <div className="mt-5 flex flex-wrap gap-1.5">
+                        <div className="mt-5 flex flex-wrap gap-2">
                           {project.techStack.map((tech) => (
                             <span
                               key={tech}
-                              className="px-3 py-1 rounded-lg text-xs font-medium bg-md-surface-container-high text-md-on-surface-variant"
+                              className="px-3 py-1 rounded-full text-xs font-medium bg-md-surface-container-high text-md-on-surface"
                             >
                               {tech}
                             </span>
@@ -206,14 +208,14 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
 
                       {project.features.length > 0 && (
                         <div className="mt-6">
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-md-on-surface-variant mb-2.5">
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-md-on-surface-variant mb-3">
                             {t.featuresTitle}
                           </h3>
-                          <ul className="space-y-1.5">
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {project.features.map((feature) => (
                               <li
                                 key={feature}
-                                className="flex items-start gap-2 text-sm text-md-on-surface"
+                                className="flex items-start gap-2 rounded-[14px] bg-md-surface-container-high px-3.5 py-2.5 text-sm text-md-on-surface"
                               >
                                 <Check
                                   className="w-4 h-4 text-md-primary shrink-0 mt-0.5"
@@ -253,45 +255,71 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                         )}
 
                       <div className="mt-auto pt-6 flex flex-wrap items-center gap-2.5">
-                        {project.viewLink && (
-                          <a
-                            href={project.viewLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 transition-opacity"
-                          >
-                            <span>{t.viewProject}</span>
-                            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                          </a>
-                        )}
-
-                        {project.githubLink && !isPrivate && (
-                          <a
-                            href={project.githubLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-sm font-medium hover:opacity-90 transition-opacity"
-                          >
-                            <span>{t.github}</span>
-                            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                          </a>
+                        {project.viewLink && project.githubLink && !isPrivate ? (
+                          <div className="inline-flex items-center gap-[2px]">
+                            <a
+                              href={project.viewLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 h-11 pl-6 pr-5 rounded-l-full rounded-r-[8px] hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
+                            >
+                              <span>{t.viewProject}</span>
+                              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                            </a>
+                            <a
+                              href={project.githubLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 h-11 pl-5 pr-6 rounded-l-[8px] rounded-r-full hover:rounded-full m3-shape-transition bg-md-primary text-md-on-primary text-sm font-medium"
+                            >
+                              <span>{t.github}</span>
+                              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                            </a>
+                          </div>
+                        ) : (
+                          <>
+                            {project.viewLink && (
+                              <a
+                                href={project.viewLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 transition-opacity"
+                              >
+                                <span>{t.viewProject}</span>
+                                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                              </a>
+                            )}
+                            {project.githubLink && !isPrivate && (
+                              <a
+                                href={project.githubLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-md-primary-container text-md-on-primary-container text-sm font-medium hover:opacity-90 transition-opacity"
+                              >
+                                <span>{t.github}</span>
+                                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                              </a>
+                            )}
+                          </>
                         )}
 
                         {isPrivate && (
-                          <span className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-md-outline-variant text-sm text-md-on-surface-variant">
+                          <span className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full bg-md-surface-container-high text-sm text-md-on-surface-variant">
                             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>{t.privateRepo}</span>
                           </span>
                         )}
                       </div>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+
+        <FooterComponent />
+      </div>
 
       {lightbox && (
         <div
@@ -305,7 +333,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
             type="button"
             onClick={() => setLightbox(null)}
             aria-label={t.close}
-            className="fixed top-5 right-5 z-50 inline-flex items-center justify-center w-10 h-10 rounded-full bg-md-surface-container-high text-md-on-surface border border-md-outline-variant hover:bg-md-surface-container-highest transition-colors cursor-pointer"
+            className="fixed top-5 right-5 z-50 inline-flex items-center justify-center w-11 h-11 rounded-full bg-md-surface-container-high text-md-on-surface hover:bg-md-surface-container-highest transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -317,7 +345,7 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
             <img
               src={lightbox.src}
               alt={lightbox.alt}
-              className="max-h-[82vh] w-auto max-w-full object-contain rounded-[20px] bg-md-surface-container-lowest border border-md-outline-variant"
+              className="max-h-[82vh] w-auto max-w-full object-contain rounded-[24px] bg-md-showcase p-2"
             />
             <p className="mt-3 text-sm font-medium text-white">
               {lightbox.title}
@@ -325,8 +353,6 @@ const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
           </div>
         </div>
       )}
-
-      <FooterComponent />
     </div>
   );
 };

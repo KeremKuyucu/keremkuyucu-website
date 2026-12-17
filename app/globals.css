@@ -4,28 +4,43 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================================
+ * Material Design 3 Expressive — Tonal Color System
+ * Default seed: Lavender / Indigo (m3.material.io baseline)
+ * Dynamic seeds via [data-m3-seed]: lavender (default) | sage | ocean | terracotta
+ * ========================================================================== */
+
 :root {
-  /* Material Design 3 — Light Tonal Palette (Baseline Blue/Slate) */
-  --md-surface: #f8f9fa;
-  --md-surface-dim: #d8dae0;
+  /* Light — Baseline Lavender (M3 Expressive) */
+  --md-surface: #fef7ff;
+  --md-surface-dim: #ded8e1;
   --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #f2f4f8;
-  --md-surface-container: #eceff5;
-  --md-surface-container-high: #e6eaf2;
-  --md-surface-container-highest: #dfe4ee;
-  --md-on-surface: #191c20;
-  --md-on-surface-variant: #44474e;
-  --md-primary: #0b57d0;
+  --md-surface-container-low: #f7f2fa;
+  --md-surface-container: #f3edf7;
+  --md-surface-container-high: #ece6f0;
+  --md-surface-container-highest: #e4dde9;
+
+  /* High-contrast showcase stage (card media top & hero bento) */
+  --md-showcase: #e8e2f8;
+  --md-showcase-on: #1d192b;
+  --md-showcase-pill: #cfc0ff;
+  --md-showcase-pill-on: #21104d;
+  --md-showcase-pill-active: #5b4891;
+  --md-showcase-pill-active-on: #ffffff;
+
+  --md-on-surface: #1d1b20;
+  --md-on-surface-variant: #49454f;
+  --md-primary: #6750a4;
   --md-on-primary: #ffffff;
-  --md-primary-container: #d3e3fd;
-  --md-on-primary-container: #041e49;
-  --md-secondary-container: #e2e7f0;
-  --md-on-secondary-container: #1f2937;
-  --md-tertiary: #146c2e;
-  --md-tertiary-container: #c4eed0;
-  --md-on-tertiary-container: #072711;
-  --md-outline: #74777f;
-  --md-outline-variant: #c4c6d0;
+  --md-primary-container: #eaddff;
+  --md-on-primary-container: #21005d;
+  --md-secondary-container: #e8def8;
+  --md-on-secondary-container: #1d192b;
+  --md-tertiary: #7d5260;
+  --md-tertiary-container: #ffd8e4;
+  --md-on-tertiary-container: #31111d;
+  --md-outline: #79747e;
+  --md-outline-variant: #cac4d0;
   --md-error: #b3261e;
   --md-error-container: #f9dedc;
   --md-on-error-container: #410e0b;
@@ -66,27 +81,36 @@
 }
 
 .dark {
-  /* Material Design 3 — Dark Tonal Palette */
-  --md-surface: #111318;
-  --md-surface-dim: #111318;
-  --md-surface-container-lowest: #0c0e13;
-  --md-surface-container-low: #191c22;
-  --md-surface-container: #1d2026;
-  --md-surface-container-high: #272a31;
-  --md-surface-container-highest: #32353c;
-  --md-on-surface: #e2e2e9;
-  --md-on-surface-variant: #c4c6d0;
-  --md-primary: #a8c7fa;
-  --md-on-primary: #062e6f;
-  --md-primary-container: #0842a0;
-  --md-on-primary-container: #d3e3fd;
-  --md-secondary-container: #2e3440;
-  --md-on-secondary-container: #dce2f0;
-  --md-tertiary: #6dd58c;
-  --md-tertiary-container: #0f5223;
-  --md-on-tertiary-container: #c4eed0;
-  --md-outline: #8e9099;
-  --md-outline-variant: #44474f;
+  /* Dark — Baseline Lavender (exact m3.material.io Expressive contrast) */
+  --md-surface: #141318;
+  --md-surface-dim: #141318;
+  --md-surface-container-lowest: #0f0d13;
+  --md-surface-container-low: #1b1a20;
+  --md-surface-container: #201f26;
+  --md-surface-container-high: #2b2932;
+  --md-surface-container-highest: #36343f;
+
+  /* High-contrast light lavender showcase stage on dark cards (m3.material.io signature) */
+  --md-showcase: #eae5fa;
+  --md-showcase-on: #1c1a24;
+  --md-showcase-pill: #cbb9ff;
+  --md-showcase-pill-on: #24144f;
+  --md-showcase-pill-active: #5a4b8a;
+  --md-showcase-pill-active-on: #ffffff;
+
+  --md-on-surface: #e6e1e9;
+  --md-on-surface-variant: #c9c4d0;
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+  --md-secondary-container: #4a4458;
+  --md-on-secondary-container: #e8def8;
+  --md-tertiary: #efb8c8;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd8e4;
+  --md-outline: #938f99;
+  --md-outline-variant: #49454f;
   --md-error: #f2b8b5;
   --md-error-container: #8c1d18;
   --md-on-error-container: #f9dedc;
@@ -125,6 +149,138 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Dynamic Seed: Sage Green */
+[data-m3-seed="sage"] {
+  --md-surface: #f7fbf2;
+  --md-surface-container-low: #f1f5ec;
+  --md-surface-container: #ebefe6;
+  --md-surface-container-high: #e5eae0;
+  --md-surface-container-highest: #dfe4da;
+  --md-showcase: #dcefd6;
+  --md-showcase-on: #102011;
+  --md-showcase-pill: #b4dfb0;
+  --md-showcase-pill-on: #0b2910;
+  --md-showcase-pill-active: #2e6b3a;
+  --md-showcase-pill-active-on: #ffffff;
+  --md-primary: #2e6b3a;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #c4f0c4;
+  --md-on-primary-container: #002109;
+  --md-secondary-container: #d5e8cf;
+  --md-on-secondary-container: #111f10;
+  --md-tertiary-container: #bcebf1;
+  --md-on-tertiary-container: #001f23;
+}
+.dark[data-m3-seed="sage"] {
+  --md-surface: #111511;
+  --md-surface-container-low: #181d18;
+  --md-surface-container: #1d221d;
+  --md-surface-container-high: #272d27;
+  --md-surface-container-highest: #323932;
+  --md-showcase: #e2f2de;
+  --md-showcase-on: #102011;
+  --md-showcase-pill: #b4dfb0;
+  --md-showcase-pill-on: #0b2910;
+  --md-showcase-pill-active: #2e6b3a;
+  --md-showcase-pill-active-on: #ffffff;
+  --md-primary: #9fd8a3;
+  --md-on-primary: #063915;
+  --md-primary-container: #1f5129;
+  --md-on-primary-container: #c4f0c4;
+  --md-secondary-container: #394b39;
+  --md-on-secondary-container: #d5e8cf;
+  --md-tertiary-container: #224d53;
+  --md-on-tertiary-container: #bcebf1;
+}
+
+/* Dynamic Seed: Ocean Blue */
+[data-m3-seed="ocean"] {
+  --md-surface: #f8f9ff;
+  --md-surface-container-low: #f1f4fc;
+  --md-surface-container: #ebeff8;
+  --md-surface-container-high: #e4e9f4;
+  --md-surface-container-highest: #dde3ef;
+  --md-showcase: #dce6fb;
+  --md-showcase-on: #0e1b33;
+  --md-showcase-pill: #b3ccff;
+  --md-showcase-pill-on: #072255;
+  --md-showcase-pill-active: #2857a4;
+  --md-showcase-pill-active-on: #ffffff;
+  --md-primary: #2857a4;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d6e3ff;
+  --md-on-primary-container: #001b3f;
+  --md-secondary-container: #dae2f9;
+  --md-on-secondary-container: #131c2b;
+  --md-tertiary-container: #f0dbff;
+  --md-on-tertiary-container: #29133c;
+}
+.dark[data-m3-seed="ocean"] {
+  --md-surface: #111319;
+  --md-surface-container-low: #181b22;
+  --md-surface-container: #1d2028;
+  --md-surface-container-high: #272b34;
+  --md-surface-container-highest: #323640;
+  --md-showcase: #e2eafd;
+  --md-showcase-on: #0e1b33;
+  --md-showcase-pill: #b3ccff;
+  --md-showcase-pill-on: #072255;
+  --md-showcase-pill-active: #2857a4;
+  --md-showcase-pill-active-on: #ffffff;
+  --md-primary: #aac7ff;
+  --md-on-primary: #002f68;
+  --md-primary-container: #17448c;
+  --md-on-primary-container: #d6e3ff;
+  --md-secondary-container: #3a4559;
+  --md-on-secondary-container: #dae2f9;
+  --md-tertiary-container: #553d6a;
+  --md-on-tertiary-container: #f0dbff;
+}
+
+/* Dynamic Seed: Terracotta */
+[data-m3-seed="terracotta"] {
+  --md-surface: #fff8f6;
+  --md-surface-container-low: #fdf1ed;
+  --md-surface-container: #f7eae5;
+  --md-surface-container-high: #f1e3de;
+  --md-surface-container-highest: #ebdcd6;
+  --md-showcase: #fae2d9;
+  --md-showcase-on: #2c150e;
+  --md-showcase-pill: #f7beaa;
+  --md-showcase-pill-on: #471808;
+  --md-showcase-pill-active: #964930;
+  --md-showcase-pill-active-on: #ffffff;
+  --md-primary: #964930;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdbd0;
+  --md-on-primary-container: #390c00;
+  --md-secondary-container: #f7dbd1;
+  --md-on-secondary-container: #2c160f;
+  --md-tertiary-container: #f4e2a8;
+  --md-on-tertiary-container: #221b00;
+}
+.dark[data-m3-seed="terracotta"] {
+  --md-surface: #181210;
+  --md-surface-container-low: #201917;
+  --md-surface-container: #251e1c;
+  --md-surface-container-high: #302825;
+  --md-surface-container-highest: #3c322f;
+  --md-showcase: #fae6de;
+  --md-showcase-on: #2c150e;
+  --md-showcase-pill: #f7beaa;
+  --md-showcase-pill-on: #471808;
+  --md-showcase-pill-active: #964930;
+  --md-showcase-pill-active-on: #ffffff;
+  --md-primary: #ffb59d;
+  --md-on-primary: #5b1d0a;
+  --md-primary-container: #78331c;
+  --md-on-primary-container: #ffdbd0;
+  --md-secondary-container: #5c4037;
+  --md-on-secondary-container: #f7dbd1;
+  --md-tertiary-container: #544615;
+  --md-on-tertiary-container: #f4e2a8;
+}
+
 @theme inline {
   --font-sans: var(--font-product-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-product-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -138,6 +294,12 @@
   --color-md-surface-container: var(--md-surface-container);
   --color-md-surface-container-high: var(--md-surface-container-high);
   --color-md-surface-container-highest: var(--md-surface-container-highest);
+  --color-md-showcase: var(--md-showcase);
+  --color-md-showcase-on: var(--md-showcase-on);
+  --color-md-showcase-pill: var(--md-showcase-pill);
+  --color-md-showcase-pill-on: var(--md-showcase-pill-on);
+  --color-md-showcase-pill-active: var(--md-showcase-pill-active);
+  --color-md-showcase-pill-active-on: var(--md-showcase-pill-active-on);
   --color-md-on-surface: var(--md-on-surface);
   --color-md-on-surface-variant: var(--md-on-surface-variant);
   --color-md-primary: var(--md-primary);
@@ -201,12 +363,26 @@ html {
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 2rem;
+}
+
+@media (max-width: 767px) {
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
 ::selection {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
+}
+
+/* Material 3 Expressive spring transition helper */
+.m3-shape-transition {
+  transition: border-radius 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 200ms cubic-bezier(0.2, 0, 0, 1),
+    color 200ms cubic-bezier(0.2, 0, 0, 1),
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
