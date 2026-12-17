@@ -1,11 +1,10 @@
-"use client";
-
-import React, { useEffect } from "react";
+import React from "react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import HeroSection from "@/app/components/home/HeroSection";
-import FeaturedProjectsSection from "@/app/components/home/FeaturedProjectsSection";
-import TechStackSection from "@/app/components/home/TechStackSection";
+import ProjectsSection from "@/app/components/home/ProjectsSection";
+import AboutSection from "@/app/components/home/AboutSection";
+import ContactSection from "@/app/components/home/ContactSection";
 import { Language } from "@/app/data/translations";
 
 interface HomePageClientProps {
@@ -13,31 +12,16 @@ interface HomePageClientProps {
 }
 
 export default function HomePageClient({ lang = "en" }: HomePageClientProps) {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const scrollElements = document.querySelectorAll(".scroll-reveal");
-    scrollElements.forEach((el) => observer.observe(el));
-
-    return () => scrollElements.forEach((el) => observer.unobserve(el));
-  }, []);
-
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-md-surface text-md-on-surface">
       <Navbar />
-      <HeroSection lang={lang} />
-      <FeaturedProjectsSection lang={lang} />
-      <TechStackSection lang={lang} />
+      <main className="flex-1">
+        <HeroSection lang={lang} />
+        <ProjectsSection lang={lang} />
+        <AboutSection lang={lang} />
+        <ContactSection lang={lang} />
+      </main>
       <FooterComponent />
-    </main>
+    </div>
   );
 }

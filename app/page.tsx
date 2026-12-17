@@ -3,9 +3,9 @@ import HomePageClient from "@/app/components/home/HomePageClient";
 import { buildLocalizedPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildLocalizedPageMetadata({
-  title: "Kerem Kuyucu - Full-Stack & Mobile Developer",
+  title: "Kerem Kuyucu — Software Developer & Engineering Student",
   description:
-    "Hello, I'm Kerem. Continuously improving by building hobby projects with modern technologies.",
+    "Electrical & Electronics Engineering student building mobile, desktop, and web software with Flutter, C++, and Next.js.",
   lang: "en",
   enPath: "/",
   trPath: "/tr",

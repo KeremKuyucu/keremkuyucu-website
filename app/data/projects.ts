@@ -1,304 +1,368 @@
-// Centralized project data for dynamic stats and consistency with bilingual support
-import React from 'react';
-import { FaMobile, FaDesktop, FaGraduationCap, FaGamepad, FaKeyboard } from 'react-icons/fa';
-import { Project, CategoryInfo } from '../types';
-import { Language } from './translations';
+import { Project, CategoryInfo } from "../types";
+import { Language } from "./translations";
 
 export const categoryInfoEN: { [key: string]: CategoryInfo } = {
-    GeoGame: {
-        name: "GeoGame",
-        slug: "geogame",
-        icon: React.createElement(FaMobile, { className: "text-xl" }),
-        gradient: "from-emerald-500 to-teal-600",
-        description: "Geography learning platform with cross-platform support",
-    },
-    OkeyDefteri: {
-        name: "Okey Defteri",
-        slug: "okey-defteri",
-        icon: React.createElement(FaGamepad, { className: "text-xl" }),
-        gradient: "from-emerald-600 to-teal-700",
-        description: "Okey 101 live score & game statistics tracker",
-    },
-    CopilotButton: {
-        name: "Copilot Button",
-        slug: "copilot-button",
-        icon: React.createElement(FaKeyboard, { className: "text-xl" }),
-        gradient: "from-cyan-500 to-blue-600",
-        description: "C++20 Win32 media & microphone controller for Windows Copilot key",
-    },
-    DiscordStorage: {
-        name: "DiscordStorage",
-        slug: "discordstorage",
-        icon: React.createElement(FaDesktop, { className: "text-xl" }),
-        gradient: "from-violet-500 to-purple-600",
-        description: "File storage and sharing solution over Discord",
-    },
-    EglYillik: {
-        name: "EglYillik",
-        slug: "eglyillik",
-        icon: React.createElement(FaGraduationCap, { className: "text-xl" }),
-        gradient: "from-red-500 to-blue-600",
-        description: "Interactive digital graduation yearbook platform",
-    }
+  OkeyDefteri: {
+    name: "Okey Defteri",
+    slug: "okey-defteri",
+    description: "Mobile score tracker and tile calculator for Okey 101.",
+  },
+  CopilotButton: {
+    name: "Copilot Button",
+    slug: "copilot-button",
+    description: "C++20 Win32 utility that remaps the Windows Copilot key to mic and media controls.",
+  },
+  GeoGame: {
+    name: "GeoGame",
+    slug: "geogame",
+    description: "Cross-platform geography quiz game built with Flutter and Supabase.",
+  },
+  DiscordStorage: {
+    name: "DiscordStorage",
+    slug: "discordstorage",
+    description: "Chunked file storage client and zero-database web sharing module over Discord.",
+  },
+  EglYillik: {
+    name: "EGL Yıllık",
+    slug: "eglyillik",
+    description: "Digital graduation yearbook web application with role-based access control.",
+  },
 };
 
 export const categoryInfoTR: { [key: string]: CategoryInfo } = {
-    GeoGame: {
-        name: "GeoGame",
-        slug: "geogame",
-        icon: React.createElement(FaMobile, { className: "text-xl" }),
-        gradient: "from-emerald-500 to-teal-600",
-        description: "Coğrafya öğrenme oyunu - Çoklu platform desteği",
-    },
-    OkeyDefteri: {
-        name: "Okey Defteri",
-        slug: "okey-defteri",
-        icon: React.createElement(FaGamepad, { className: "text-xl" }),
-        gradient: "from-emerald-600 to-teal-700",
-        description: "Okey 101 canlı skor ve istatistik takip uygulaması",
-    },
-    CopilotButton: {
-        name: "Copilot Button",
-        slug: "copilot-button",
-        icon: React.createElement(FaKeyboard, { className: "text-xl" }),
-        gradient: "from-cyan-500 to-blue-600",
-        description: "Windows Copilot tuşu için C++20 Win32 tabanlı medya ve mikrofon kontrolörü",
-    },
-    DiscordStorage: {
-        name: "DiscordStorage",
-        slug: "discordstorage",
-        icon: React.createElement(FaDesktop, { className: "text-xl" }),
-        gradient: "from-violet-500 to-purple-600",
-        description: "Discord altyapısı üzerinden dosya depolama ve paylaşım çözümü",
-    },
-    EglYillik: {
-        name: "EglYillik",
-        slug: "eglyillik",
-        icon: React.createElement(FaGraduationCap, { className: "text-xl" }),
-        gradient: "from-red-500 to-blue-600",
-        description: "Eğitim kurumları için dijital mezuniyet albümü",
-    }
+  OkeyDefteri: {
+    name: "Okey Defteri",
+    slug: "okey-defteri",
+    description: "Okey 101 için mobil skor takip ve el sonu taş hesaplama uygulaması.",
+  },
+  CopilotButton: {
+    name: "Copilot Button",
+    slug: "copilot-button",
+    description: "Windows Copilot tuşunu mikrofon ve medya kontrolüne dönüştüren C++20 Win32 aracı.",
+  },
+  GeoGame: {
+    name: "GeoGame",
+    slug: "geogame",
+    description: "Flutter ve Supabase ile geliştirilmiş çok platformlu coğrafya bilgi oyunu.",
+  },
+  DiscordStorage: {
+    name: "DiscordStorage",
+    slug: "discordstorage",
+    description: "Discord kanalları üzerinden parçalı dosya depolama istemcisi ve web paylaşım modülü.",
+  },
+  EglYillik: {
+    name: "EGL Yıllık",
+    slug: "eglyillik",
+    description: "Rol tabanlı yetkilendirme ve zaman kilitli anı kasası içeren dijital mezuniyet yıllığı.",
+  },
 };
 
 export const projectsByCategoryEN: { [key: string]: Project[] } = {
-    GeoGame: [
-        {
-            imageUrl: "/imgs/projects/geogame.png",
-            altText: "GeoGame",
-            title: "GeoGame",
-            description: "Cross-platform geography educational game offering rich animations, stateful gameplay, and leaderboard integration.",
-            longDescription: "GeoGame is a cross-platform educational game that tests and improves geography knowledge through interactive game modes including capitals, flags, distance estimation, and continent-based levels. Available on Android, Windows, and Web with English and Turkish support. Utilizes Supabase for leaderboards and user profile management as part of an open-source ecosystem.",
-            features: ["Cross-platform architecture", "Advanced state management", "Modern UI/UX", "Open source"],
-            techStack: ["Flutter", "Dart", "Supabase"],
-            githubLink: "https://github.com/KeremKuyucu/GeoGame",
-            viewLink: "https://geogame.keremkuyucu.com.tr",
-        }
-    ],
-    OkeyDefteri: [
-        {
-            imageUrl: "/imgs/projects/okeydefteri.png",
-            altText: "Okey Defteri",
-            title: "Okey Defteri - Mobile Score Tracker",
-            description: "Live score tracker, tile calculator, and dynamic nickname engine for Okey 101 games.",
-            longDescription: "A modern smart score tracking mobile application designed for Okey 101 matches. Features 4-player table management, single-tap penalty/score entries, end-round tile counting calculator, and paired gameplay support. Includes a dynamic nickname engine that assigns situational titles to players each round, player/team statistics, local SharedPreferences persistence, JSON backups, and automatic update checks via GitHub Releases.",
-            features: ["Live Table & Score Tracking", "Tile Calculator & Stats", "Dynamic Nickname Engine", "Open source"],
-            techStack: ["Flutter", "Dart"],
-            githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
-            viewLink: "https://okey.keremkuyucu.com.tr"
-        }
-    ],
-    CopilotButton: [
-        {
-            imageUrl: "/imgs/projects/copilotbutton.jpg",
-            altText: "Copilot Button Controller",
-            title: "Copilot Button - Windows Native Controller",
-            description: "High-performance C++20 Win32 native tool converting the Windows 11 Copilot key into a game-safe mic mute, media controller, and OSD overlay.",
-            longDescription: "High-performance native Windows application written in modern C++20 utilizing Win32 APIs. Transforms the hardware Copilot key (Win + Shift + F23) on Windows 11 into a versatile microphone and media controller. Features a low-level anti-modifier leak hook that prevents Shift/Win key locks in full-screen games. Supports 1-4 clicks and long-press gestures for mic muting, Spotify / YouTube Music playback, sleek on-screen OSD overlays, dark-themed GUI, and automatic GitHub updates.",
-            features: ["C++20 & Win32 Native Architecture", "Anti-Modifier Key Shield", "Mic & Media OSD Control", "Open source"],
-            techStack: ["C++", "Win32 API", "Windows"],
-            githubLink: "https://github.com/KeremKuyucu/copilot-button"
-        }
-    ],
-    DiscordStorage: [
-        {
-            imageUrl: "/imgs/projects/discordstorage.png",
-            altText: "DiscordStorage",
-            title: "DiscordStorage - Flutter Version",
-            description: "Cross-platform graphical client for seamless file archiving and retrieval through Discord server channels.",
-            longDescription: "Experimental cross-platform storage client using Discord channels as backend storage. Automatically splits large files into multi-part chunks, validates checksums with SHA-256, and supports both Android and Windows desktop.",
-            features: ["File chunking & integrity", "Visual file browser", "Mobile & Desktop", "Open source"],
-            techStack: ["Flutter", "Dart"],
-            githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
-        },
-        {
-            imageUrl: "/imgs/projects/discordstorageshare.png",
-            altText: "DiscordStorage Share",
-            title: "DiscordStorage-Share - Web Sharing Module",
-            description: "Next.js web module for sharing and downloading files stored on Discord directly via message IDs.",
-            longDescription: "A modern Next.js web application integrated with the DiscordStorage ecosystem. Allows users to share and download uploaded files using their Discord message ID without requiring additional databases or temporary file storage servers.",
-            features: ["Direct Message ID Sharing", "No External Database Required", "Zero-storage Web Client", "Open source"],
-            techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-            githubLink: "https://github.com/KeremKuyucu/discordStorage-share",
-            viewLink: "https://discordstorage-share.vercel.app",
-        }
-    ],
-    EglYillik: [
-        {
-            imageUrl: "/imgs/projects/egl-yillik.png",
-            altText: "EGL-Yillik",
-            title: "EGL Yıllık - Digital Yearbook",
-            description: "Modern graduation platform featuring time-locked secret vaults and peer voting systems.",
-            longDescription: "Digital yearbook web application designed for EGL graduates. Features personalized dashboards, memory walls, peer voting, and time-locked secret vaults unlocked on graduation day. Protected by 4-tier RBAC and Supabase Row Level Security.",
-            features: [
-                "Time-Locked Secret Vault Technology",
-                "Advanced RBAC permission control",
-                "Resend-Integrated Notification System",
-            ],
-            techStack: ["Next.js", "Supabase", "Resend", "Tailwind CSS", "TypeScript"],
-            githubLink: "https://github.com/KeremKuyucu/egl-yillik",
-        }
-    ]
+  OkeyDefteri: [
+    {
+      imageUrl: "/imgs/projects/okeydefteri.png",
+      altText: "Okey Defteri mobile interface",
+      platform: "mobile",
+      title: "Okey Defteri",
+      description:
+        "Okey 101 score tracker with single-tap penalty entry, end-round tile calculator, and paired table support.",
+      longDescription:
+        "Built for live Okey 101 tables on Android. Handles 4-player and paired games, end-round remaining tile calculation, situational player nicknames, local persistence via SharedPreferences, JSON export/import backups, and update checks against GitHub Releases.",
+      features: [
+        "4-player & paired score tracking",
+        "End-round tile calculator",
+        "JSON backup & restore",
+        "GitHub Releases update checker",
+      ],
+      techStack: ["Flutter", "Dart"],
+      githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
+      viewLink: "https://okey.keremkuyucu.com.tr",
+    },
+  ],
+  CopilotButton: [
+    {
+      imageUrl: "/imgs/projects/copilotbutton.jpg",
+      altText: "Copilot Button Windows utility",
+      platform: "desktop",
+      title: "Copilot Button",
+      description:
+        "Native C++20 Win32 background tool remapping the Windows 11 Copilot key to game-safe mic mute, media playback, and OSD indicators.",
+      longDescription:
+        "Single-binary native Windows utility written in C++20 using Win32 APIs. Intercepts the hardware Copilot key (Win + Shift + F23) with an anti-modifier leak hook so Shift/Win never stick in fullscreen games. Supports 1–4 click and long-press bindings for microphone mute, Spotify/YouTube Music control, on-screen status overlays, and config.ini editing.",
+      features: [
+        "Single-binary C++20 Win32 app",
+        "Anti-modifier leak hook for games",
+        "Multi-click & long-press gestures",
+        "On-screen OSD overlays",
+      ],
+      techStack: ["C++", "Win32 API", "Windows"],
+      githubLink: "https://github.com/KeremKuyucu/copilot-button",
+    },
+  ],
+  GeoGame: [
+    {
+      imageUrl: "/imgs/projects/geogame.png",
+      altText: "GeoGame screen",
+      platform: "mobile",
+      title: "GeoGame",
+      description:
+        "Geography quiz game featuring capitals, flags, distance estimation, and Supabase-backed leaderboards.",
+      longDescription:
+        "Cross-platform geography game targeting Android, Windows, and Web with English and Turkish localization. Includes capitals, flags, distance estimation, and continent-based rounds backed by Supabase profiles and leaderboards.",
+      features: [
+        "Android, Windows & Web builds",
+        "Capitals, flags & distance modes",
+        "Supabase auth & leaderboards",
+        "Bilingual (EN / TR)",
+      ],
+      techStack: ["Flutter", "Dart", "Supabase"],
+      githubLink: "https://github.com/KeremKuyucu/GeoGame",
+      viewLink: "https://geogame.keremkuyucu.com.tr",
+    },
+  ],
+  DiscordStorage: [
+    {
+      imageUrl: "/imgs/projects/discordstorage.png",
+      altText: "DiscordStorage Flutter client",
+      platform: "desktop",
+      title: "DiscordStorage",
+      description:
+        "Experimental cross-platform client that splits large files into SHA-256 verified chunks stored across Discord channels.",
+      longDescription:
+        "Built as a technical experiment around rate-limit handling, retry queues, and chunked binary transfer. Splits files automatically into message-sized attachments, verifies reassembled files with SHA-256 checksums, and runs on both Android and Windows.",
+      features: [
+        "Automatic file chunking",
+        "SHA-256 integrity verification",
+        "Rate-limit & retry handling",
+        "Android & Windows client",
+      ],
+      techStack: ["Flutter", "Dart"],
+      githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
+    },
+    {
+      imageUrl: "/imgs/projects/discordstorageshare.png",
+      altText: "DiscordStorage-Share web interface",
+      platform: "web",
+      title: "DiscordStorage-Share",
+      description:
+        "Stateless Next.js web client for sharing and downloading DiscordStorage files directly via message IDs.",
+      longDescription:
+        "Companion web module for DiscordStorage. Resolves and streams uploaded chunk manifests using only Discord message IDs—requiring no external database or temporary file server.",
+      features: [
+        "Direct message-ID sharing",
+        "No external database required",
+        "Browser streaming download",
+      ],
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+      githubLink: "https://github.com/KeremKuyucu/discordStorage-share",
+      viewLink: "https://discordstorage-share.vercel.app",
+    },
+  ],
+  EglYillik: [
+    {
+      imageUrl: "/imgs/projects/egl-yillik.png",
+      altText: "EGL Yıllık web application",
+      platform: "web",
+      title: "EGL Yıllık",
+      description:
+        "Graduation yearbook web app with time-locked memory vaults, class voting, and 4-tier Supabase RLS permissions.",
+      longDescription:
+        "Built for Ertuğrulgazi High School 2026 graduates. Includes student profiles, memory walls, class superlative voting, graduation-day time-locked vaults, 4-level RBAC enforced via Supabase Row Level Security, and email notifications with Resend.",
+      features: [
+        "Time-locked graduation vault",
+        "4-tier RBAC & Supabase RLS",
+        "Peer voting & memory wall",
+        "Resend email notifications",
+      ],
+      techStack: ["Next.js", "Supabase", "TypeScript", "Resend"],
+      githubLink: "https://github.com/KeremKuyucu/egl-yillik",
+    },
+  ],
 };
 
 export const projectsByCategoryTR: { [key: string]: Project[] } = {
-    GeoGame: [
-        {
-            imageUrl: "/imgs/projects/geogame.png",
-            altText: "GeoGame",
-            title: "GeoGame",
-            description: "Platformlar arası tutarlı deneyim sunan, zengin animasyonlu ve genişletilebilir coğrafya öğrenme platformu.",
-            longDescription: "GeoGame, coğrafya bilgisini interaktif oyun modlarıyla test eden ve geliştiren cross-platform bir eğitici oyundur. Başkent, bayrak, mesafe tahmini ve kıta bazlı seviyeler içerir. Android, Windows ve web platformlarında çalışır; İngilizce ve Türkçe dil desteği sunar. Supabase ile liderlik tablosu ve kullanıcı profili yönetimi sağlar.",
-            features: ["Cross-platform mimari", "Gelişmiş state yönetimi", "Modern UI/UX", "Açık kaynak"],
-            techStack: ["Flutter", "Dart", "Supabase"],
-            githubLink: "https://github.com/KeremKuyucu/GeoGame",
-            viewLink: "https://geogame.keremkuyucu.com.tr",
-        }
-    ],
-    OkeyDefteri: [
-        {
-            imageUrl: "/imgs/projects/okeydefteri.png",
-            altText: "Okey Defteri",
-            title: "Okey Defteri - Mobil Skor Takipçisi",
-            description: "Okey 101 oyunları için geliştirilmiş, canlı skor takibi, el sonu taş hesaplayıcı ve dinamik lakap motoru içeren Flutter uygulaması.",
-            longDescription: "Okey 101 karşılaşmaları için geliştirilmiş modern ve akıllı bir skor takip mobil uygulamasıdır. 4 oyunculu masa düzeni, tek tıkla ceza/puan girişi, otomatik tur yönetimi, el sonu kalan taşları toplayan hesap makinesi ve çiftli puanlama desteği sunar. Oyunun gidişatına göre her tur oyunculara bağlama uygun unvanlar atayan dinamik lakap motoru, detaylı oyuncu/takım istatistikleri, SharedPreferences tabanlı yerel otomatik kayıt, JSON formatında veri yedekleme ve GitHub Releases üzerinden otomatik güncelleme denetleyicisi içerir.",
-            features: ["Canlı Masa ve Skor Takibi", "Taş Hesap Makinesi & İstatistikler", "Dinamik Lakap Motoru", "Açık kaynak"],
-            techStack: ["Flutter", "Dart"],
-            githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
-            viewLink: "https://okey.keremkuyucu.com.tr",
-        }
-    ],
-    CopilotButton: [
-        {
-            imageUrl: "/imgs/projects/copilotbutton.jpg",
-            altText: "Copilot Button Controller",
-            title: "Copilot Button - Windows Yerel Kontrolörü",
-            description: "Windows 11 Copilot tuşunu C++20 Win32 API ile oyun korumalı mikrofon susturma, medya kontrolü ve OSD eylemlerine dönüştüren yerel sistem aracı.",
-            longDescription: "Modern C++20 ve Win32 API ile sıfırdan geliştirilmiş yüksek performanslı yerel Windows aracıdır. Windows 11 klavyelerindeki donanımsal Copilot tuşunu (Win + Shift + F23) güçlü bir mikrofon ve medya kontrolcüsüne dönüştürür. Düşük seviyeli anti-modifier leak hook mimarisi sayesinde oyunlarda ve tam ekran uygulamalarda Shift veya Win tuşlarının kilitlenmesini kesin olarak engeller. 1-4 tıklama ve basılı tutma hareketleriyle anında mikrofon susturma, Spotify / YouTube Music kontrolü, ekranda beliren şık OSD bildirimleri, koyu tema destekli ayarlar arayüzü ve GitHub üzerinden tek tıkla otomatik güncelleme sunar.",
-            features: ["C++20 & Win32 Yerel Mimari", "Anti-Modifier Tuş Koruması", "Mikrofon & Medya OSD Kontrolü", "Açık kaynak"],
-            techStack: ["C++", "Win32 API", "Windows"],
-            githubLink: "https://github.com/KeremKuyucu/copilot-button"
-        }
-    ],
-    DiscordStorage: [
-        {
-            imageUrl: "/imgs/projects/discordstorage.png",
-            altText: "DiscordStorage",
-            title: "DiscordStorage - Flutter Versiyonu",
-            description: "Dosya yönetimini Discord sunucuları üzerinden kullanıcı dostu bir arayüzle sunan cross-platform uygulama.",
-            longDescription: "Discord kanallarını depolama alanı olarak kullanan deneysel bir cross-platform uygulamadır. Dosyalar otomatik olarak parçalara bölünür, mesaj eki olarak yüklenir ve indirilirken yeniden birleştirilir. SHA-256 checksum ile dosya bütünlüğü doğrulanır. Tek kod tabanından Android ve Windows üzerinde çalışır. Rate limit yönetimi, retry mekanizmaları ve büyük dosya transferleri konusunda pratik deneyim kazanmak amacıyla teknik bir deney projesi olarak geliştirilmiştir.",
-            features: ["Dosya bütünlüğü & şifreleme", "Görsel dosya gezgini", "Mobil ve Masaüstü desteği", "Açık kaynak"],
-            techStack: ["Flutter", "Dart"],
-            githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
-        },
-        {
-            imageUrl: "/imgs/projects/discordstorageshare.png",
-            altText: "DiscordStorage Share",
-            title: "DiscordStorage-Share - Web Paylaşım Modülü",
-            description: "Discord üzerinde saklanan dosyaların mesaj ID ile doğrudan paylaşılmasını ve indirilmesini sağlayan Next.js web modülü.",
-            longDescription: "DiscordStorage ekosistemiyle entegre çalışan modern bir web arayüzüdür. Kullanıcıların Discord'a yüklenmiş dosyaları ek bir veritabanına veya geçici sunucuya ihtiyaç duymadan sadece mesaj ID'si üzerinden güvenle paylaşmasına ve indirmesine olanak tanır.",
-            features: ["Mesaj ID ile Paylaşım", "Harici Veritabanı Gerektirmez", "Hızlı Web İndirme", "Açık kaynak"],
-            techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-            githubLink: "https://github.com/KeremKuyucu/discordStorage-share",
-            viewLink: "https://discordstorage-share.vercel.app",
-        }
-    ],
-    EglYillik: [
-        {
-            imageUrl: "/imgs/projects/egl-yillik.png",
-            altText: "EGL-Yillik",
-            title: "EGL Yıllık - Dijital Mezuniyet Albümü",
-            description: "Mezuniyet heyecanını dijitalleştiren; zaman kilitli Gizli Kasa ve interaktif oylama sistemleriyle zenginleştirilmiş modern yıllık platformu.",
-            longDescription: "EGL 2026 mezunları için geliştirilen dijital yıllık platformudur. Kişiselleştirilmiş dashboard ile günlük selamlamalar, istatistikler ve geri sayım sayaçları sunar. Profil sistemi, badge'ler ve aktivite durumları içerir. Arkadaşlara anı yazma özelliği ve mezuniyet gününe kadar kilitli kalan 'Gizli Kasa' mekanizması barındırır. Sınıf içi oylama sistemiyle en komik, en çalışkan gibi kategorilerde oy kullanılabilir. 4 seviyeli RBAC (User, Admin, Super Admin, Owner) ile güvenlik, Supabase Auth ve Row Level Security ile veri koruması, bakım modu ve Resend entegrasyonlu bildirim sistemi sunar.",
-            features: [
-                "Zaman Ayarlı Gizli Kasa Anı Teknolojisi",
-                "Gelişmiş Rol sistemli yetkilendirme kontrolü",
-                "Resend Entegrasyonlu Bildirim Sistemi",
-            ],
-            techStack: ["Next.js", "Supabase", "Resend", "Tailwind CSS", "TypeScript"],
-            githubLink: "https://github.com/KeremKuyucu/egl-yillik",
-        }
-    ]
+  OkeyDefteri: [
+    {
+      imageUrl: "/imgs/projects/okeydefteri.png",
+      altText: "Okey Defteri mobil arayüzü",
+      platform: "mobile",
+      title: "Okey Defteri",
+      description:
+        "Okey 101 masaları için tek dokunuşla ceza girişi, el sonu taş hesaplayıcı ve eşli oyun destekli Android uygulaması.",
+      longDescription:
+        "4 oyunculu ve eşli Okey 101 masaları için geliştirildi. El sonu kalan taş hesap makinesi, duruma göre lakap atama, SharedPreferences ile yerel otomatik kayıt, JSON yedekleme/geri yükleme ve GitHub Releases üzerinden güncelleme kontrolü içerir.",
+      features: [
+        "4 oyunculu ve eşli skor takibi",
+        "El sonu taş hesap makinesi",
+        "JSON yedekleme ve geri yükleme",
+        "GitHub Releases güncelleme kontrolü",
+      ],
+      techStack: ["Flutter", "Dart"],
+      githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
+      viewLink: "https://okey.keremkuyucu.com.tr",
+    },
+  ],
+  CopilotButton: [
+    {
+      imageUrl: "/imgs/projects/copilotbutton.jpg",
+      altText: "Copilot Button Windows aracı",
+      platform: "desktop",
+      title: "Copilot Button",
+      description:
+        "Windows 11 Copilot tuşunu oyunlarda takılma yapmayan mikrofon susturma, medya kontrolü ve OSD göstergesine dönüştüren C++20 Win32 aracı.",
+      longDescription:
+        "Win32 API ile C++20'de yazılmış tek çalıştırılabilir dosyadan oluşan yerel Windows aracı. Donanımsal Copilot tuşunu (Win + Shift + F23) anti-modifier leak hook ile yakalayarak tam ekran oyunlarda Shift/Win kilitlenmesini önler. 1–4 tıklama ve basılı tutma hareketleriyle mikrofon susturma, Spotify/YouTube Music kontrolü, ekran üstü OSD ve config.ini yapılandırması sunar.",
+      features: [
+        "Tek binary C++20 Win32 uygulaması",
+        "Oyunlar için anti-modifier tuş koruması",
+        "Çoklu tıklama ve basılı tutma eylemleri",
+        "Ekran üstü (OSD) durum bildirimleri",
+      ],
+      techStack: ["C++", "Win32 API", "Windows"],
+      githubLink: "https://github.com/KeremKuyucu/copilot-button",
+    },
+  ],
+  GeoGame: [
+    {
+      imageUrl: "/imgs/projects/geogame.png",
+      altText: "GeoGame ekran görüntüsü",
+      platform: "mobile",
+      title: "GeoGame",
+      description:
+        "Başkent, bayrak ve mesafe tahmini modlarıyla Supabase destekli çok platformlu coğrafya bilgi oyunu.",
+      longDescription:
+        "Android, Windows ve Web için Türkçe/İngilizce destekli coğrafya oyunu. Başkent, bayrak, mesafe tahmini ve kıta bazlı turlar ile Supabase tabanlı profil ve liderlik tablosu içerir.",
+      features: [
+        "Android, Windows ve Web derlemeleri",
+        "Başkent, bayrak ve mesafe modları",
+        "Supabase profil ve liderlik tablosu",
+        "Türkçe ve İngilizce dil desteği",
+      ],
+      techStack: ["Flutter", "Dart", "Supabase"],
+      githubLink: "https://github.com/KeremKuyucu/GeoGame",
+      viewLink: "https://geogame.keremkuyucu.com.tr",
+    },
+  ],
+  DiscordStorage: [
+    {
+      imageUrl: "/imgs/projects/discordstorage.png",
+      altText: "DiscordStorage Flutter istemcisi",
+      platform: "desktop",
+      title: "DiscordStorage",
+      description:
+        "Büyük dosyaları parçalayıp SHA-256 doğrulamasıyla Discord kanallarında saklayan deneysel çok platformlu istemci.",
+      longDescription:
+        "Rate-limit yönetimi, yeniden deneme kuyrukları ve parçalı dosya aktarımı üzerine teknik bir deney olarak geliştirildi. Dosyaları otomatik olarak bölüp yükler, indirirken birleştirir ve SHA-256 ile bütünlüğünü doğrular. Android ve Windows üzerinde çalışır.",
+      features: [
+        "Otomatik dosya parçalama",
+        "SHA-256 bütünlük doğrulaması",
+        "Rate-limit ve retry yönetimi",
+        "Android ve Windows istemcisi",
+      ],
+      techStack: ["Flutter", "Dart"],
+      githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
+    },
+    {
+      imageUrl: "/imgs/projects/discordstorageshare.png",
+      altText: "DiscordStorage-Share web arayüzü",
+      platform: "web",
+      title: "DiscordStorage-Share",
+      description:
+        "DiscordStorage ile yüklenen dosyaların harici veritabanı olmadan mesaj ID üzerinden paylaşılmasını sağlayan Next.js modülü.",
+      longDescription:
+        "DiscordStorage için geliştirilen durumsuz (stateless) web arayüzü. Yüklenmiş dosya manifestlerini yalnızca Discord mesaj ID'si üzerinden çözerek doğrudan tarayıcıdan indirme imkânı verir.",
+      features: [
+        "Mesaj ID ile doğrudan paylaşım",
+        "Harici veritabanı gerektirmez",
+        "Tarayıcı üzerinden indirme",
+      ],
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+      githubLink: "https://github.com/KeremKuyucu/discordStorage-share",
+      viewLink: "https://discordstorage-share.vercel.app",
+    },
+  ],
+  EglYillik: [
+    {
+      imageUrl: "/imgs/projects/egl-yillik.png",
+      altText: "EGL Yıllık web uygulaması",
+      platform: "web",
+      title: "EGL Yıllık",
+      description:
+        "Zaman kilitli anı kasası, sınıf oylamaları ve 4 seviyeli Supabase RLS yetkilendirmesi içeren dijital mezuniyet yıllığı.",
+      longDescription:
+        "Ertuğrulgazi Lisesi 2026 mezunları için geliştirildi. Öğrenci profilleri, anı duvarı, sınıf içi oylamalar, mezuniyet gününde açılan kilitli anı kasası, Supabase Row Level Security ile 4 seviyeli rol kontrolü ve Resend e-posta bildirimleri içerir.",
+      features: [
+        "Zaman kilitli mezuniyet anı kasası",
+        "4 seviyeli RBAC ve Supabase RLS",
+        "Sınıf oylamaları ve anı duvarı",
+        "Resend e-posta bildirimleri",
+      ],
+      techStack: ["Next.js", "Supabase", "TypeScript", "Resend"],
+      githubLink: "https://github.com/KeremKuyucu/egl-yillik",
+    },
+  ],
 };
 
-// Accessors by language
-export const getCategoryInfo = (lang: Language = "en"): { [key: string]: CategoryInfo } => {
-    return lang === "tr" ? categoryInfoTR : categoryInfoEN;
+export const getCategoryInfo = (
+  lang: Language = "en"
+): { [key: string]: CategoryInfo } => {
+  return lang === "tr" ? categoryInfoTR : categoryInfoEN;
 };
 
-export const getProjectsByCategory = (lang: Language = "en"): { [key: string]: Project[] } => {
-    return lang === "tr" ? projectsByCategoryTR : projectsByCategoryEN;
+export const getProjectsByCategory = (
+  lang: Language = "en"
+): { [key: string]: Project[] } => {
+  return lang === "tr" ? projectsByCategoryTR : projectsByCategoryEN;
 };
 
-// Legacy exports (defaults to English)
 export const categoryInfo = categoryInfoEN;
 export const projectsByCategory = projectsByCategoryEN;
 
-// Dynamic stats helpers
 export const getTotalProjectCount = (): number => {
-    return Object.values(projectsByCategoryEN).flat().length;
+  return Object.values(projectsByCategoryEN).flat().length;
 };
 
 export const getCategoryCount = (): number => {
-    return Object.keys(projectsByCategoryEN).length;
+  return Object.keys(projectsByCategoryEN).length;
 };
 
-export const EXPERIENCE_START_DATE = new Date('2024-02-14');
+export const EXPERIENCE_START_DATE = new Date("2024-02-14");
 
 export const getYearsOfExperience = (): number => {
-    const now = new Date();
-    const years = now.getFullYear() - EXPERIENCE_START_DATE.getFullYear();
-    return Math.max(years, 2);
+  const now = new Date();
+  const years = now.getFullYear() - EXPERIENCE_START_DATE.getFullYear();
+  return Math.max(years, 2);
 };
 
-// Dynamic routing helpers
 export const getCategoryBySlug = (
-    slug: string,
-    lang: Language = "en"
+  slug: string,
+  lang: Language = "en"
 ): { key: string; info: CategoryInfo; projects: Project[] } | null => {
-    const categories = getCategoryInfo(lang);
-    const projectsMap = getProjectsByCategory(lang);
-    const entry = Object.entries(categories).find(([, info]) => info.slug === slug);
-    if (!entry) return null;
-    const [key, info] = entry;
-    return { key, info, projects: projectsMap[key] || [] };
+  const categories = getCategoryInfo(lang);
+  const projectsMap = getProjectsByCategory(lang);
+  const entry = Object.entries(categories).find(([, info]) => info.slug === slug);
+  if (!entry) return null;
+  const [key, info] = entry;
+  return { key, info, projects: projectsMap[key] || [] };
 };
 
 export const getAllCategorySlugs = (): string[] => {
-    return Object.values(categoryInfoEN).map((info) => info.slug).filter(Boolean) as string[];
+  return Object.values(categoryInfoEN)
+    .map((info) => info.slug)
+    .filter(Boolean);
 };
 
-// Dinamik olarak tanımlı projelerin GitHub repo adlarını (owner/repo) döndürür
 export const getAllProjectGithubRepos = (): string[] => {
-    const repos = new Set<string>();
-    Object.values(projectsByCategoryEN)
-        .flat()
-        .forEach((p) => {
-            if (p.githubLink) {
-                const match = p.githubLink.match(/github\.com\/([^/]+\/[^/]+)/i);
-                if (match) {
-                    repos.add(match[1]);
-                }
-            }
-        });
-    return Array.from(repos);
+  const repos = new Set<string>();
+  Object.values(projectsByCategoryEN)
+    .flat()
+    .forEach((p) => {
+      if (p.githubLink) {
+        const match = p.githubLink.match(/github\.com\/([^/]+\/[^/]+)/i);
+        if (match) {
+          repos.add(match[1]);
+        }
+      }
+    });
+  return Array.from(repos);
 };

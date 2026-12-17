@@ -1,11 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
-import { FaHome, FaRocket, FaEnvelope } from "react-icons/fa";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "404 - Page Not Found | Kerem Kuyucu",
+  title: "404 — Page Not Found | Kerem Kuyucu",
   description: "The page you are looking for does not exist or has been moved.",
   robots: {
     index: false,
@@ -15,63 +15,40 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300 flex flex-col justify-between">
+    <div className="min-h-screen flex flex-col bg-md-surface text-md-on-surface">
       <Navbar />
 
-      <section className="relative px-6 py-24 md:py-32 flex-1 flex items-center justify-center">
-        {/* Background glow effects */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-violet-500/15 via-fuchsia-500/10 to-cyan-500/15 rounded-full blur-3xl pointer-events-none -z-10" />
-
-        <div className="max-w-2xl mx-auto text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-sm font-semibold mb-6">
-            <span className="w-2 h-2 rounded-full bg-violet-500 animate-ping" />
-            Error 404
-          </div>
-
-          {/* Big Gradient Number */}
-          <h1 className="text-7xl sm:text-9xl font-black bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 bg-clip-text text-transparent tracking-tight mb-4">
-            404
+      <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-20">
+        <div className="max-w-md w-full rounded-[28px] bg-md-surface-container-low border border-md-outline-variant/80 p-8 text-center">
+          <p className="text-sm font-medium text-md-primary">404</p>
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-md-on-surface">
+            Page not found
           </h1>
-
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-            Page Not Found / Sayfa Bulunamadı
-          </h2>
-
-          <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed max-w-lg mx-auto mb-10">
-            The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+          <p className="mt-2 text-sm text-md-on-surface-variant leading-relaxed">
+            The page you requested does not exist or was moved. / Aradığınız sayfa
+            bulunamadı veya taşındı.
           </p>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 active:bg-violet-800 text-white font-medium text-sm shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-md-primary text-md-on-primary text-sm font-medium hover:opacity-92 transition-opacity"
             >
-              <FaHome className="text-sm" />
-              <span>Back to Home / Ana Sayfa</span>
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Home</span>
             </Link>
 
             <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-800 dark:text-gray-200 font-medium text-sm border border-gray-200 dark:border-gray-800 hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
+              href="/tr"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              <FaRocket className="text-sm text-violet-500" />
-              <span>Explore Projects / Projeler</span>
-            </Link>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-gray-100 dark:hover:bg-gray-900 text-gray-600 dark:text-gray-400 font-medium text-sm hover:-translate-y-0.5 transition-all duration-200"
-            >
-              <FaEnvelope className="text-xs" />
-              <span>Contact</span>
+              <span>Ana Sayfa</span>
             </Link>
           </div>
         </div>
-      </section>
+      </main>
 
       <FooterComponent />
-    </main>
+    </div>
   );
 }

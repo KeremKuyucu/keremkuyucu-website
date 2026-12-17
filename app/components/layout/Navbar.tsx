@@ -1,9 +1,9 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { FaHome, FaUser, FaCode, FaEnvelope } from "react-icons/fa";
 import { Sun, Moon, Monitor } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
 
@@ -24,116 +24,83 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
   }, []);
 
   const themeOptions = [
-    {
-      id: "light",
-      icon: Sun,
-      label: isTr ? "Açık tema" : "Light theme",
-    },
-    {
-      id: "system",
-      icon: Monitor,
-      label: isTr ? "Otomatik (Sistem)" : "Auto (System)",
-    },
-    {
-      id: "dark",
-      icon: Moon,
-      label: isTr ? "Koyu tema" : "Dark theme",
-    },
+    { id: "light", icon: Sun, label: isTr ? "Açık tema" : "Light theme" },
+    { id: "system", icon: Monitor, label: isTr ? "Sistem teması" : "System theme" },
+    { id: "dark", icon: Moon, label: isTr ? "Koyu tema" : "Dark theme" },
   ] as const;
 
-  const basePath = isTr ? "/tr" : "";
+  const homePath = isTr ? "/tr" : "/";
+  const isHomePage = pathname === "/" || pathname === "/tr";
 
   const navLinks = [
-    { href: isTr ? "/tr" : "/", label: t.home, icon: FaHome },
-    { href: `${basePath}/about`, label: t.about, icon: FaUser },
-    { href: `${basePath}/projects`, label: t.projects, icon: FaCode },
-    { href: `${basePath}/contact`, label: t.contact, icon: FaEnvelope },
+    { href: isHomePage ? "#projects" : `${homePath}#projects`, label: t.projects },
+    { href: isHomePage ? "#about" : `${homePath}#about`, label: t.about },
+    { href: isHomePage ? "#contact" : `${homePath}#contact`, label: t.contact },
   ];
 
-  // Calculate target links for language switcher
   const getLanguageHref = (targetLang: "en" | "tr") => {
     if (targetLang === "tr") {
       if (pathname.startsWith("/tr")) return pathname;
-      if (pathname.startsWith("/en/")) return `/tr/${pathname.slice(4)}`;
-      if (pathname === "/en") return "/tr";
       return pathname === "/" ? "/tr" : `/tr${pathname}`;
-    } else {
-      if (!pathname.startsWith("/tr")) return pathname;
-      const stripped = pathname.replace(/^\/tr(\/|$)/, "/");
-      return stripped || "/";
     }
+    if (!pathname.startsWith("/tr")) return pathname;
+    const stripped = pathname.replace(/^\/tr(\/|$)/, "/");
+    return stripped || "/";
   };
 
   const enHref = getLanguageHref("en");
   const trHref = getLanguageHref("tr");
 
   return (
-    <nav className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 dark:bg-black/70 border-b border-gray-200/50 dark:border-gray-800/50">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        {/* Logo */}
+    <header className="sticky top-0 z-40 h-16 bg-md-surface/95 backdrop-blur-sm border-b border-md-outline-variant/70">
+      <div className="max-w-5xl h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
         <Link
-          href={isTr ? "/tr" : "/"}
-          aria-label={`Kerem Kuyucu — ${t.home}`}
-          className="text-2xl font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+          href={homePath}
+          className="text-base sm:text-lg font-bold tracking-tight text-md-on-surface hover:text-md-primary transition-colors"
         >
-          KK
+          Kerem Kuyucu
         </Link>
 
-        {/* Navigation Links & Language Switcher */}
         <div className="flex items-center gap-2 sm:gap-4">
-          <div className="flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isRootActive =
-                (link.href === "/" && pathname === "/") ||
-                (link.href === "/tr" && pathname === "/tr");
-              const isSubActive =
-                link.href !== "/" &&
-                link.href !== "/tr" &&
-                pathname.startsWith(link.href.split("#")[0]);
-              const isActive = isRootActive || isSubActive;
+          <nav aria-label={isTr ? "Ana gezinme" : "Primary navigation"} className="hidden sm:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="px-3.5 py-2 rounded-full text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-label={link.label}
-                  aria-current={isActive ? "page" : undefined}
-                  title={link.label}
-                  className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
-                    isActive
-                      ? "bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
-                  }`}
-                >
-                  <link.icon className="text-sm" aria-hidden="true" />
-                  <span className="hidden sm:inline">{link.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Language & Theme Switchers */}
           <div className="flex items-center gap-2">
             {showLangSwitcher && (
-              <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-semibold">
+              <div
+                role="group"
+                aria-label={isTr ? "Dil seçimi" : "Language switcher"}
+                className="inline-flex rounded-full border border-md-outline-variant overflow-hidden text-xs font-medium"
+              >
                 <Link
                   href={enHref}
-                  aria-label="Switch to English"
-                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                  aria-label="English"
+                  aria-current={!isTr ? "true" : undefined}
+                  className={`px-2.5 py-1.5 transition-colors ${
                     !isTr
-                      ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
-                      : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                      ? "bg-md-secondary-container text-md-on-secondary-container"
+                      : "text-md-on-surface-variant hover:bg-md-surface-container"
                   }`}
                 >
                   EN
                 </Link>
                 <Link
                   href={trHref}
-                  aria-label="Türkçeye geç"
-                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                  aria-label="Türkçe"
+                  aria-current={isTr ? "true" : undefined}
+                  className={`px-2.5 py-1.5 border-l border-md-outline-variant transition-colors ${
                     isTr
-                      ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
-                      : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                      ? "bg-md-secondary-container text-md-on-secondary-container"
+                      : "text-md-on-surface-variant hover:bg-md-surface-container"
                   }`}
                 >
                   TR
@@ -141,13 +108,12 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
               </div>
             )}
 
-            {/* Theme Switcher (Light / System / Dark) */}
             <div
               role="group"
               aria-label={isTr ? "Tema seçimi" : "Theme switcher"}
-              className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+              className="inline-flex rounded-full border border-md-outline-variant overflow-hidden"
             >
-              {themeOptions.map(({ id, icon: Icon, label }) => {
+              {themeOptions.map(({ id, icon: Icon, label }, idx) => {
                 const active = mounted && theme === id;
                 return (
                   <button
@@ -157,10 +123,12 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
                     aria-label={label}
                     aria-pressed={active}
                     title={label}
-                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                    className={`p-1.5 cursor-pointer transition-colors ${
+                      idx > 0 ? "border-l border-md-outline-variant" : ""
+                    } ${
                       active
-                        ? "bg-white dark:bg-gray-700 text-violet-600 dark:text-violet-400 shadow-sm"
-                        : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                        ? "bg-md-secondary-container text-md-on-secondary-container"
+                        : "text-md-on-surface-variant hover:bg-md-surface-container"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -171,7 +139,7 @@ const Navbar: React.FC<NavbarProps> = ({ showLangSwitcher = true }) => {
           </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 
