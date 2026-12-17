@@ -55,6 +55,7 @@ export interface TranslationDictionary {
     bio: string;
     achievementLabel: string;
     achievementValue: string;
+    achievementDetail: string;
     educationTitle: string;
     currentBadge: string;
     skillsTitle: string;
@@ -135,9 +136,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     about: {
       sectionTitle: "Background",
-      bio: "Studying Electrical & Electronics Engineering at Bilecik Şeyh Edebali University. Most of my software work focuses on Flutter mobile apps, low-level Windows utilities in C++20, and TypeScript/Next.js web tools backed by Supabase.",
-      achievementLabel: "Recognition",
-      achievementValue: "TÜBİTAK Regional 3rd Place",
+      bio: "Electrical & Electronics Engineering student at Bilecik Şeyh Edebali University. I started on the hardware and embedded side (Arduino, ESP32, C++) and moved into shipping end-to-end software—Flutter mobile apps, native C++20/Win32 Windows utilities, and self-hosted or Supabase-backed web systems.",
+      achievementLabel: "TÜBİTAK 2204-A · 2025",
+      achievementValue: "Bursa Regional 3rd Place",
+      achievementDetail:
+        "Correlation analysis of Arctic and Turkey climate data in Python.",
       educationTitle: "Education",
       currentBadge: "Current",
       skillsTitle: "Stack",
@@ -242,9 +245,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     about: {
       sectionTitle: "Hakkımda",
-      bio: "Bilecik Şeyh Edebali Üniversitesi Elektrik-Elektronik Mühendisliği öğrencisiyim. Yazılım tarafında ağırlıklı olarak Flutter ile mobil uygulamalar, C++20 ile yerel Windows araçları ve Next.js + Supabase tabanlı web projeleri geliştiriyorum.",
-      achievementLabel: "Derece",
-      achievementValue: "TÜBİTAK Bölge 3.'lüğü",
+      bio: "Bilecik Şeyh Edebali Üniversitesi Elektrik-Elektronik Mühendisliği öğrencisiyim. Yazılıma donanım ve gömülü sistemlerle (Arduino, ESP32, C++) başlayıp zamanla uçtan uca ürün geliştirmeye yöneldim; günlük hayatta kullandığım mobil uygulamaları Flutter ile, düşük seviyeli Windows araçlarını C++20/Win32 ile, web arayüzlerini ve arka plan servislerini ise Next.js ve Supabase ile geliştiriyorum.",
+      achievementLabel: "TÜBİTAK 2204-A · 2025",
+      achievementValue: "Bursa Bölge 3.'lüğü",
+      achievementDetail:
+        "Python ile Arktik ve Türkiye iklim verilerinin korelasyon analizi.",
       educationTitle: "Eğitim",
       currentBadge: "Devam ediyor",
       skillsTitle: "Teknolojiler",

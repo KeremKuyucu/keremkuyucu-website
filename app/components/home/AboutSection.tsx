@@ -76,6 +76,9 @@ const AboutSection: React.FC<AboutSectionProps> = ({ lang = "en" }) => {
                 <p className="mt-1 text-2xl font-bold leading-snug">
                   {t.achievementValue}
                 </p>
+                <p className="mt-1.5 text-xs sm:text-sm opacity-85 leading-relaxed">
+                  {t.achievementDetail}
+                </p>
               </div>
 
               <ScallopedBadge className="w-16 h-16 text-md-primary">
