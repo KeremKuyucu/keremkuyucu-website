@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
-  Award,
   GitCommitHorizontal,
   Globe,
   Mail,
@@ -14,7 +13,6 @@ import {
 } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
 import DiscordStatusBadge from "@/app/components/DiscordStatusBadge";
-import { ScallopedBadge } from "@/app/components/layout/M3Shapes";
 
 interface HeroSectionProps {
   lang?: Language;
@@ -215,7 +213,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
         {/* Right: High-Contrast Pastel Showcase Stage (m3.material.io Expressive card style) */}
         <div className="lg:col-span-5 rounded-[32px] bg-md-showcase text-md-showcase-on p-6 sm:p-7 flex flex-col justify-between gap-5">
           {/* Interactive M3 Expressive Floating Toolbar */}
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center">
             <div
               role="tablist"
               aria-label={isTr ? "Çalışma alanları" : "Focus areas"}
@@ -243,10 +241,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
                 );
               })}
             </div>
-
-            <ScallopedBadge className="w-11 h-11 text-md-showcase-pill-active">
-              <Award className="w-5 h-5 text-md-showcase-pill-active-on" aria-hidden="true" />
-            </ScallopedBadge>
           </div>
 
           {/* Active Track Preview Surface */}
@@ -285,21 +279,17 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
             </div>
           </div>
 
-          {/* Bottom Mini-Row: TÜBİTAK + Live GitHub Commit */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-[20px] bg-md-showcase-pill/75 px-4 py-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-md-showcase-pill-on/75">
-                {isTr ? "Derece" : "Recognition"}
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-md-showcase-pill-on">
-                {isTr ? "TÜBİTAK Bölge 3.'lüğü" : "TÜBİTAK Regional 3rd"}
-              </p>
-            </div>
-
-            <div className="rounded-[20px] bg-md-showcase-pill/75 px-4 py-3">
+          {/* Bottom Strip: Live GitHub Activity */}
+          <a
+            href="https://github.com/KeremKuyucu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-[20px] bg-md-showcase-pill/75 hover:bg-md-showcase-pill transition-colors px-4 py-3 flex items-center justify-between gap-3"
+          >
+            <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-wider text-md-showcase-pill-on/75 flex items-center gap-1">
                 <GitCommitHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isTr ? "Son GitHub Aktivitesi" : "Latest GitHub"}</span>
+                <span>{isTr ? "Son GitHub Aktivitesi" : "Latest GitHub Activity"}</span>
               </p>
               <p className="mt-0.5 text-sm font-bold text-md-showcase-pill-on truncate">
                 {latestRepo
@@ -307,7 +297,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
                   : "github.com/KeremKuyucu"}
               </p>
             </div>
-          </div>
+            <ArrowUpRight className="w-4 h-4 text-md-showcase-pill-on shrink-0" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
