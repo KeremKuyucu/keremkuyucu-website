@@ -52,10 +52,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
           label: "Mobil",
           headline: "Flutter & Dart Uygulamaları",
           detail:
-            "Okey Defteri ve GeoGame gibi çevrimdışı destekli, çok platformlu mobil uygulamalar.",
+            "GeoGame ve Okey Defteri gibi çevrimdışı destekli, çok platformlu mobil uygulamalar.",
           stack: ["Flutter", "Dart", "Supabase"],
-          slug: "okey-defteri",
-          projectLabel: "Okey Defteri",
+          slug: "geogame",
+          projectLabel: "GeoGame",
         },
         {
           id: "desktop",
@@ -87,10 +87,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
           label: "Mobile",
           headline: "Flutter & Dart Apps",
           detail:
-            "Offline-capable, cross-platform mobile software including Okey Defteri and GeoGame.",
+            "Offline-capable, cross-platform mobile software including GeoGame and Okey Defteri.",
           stack: ["Flutter", "Dart", "Supabase"],
-          slug: "okey-defteri",
-          projectLabel: "Okey Defteri",
+          slug: "geogame",
+          projectLabel: "GeoGame",
         },
         {
           id: "desktop",
@@ -122,9 +122,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({ lang = "en" }) => {
   useEffect(() => {
     let active = true;
     const repos = [
-      "KeremKuyucu/OkeyDefteri",
-      "KeremKuyucu/copilot-button",
       "KeremKuyucu/GeoGame",
+      "KeremKuyucu/copilot-button",
+      "KeremKuyucu/OkeyDefteri",
     ];
     fetch(`/api/github?repos=${repos.join(",")}&lang=${lang}`)
       .then((res) => (res.ok ? res.json() : null))

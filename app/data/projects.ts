@@ -2,20 +2,20 @@ import { Project, CategoryInfo } from "../types";
 import { Language } from "./translations";
 
 export const categoryInfoEN: { [key: string]: CategoryInfo } = {
-  OkeyDefteri: {
-    name: "Okey Defteri",
-    slug: "okey-defteri",
-    description: "Mobile score tracker and tile calculator for Okey 101.",
+  GeoGame: {
+    name: "GeoGame",
+    slug: "geogame",
+    description: "Cross-platform geography quiz game built with Flutter and Supabase.",
   },
   CopilotButton: {
     name: "Copilot Button",
     slug: "copilot-button",
     description: "C++20 Win32 utility that remaps the Windows Copilot key to mic and media controls.",
   },
-  GeoGame: {
-    name: "GeoGame",
-    slug: "geogame",
-    description: "Cross-platform geography quiz game built with Flutter and Supabase.",
+  OkeyDefteri: {
+    name: "Okey Defteri",
+    slug: "okey-defteri",
+    description: "Mobile score tracker and tile calculator for Okey 101.",
   },
   DiscordStorage: {
     name: "DiscordStorage",
@@ -30,20 +30,20 @@ export const categoryInfoEN: { [key: string]: CategoryInfo } = {
 };
 
 export const categoryInfoTR: { [key: string]: CategoryInfo } = {
-  OkeyDefteri: {
-    name: "Okey Defteri",
-    slug: "okey-defteri",
-    description: "Okey 101 için mobil skor takip ve el sonu taş hesaplama uygulaması.",
+  GeoGame: {
+    name: "GeoGame",
+    slug: "geogame",
+    description: "Flutter ve Supabase ile geliştirilmiş çok platformlu coğrafya bilgi oyunu.",
   },
   CopilotButton: {
     name: "Copilot Button",
     slug: "copilot-button",
     description: "Windows Copilot tuşunu mikrofon ve medya kontrolüne dönüştüren C++20 Win32 aracı.",
   },
-  GeoGame: {
-    name: "GeoGame",
-    slug: "geogame",
-    description: "Flutter ve Supabase ile geliştirilmiş çok platformlu coğrafya bilgi oyunu.",
+  OkeyDefteri: {
+    name: "Okey Defteri",
+    slug: "okey-defteri",
+    description: "Okey 101 için mobil skor takip ve el sonu taş hesaplama uygulaması.",
   },
   DiscordStorage: {
     name: "DiscordStorage",
@@ -58,25 +58,25 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
 };
 
 export const projectsByCategoryEN: { [key: string]: Project[] } = {
-  OkeyDefteri: [
+  GeoGame: [
     {
-      imageUrl: "/imgs/projects/okeydefteri.png",
-      altText: "Okey Defteri mobile interface",
+      imageUrl: "/imgs/projects/geogame.png",
+      altText: "GeoGame screen",
       platform: "mobile",
-      title: "Okey Defteri",
+      title: "GeoGame",
       description:
-        "Okey 101 score tracker with single-tap penalty entry, end-round tile calculator, and paired table support.",
+        "Geography quiz game featuring capitals, flags, distance estimation, and Supabase-backed leaderboards.",
       longDescription:
-        "Built for live Okey 101 tables on Android. Handles 4-player and paired games, end-round remaining tile calculation, situational player nicknames, local persistence via SharedPreferences, JSON export/import backups, and update checks against GitHub Releases.",
+        "Cross-platform geography game targeting Android, Windows, and Web with English and Turkish localization. Includes capitals, flags, distance estimation, and continent-based rounds backed by Supabase profiles and leaderboards.",
       features: [
-        "4-player & paired score tracking",
-        "End-round tile calculator",
-        "JSON backup & restore",
-        "GitHub Releases update checker",
+        "Android, Windows & Web builds",
+        "Capitals, flags & distance modes",
+        "Supabase auth & leaderboards",
+        "Bilingual (EN / TR)",
       ],
-      techStack: ["Flutter", "Dart"],
-      githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
-      viewLink: "https://okey.keremkuyucu.com.tr",
+      techStack: ["Flutter", "Dart", "Supabase"],
+      githubLink: "https://github.com/KeremKuyucu/GeoGame",
+      viewLink: "https://geogame.keremkuyucu.com.tr",
     },
   ],
   CopilotButton: [
@@ -99,25 +99,25 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
     },
   ],
-  GeoGame: [
+  OkeyDefteri: [
     {
-      imageUrl: "/imgs/projects/geogame.png",
-      altText: "GeoGame screen",
+      imageUrl: "/imgs/projects/okeydefteri.png",
+      altText: "Okey Defteri mobile interface",
       platform: "mobile",
-      title: "GeoGame",
+      title: "Okey Defteri",
       description:
-        "Geography quiz game featuring capitals, flags, distance estimation, and Supabase-backed leaderboards.",
+        "Okey 101 score tracker with single-tap penalty entry, end-round tile calculator, and paired table support.",
       longDescription:
-        "Cross-platform geography game targeting Android, Windows, and Web with English and Turkish localization. Includes capitals, flags, distance estimation, and continent-based rounds backed by Supabase profiles and leaderboards.",
+        "Built for live Okey 101 tables on Android. Handles 4-player and paired games, end-round remaining tile calculation, situational player nicknames, local persistence via SharedPreferences, JSON export/import backups, and update checks against GitHub Releases.",
       features: [
-        "Android, Windows & Web builds",
-        "Capitals, flags & distance modes",
-        "Supabase auth & leaderboards",
-        "Bilingual (EN / TR)",
+        "4-player & paired score tracking",
+        "End-round tile calculator",
+        "JSON backup & restore",
+        "GitHub Releases update checker",
       ],
-      techStack: ["Flutter", "Dart", "Supabase"],
-      githubLink: "https://github.com/KeremKuyucu/GeoGame",
-      viewLink: "https://geogame.keremkuyucu.com.tr",
+      techStack: ["Flutter", "Dart"],
+      githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
+      viewLink: "https://okey.keremkuyucu.com.tr",
     },
   ],
   DiscordStorage: [
@@ -181,25 +181,25 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
 };
 
 export const projectsByCategoryTR: { [key: string]: Project[] } = {
-  OkeyDefteri: [
+  GeoGame: [
     {
-      imageUrl: "/imgs/projects/okeydefteri.png",
-      altText: "Okey Defteri mobil arayüzü",
+      imageUrl: "/imgs/projects/geogame.png",
+      altText: "GeoGame ekran görüntüsü",
       platform: "mobile",
-      title: "Okey Defteri",
+      title: "GeoGame",
       description:
-        "Okey 101 masaları için tek dokunuşla ceza girişi, el sonu taş hesaplayıcı ve eşli oyun destekli Android uygulaması.",
+        "Başkent, bayrak ve mesafe tahmini modlarıyla Supabase destekli çok platformlu coğrafya bilgi oyunu.",
       longDescription:
-        "4 oyunculu ve eşli Okey 101 masaları için geliştirildi. El sonu kalan taş hesap makinesi, duruma göre lakap atama, SharedPreferences ile yerel otomatik kayıt, JSON yedekleme/geri yükleme ve GitHub Releases üzerinden güncelleme kontrolü içerir.",
+        "Android, Windows ve Web için Türkçe/İngilizce destekli coğrafya oyunu. Başkent, bayrak, mesafe tahmini ve kıta bazlı turlar ile Supabase tabanlı profil ve liderlik tablosu içerir.",
       features: [
-        "4 oyunculu ve eşli skor takibi",
-        "El sonu taş hesap makinesi",
-        "JSON yedekleme ve geri yükleme",
-        "GitHub Releases güncelleme kontrolü",
+        "Android, Windows ve Web derlemeleri",
+        "Başkent, bayrak ve mesafe modları",
+        "Supabase profil ve liderlik tablosu",
+        "Türkçe ve İngilizce dil desteği",
       ],
-      techStack: ["Flutter", "Dart"],
-      githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
-      viewLink: "https://okey.keremkuyucu.com.tr",
+      techStack: ["Flutter", "Dart", "Supabase"],
+      githubLink: "https://github.com/KeremKuyucu/GeoGame",
+      viewLink: "https://geogame.keremkuyucu.com.tr",
     },
   ],
   CopilotButton: [
@@ -222,25 +222,25 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
     },
   ],
-  GeoGame: [
+  OkeyDefteri: [
     {
-      imageUrl: "/imgs/projects/geogame.png",
-      altText: "GeoGame ekran görüntüsü",
+      imageUrl: "/imgs/projects/okeydefteri.png",
+      altText: "Okey Defteri mobil arayüzü",
       platform: "mobile",
-      title: "GeoGame",
+      title: "Okey Defteri",
       description:
-        "Başkent, bayrak ve mesafe tahmini modlarıyla Supabase destekli çok platformlu coğrafya bilgi oyunu.",
+        "Okey 101 masaları için tek dokunuşla ceza girişi, el sonu taş hesaplayıcı ve eşli oyun destekli Android uygulaması.",
       longDescription:
-        "Android, Windows ve Web için Türkçe/İngilizce destekli coğrafya oyunu. Başkent, bayrak, mesafe tahmini ve kıta bazlı turlar ile Supabase tabanlı profil ve liderlik tablosu içerir.",
+        "4 oyunculu ve eşli Okey 101 masaları için geliştirildi. El sonu kalan taş hesap makinesi, duruma göre lakap atama, SharedPreferences ile yerel otomatik kayıt, JSON yedekleme/geri yükleme ve GitHub Releases üzerinden güncelleme kontrolü içerir.",
       features: [
-        "Android, Windows ve Web derlemeleri",
-        "Başkent, bayrak ve mesafe modları",
-        "Supabase profil ve liderlik tablosu",
-        "Türkçe ve İngilizce dil desteği",
+        "4 oyunculu ve eşli skor takibi",
+        "El sonu taş hesap makinesi",
+        "JSON yedekleme ve geri yükleme",
+        "GitHub Releases güncelleme kontrolü",
       ],
-      techStack: ["Flutter", "Dart", "Supabase"],
-      githubLink: "https://github.com/KeremKuyucu/GeoGame",
-      viewLink: "https://geogame.keremkuyucu.com.tr",
+      techStack: ["Flutter", "Dart"],
+      githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
+      viewLink: "https://okey.keremkuyucu.com.tr",
     },
   ],
   DiscordStorage: [
