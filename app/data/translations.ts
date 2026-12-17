@@ -9,12 +9,6 @@ export interface EducationItem {
   description: string;
 }
 
-export interface CertificateItem {
-  title: string;
-  issuedBy: string;
-  link: string;
-}
-
 export interface TranslationDictionary {
   nav: {
     projects: string;
@@ -64,12 +58,7 @@ export interface TranslationDictionary {
     educationTitle: string;
     currentBadge: string;
     skillsTitle: string;
-    certificatesTitle: string;
-    showCertificates: string;
-    hideCertificates: string;
-    verifyCertificate: string;
     educationList: EducationItem[];
-    certificatesList: CertificateItem[];
   };
   contact: {
     sectionTitle: string;
@@ -152,10 +141,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       educationTitle: "Education",
       currentBadge: "Current",
       skillsTitle: "Stack",
-      certificatesTitle: "Deneyap Certificates",
-      showCertificates: "Show all 10 certificates",
-      hideCertificates: "Hide certificates",
-      verifyCertificate: "Verify",
       educationList: [
         {
           school: "Bilecik Şeyh Edebali University",
@@ -179,59 +164,8 @@ export const translations: Record<Language, TranslationDictionary> = {
           current: false,
           department: "Embedded Systems, Robotics & Software",
           location: "Bilecik, Turkey",
-          description: "3-year applied program covering embedded electronics, robotics, and software.",
-        },
-      ],
-      certificatesList: [
-        {
-          title: "Mobile Application",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/46284815765408/",
-        },
-        {
-          title: "Aerospace & Aviation",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/94718028006695/",
-        },
-        {
-          title: "Nanotechnology",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/73128913915133/",
-        },
-        {
-          title: "Cyber Security",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/90969521776686/",
-        },
-        {
-          title: "Software Technologies",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/55126453824614/",
-        },
-        {
-          title: "Advanced Robotics",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/61116175771908/",
-        },
-        {
-          title: "Electronic Programming",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/75809686615656/",
-        },
-        {
-          title: "Robotics & Coding",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/52013621048830/",
-        },
-        {
-          title: "Design & Production",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/27701996921054/",
-        },
-        {
-          title: "Artificial Intelligence",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/29435665655018/",
+          description:
+            "Graduated from the 36-month applied program covering 11 technology fields and a capstone project.",
         },
       ],
     },
@@ -314,10 +248,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       educationTitle: "Eğitim",
       currentBadge: "Devam ediyor",
       skillsTitle: "Teknolojiler",
-      certificatesTitle: "Deneyap Sertifikaları",
-      showCertificates: "10 sertifikayı göster",
-      hideCertificates: "Sertifikaları gizle",
-      verifyCertificate: "Doğrula",
       educationList: [
         {
           school: "Bilecik Şeyh Edebali Üniversitesi",
@@ -341,59 +271,8 @@ export const translations: Record<Language, TranslationDictionary> = {
           current: false,
           department: "Gömülü Sistemler, Robotik ve Yazılım",
           location: "Bilecik, Türkiye",
-          description: "Elektronik programlama, robotik ve yazılım üzerine 3 yıllık uygulamalı program.",
-        },
-      ],
-      certificatesList: [
-        {
-          title: "Mobil Uygulama",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/46284815765408/",
-        },
-        {
-          title: "Havacılık ve Uzay",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/94718028006695/",
-        },
-        {
-          title: "Nanoteknoloji",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/73128913915133/",
-        },
-        {
-          title: "Siber Güvenlik",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/90969521776686/",
-        },
-        {
-          title: "Yazılım Teknolojileri",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/55126453824614/",
-        },
-        {
-          title: "İleri Robotik",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/61116175771908/",
-        },
-        {
-          title: "Elektronik Programlama",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/75809686615656/",
-        },
-        {
-          title: "Robotik ve Kodlama",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/52013621048830/",
-        },
-        {
-          title: "Tasarım ve Üretim",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/27701996921054/",
-        },
-        {
-          title: "Yapay Zeka",
-          issuedBy: "Deneyap",
-          link: "https://drdogrulama.sanayi.gov.tr/tr/verify/29435665655018/",
+          description:
+            "36 aylık, 11 farklı teknoloji alanını kapsayan eğitim ve bitirme projesiyle mezuniyet.",
         },
       ],
     },
