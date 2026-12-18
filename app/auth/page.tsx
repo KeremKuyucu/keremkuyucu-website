@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import AuthAppCards from "@/app/components/auth/AuthAppCards";
+import { WavyDivider } from "@/app/components/layout/M3Shapes";
 import type { Metadata } from "next";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
@@ -35,94 +37,119 @@ export const metadata: Metadata = {
 
 export default function AuthHomePage() {
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300">
+    <div className="min-h-screen bg-md-surface text-md-on-surface">
       <Navbar showLangSwitcher={false} />
 
-      {/* Hero */}
-      <section className="pt-36 pb-16 px-6 text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-sm font-medium mb-8">
-          <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-          Shared Authentication Service
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-          KeremKuyucu
-          <br />
-          <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-            Auth
-          </span>
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-4">
-          All applications built by Kerem Kuyucu share a single, secure authentication system.
-          One account gives you seamless access across all apps.
-        </p>
-        <p className="text-gray-500 dark:text-gray-500 text-sm">
-          By signing in, you agree to our shared{" "}
-          <Link href="/auth/eng/tos" className="text-blue-600 dark:text-blue-400 hover:underline">
-            Terms of Service
-          </Link>{" "}
-          and{" "}
-          <Link href="/auth/eng/privacy" className="text-blue-600 dark:text-blue-400 hover:underline">
-            Privacy Policy
-          </Link>
-          .
-        </p>
-      </section>
+      <div className="md:pl-[88px] flex flex-col min-h-screen">
+        <main className="flex-1">
+          {/* Hero */}
+          <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
+            <div className="max-w-4xl mx-auto rounded-[32px] bg-md-showcase text-md-showcase-on p-8 sm:p-12 text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-md-showcase-pill text-md-showcase-pill-on text-xs sm:text-sm font-bold mb-6">
+                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Shared Authentication Service</span>
+              </div>
 
-      {/* Apps */}
-      <section className="pb-20 px-6 max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Applications using this auth service
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Click any application to launch on Android, Windows, or open the web version.
-          </p>
-        </div>
-        <AuthAppCards />
-      </section>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-5 leading-tight">
+                KeremKuyucu{" "}
+                <span className="text-md-primary">Auth</span>
+              </h1>
 
-      {/* Legal Links */}
-      <section className="pb-20 px-6 max-w-4xl mx-auto">
-        <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-            Legal & Policies
-          </h2>
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-            <Link
-              href="/auth/eng/privacy"
-              className="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              Privacy Policy →
-            </Link>
-            <Link
-              href="/auth/eng/tos"
-              className="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              Terms of Service →
-            </Link>
-            <Link
-              href="/auth/eng/delete-account"
-              className="text-sm text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-            >
-              Delete Account →
-            </Link>
+              <p className="text-base sm:text-lg leading-relaxed opacity-90 max-w-2xl mx-auto mb-5">
+                All applications built by Kerem Kuyucu share a single, secure authentication system.
+                One account gives you seamless access across all apps.
+              </p>
+
+              <p className="text-xs sm:text-sm opacity-75">
+                By signing in, you agree to our shared{" "}
+                <Link
+                  href="/auth/en/tos"
+                  className="font-bold text-md-primary hover:underline"
+                >
+                  Terms of Service
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/auth/en/privacy"
+                  className="font-bold text-md-primary hover:underline"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
+
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <WavyDivider />
           </div>
 
-          <div className="mt-6 pt-6 border-t border-gray-100 dark:border-gray-800">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Questions? Contact us at{" "}
-              <a
-                href="mailto:help@kuyucu.dev"
-                className="text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                help@kuyucu.dev
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
+          {/* Apps */}
+          <section className="px-4 sm:px-6 lg:px-8 py-6">
+            <div className="max-w-4xl mx-auto">
+              <div className="mb-6">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-md-on-surface mb-1.5">
+                  Applications using this auth service
+                </h2>
+                <p className="text-sm sm:text-base text-md-on-surface-variant">
+                  Click any application to launch on Android, Windows, or open the web version.
+                </p>
+              </div>
+              <AuthAppCards />
+            </div>
+          </section>
 
-      <FooterComponent />
-    </main>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <WavyDivider />
+          </div>
+
+          {/* Legal Links */}
+          <section className="px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+            <div className="max-w-4xl mx-auto rounded-[28px] bg-md-surface-container p-6 sm:p-8">
+              <h2 className="text-lg sm:text-xl font-bold text-md-on-surface mb-5">
+                Legal &amp; Policies
+              </h2>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/auth/en/privacy"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition"
+                >
+                  <span>Privacy Policy</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/auth/en/tos"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition"
+                >
+                  <span>Terms of Service</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/auth/en/delete-account"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-md-surface-container-high hover:bg-md-error-container text-md-error hover:text-md-on-error-container text-sm font-medium m3-shape-transition"
+                >
+                  <span>Delete Account</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-6 pt-5 border-t border-md-outline-variant/40">
+                <p className="text-sm text-md-on-surface-variant">
+                  Questions? Contact us at{" "}
+                  <a
+                    href="mailto:help@kuyucu.dev"
+                    className="font-bold text-md-primary hover:underline"
+                  >
+                    help@kuyucu.dev
+                  </a>
+                </p>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <FooterComponent />
+      </div>
+    </div>
   );
 }

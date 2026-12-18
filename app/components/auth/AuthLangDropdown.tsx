@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { AUTH_LANGUAGES, AuthLang, AuthPageSlug } from "@/app/data/auth-content";
 
 interface AuthLangDropdownProps {
@@ -51,32 +52,23 @@ export default function AuthLangDropdown({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 rounded-xl text-sm font-medium shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+        className="inline-flex items-center gap-2 h-10 px-4 bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container rounded-full text-sm font-medium m3-shape-transition focus:outline-none focus:ring-2 focus:ring-md-primary/40 cursor-pointer"
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
-        <span className="text-base leading-none">🌐</span>
+        <Globe className="w-4 h-4 text-md-primary" aria-hidden="true" />
         <span>{currentLabel}</span>
-        <svg
-          className={`w-4 h-4 text-gray-500 dark:text-gray-400 transition-transform duration-200 ${
+        <ChevronDown
+          className={`w-4 h-4 text-md-on-surface-variant transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
+          aria-hidden="true"
+        />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 sm:right-0 left-0 sm:left-auto mt-2 w-44 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-          <div className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 border-b border-gray-100 dark:border-gray-700/60 mb-1">
+        <div className="absolute right-0 sm:right-0 left-0 sm:left-auto mt-2 w-48 bg-md-surface-container-high rounded-[20px] shadow-lg py-2 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-md-on-surface-variant border-b border-md-outline-variant/40 mb-1">
             Language / Dil
           </div>
           {(Object.keys(AUTH_LANGUAGES) as AuthLang[]).map((code) => {
@@ -88,17 +80,15 @@ export default function AuthLangDropdown({
                 key={code}
                 href={`/auth/${code}/${pageSlug}`}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2 text-sm transition-colors ${
+                className={`flex items-center justify-between px-4 py-2 text-sm transition-colors ${
                   isSelected
-                    ? "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold"
-                    : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                    ? "bg-md-secondary-container text-md-on-secondary-container font-bold"
+                    : "text-md-on-surface hover:bg-md-surface-container-highest"
                 }`}
               >
                 <span>{label}</span>
                 {isSelected && (
-                  <span className="text-blue-600 dark:text-blue-400 text-xs">
-                    ✓
-                  </span>
+                  <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
                 )}
               </Link>
             );

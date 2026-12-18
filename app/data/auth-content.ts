@@ -1,11 +1,11 @@
 export const AUTH_LANGUAGES = {
-  eng: "English",
-  tur: "Türkçe",
-  deu: "Deutsch",
-  spa: "Español",
-  fra: "Français",
-  por: "Português",
-  rus: "Русский",
+  en: "English",
+  tr: "Türkçe",
+  de: "Deutsch",
+  es: "Español",
+  fr: "Français",
+  pt: "Português",
+  ru: "Русский",
 } as const;
 
 export type AuthLang = keyof typeof AUTH_LANGUAGES;
@@ -214,7 +214,7 @@ export interface AuthContentData {
 
 export const authContent: AuthContentData = {
   privacy: {
-    tur: {
+    tr: {
       metadata: {
         title: "Gizlilik Politikası – Kerem Kuyucu Auth",
         description:
@@ -376,7 +376,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    eng: {
+    en: {
       metadata: {
         title: "Privacy Policy – Kerem Kuyucu Auth",
         description:
@@ -538,7 +538,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    deu: {
+    de: {
       metadata: {
         title: "Datenschutzerklärung – Kerem Kuyucu Auth",
         description:
@@ -700,7 +700,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    spa: {
+    es: {
       metadata: {
         title: "Política de privacidad – Kerem Kuyucu Auth",
         description:
@@ -862,7 +862,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    fra: {
+    fr: {
       metadata: {
         title: "Politique de confidentialité – Kerem Kuyucu Auth",
         description:
@@ -1024,7 +1024,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    por: {
+    pt: {
       metadata: {
         title: "Política de Privacidade – Kerem Kuyucu Auth",
         description:
@@ -1186,7 +1186,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    rus: {
+    ru: {
       metadata: {
         title: "Политика конфиденциальности – Kerem Kuyucu Auth",
         description:
@@ -1350,7 +1350,7 @@ export const authContent: AuthContentData = {
     },
   },
   tos: {
-    tur: {
+    tr: {
       metadata: {
         title: "Kullanım Koşulları – Kerem Kuyucu Auth",
         description:
@@ -1457,7 +1457,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    eng: {
+    en: {
       metadata: {
         title: "Terms of Service – Kerem Kuyucu Auth",
         description:
@@ -1564,7 +1564,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    deu: {
+    de: {
       metadata: {
         title: "Nutzungsbedingungen – Kerem Kuyucu Auth",
         description:
@@ -1671,7 +1671,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    spa: {
+    es: {
       metadata: {
         title: "Términos de servicio – Kerem Kuyucu Auth",
         description:
@@ -1778,7 +1778,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    fra: {
+    fr: {
       metadata: {
         title: "Conditions d'utilisation – Kerem Kuyucu Auth",
         description:
@@ -1885,7 +1885,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    por: {
+    pt: {
       metadata: {
         title: "Termos de Serviço – Kerem Kuyucu Auth",
         description:
@@ -1992,7 +1992,7 @@ export const authContent: AuthContentData = {
         },
       },
     },
-    rus: {
+    ru: {
       metadata: {
         title: "Условия обслуживания – Kerem Kuyucu Auth",
         description:
@@ -2101,7 +2101,7 @@ export const authContent: AuthContentData = {
     },
   },
   "delete-account": {
-    tur: {
+    tr: {
       metadata: {
         title: "Hesap ve Veri Silme - Kerem Kuyucu",
         description: "Uygulamalarımızdaki hesabınızın ve ilişkili verilerinizin silinmesini talep edin.",
@@ -2144,7 +2144,7 @@ export const authContent: AuthContentData = {
         textAfterEmail: " adresi üzerinden iletişime geçebilirsiniz.",
       },
     },
-    eng: {
+    en: {
       metadata: {
         title: "Account & Data Deletion - Kerem Kuyucu",
         description: "Request deletion of your account and associated data from our applications.",
@@ -2187,7 +2187,7 @@ export const authContent: AuthContentData = {
         textAfterEmail: ".",
       },
     },
-    deu: {
+    de: {
       metadata: {
         title: "Konto- und Datenlöschung - Kerem Kuyucu",
         description: "Beantragen Sie die Löschung Ihres Kontos und der zugehörigen Daten aus unseren Anwendungen.",
@@ -2230,7 +2230,7 @@ export const authContent: AuthContentData = {
         textAfterEmail: ".",
       },
     },
-    spa: {
+    es: {
       metadata: {
         title: "Eliminación de cuenta y datos - Kerem Kuyucu",
         description: "Solicite la eliminación de su cuenta y los datos asociados de nuestras aplicaciones.",
@@ -2273,7 +2273,7 @@ export const authContent: AuthContentData = {
         textAfterEmail: ".",
       },
     },
-    fra: {
+    fr: {
       metadata: {
         title: "Suppression de compte et données - Kerem Kuyucu",
         description: "Demandez la suppression de votre compte et des données associées de nos applications.",
@@ -2316,7 +2316,7 @@ export const authContent: AuthContentData = {
         textAfterEmail: ".",
       },
     },
-    por: {
+    pt: {
       metadata: {
         title: "Exclusão de Conta e Dados - Kerem Kuyucu",
         description: "Solicite a exclusão de sua conta e dos dados associados dos nossos aplicativos.",
@@ -2359,7 +2359,7 @@ export const authContent: AuthContentData = {
         textAfterEmail: ".",
       },
     },
-    rus: {
+    ru: {
       metadata: {
         title: "Удаление аккаунта и данных - Kerem Kuyucu",
         description: "Запросите удаление вашей учетной записи и связанных данных из наших приложений.",
@@ -2406,22 +2406,22 @@ export const authContent: AuthContentData = {
 };
 
 const LANG_ALIASES: Record<string, AuthLang> = {
-  // 3-letter codes
-  eng: "eng",
-  tur: "tur",
-  deu: "deu",
-  spa: "spa",
-  fra: "fra",
-  por: "por",
-  rus: "rus",
-  // 2-letter codes (backward compatibility)
-  en: "eng",
-  tr: "tur",
-  de: "deu",
-  es: "spa",
-  fr: "fra",
-  pt: "por",
-  ru: "rus",
+  // 2-letter canonical ISO 639-1 codes
+  en: "en",
+  tr: "tr",
+  de: "de",
+  es: "es",
+  fr: "fr",
+  pt: "pt",
+  ru: "ru",
+  // 3-letter codes (backward compatibility)
+  eng: "en",
+  tur: "tr",
+  deu: "de",
+  spa: "es",
+  fra: "fr",
+  por: "pt",
+  rus: "ru",
 };
 
 export function parseAuthSlug(
@@ -2432,7 +2432,7 @@ export function parseAuthSlug(
   if (slug.length === 1) {
     const s = slug[0];
     if (s === "privacy" || s === "tos" || s === "delete-account") {
-      return { lang: "tur", pageSlug: s };
+      return { lang: "en", pageSlug: s };
     }
     return null;
   }
@@ -2454,21 +2454,21 @@ export function parseAuthSlug(
 
 export function getAllAuthSlugs(): { slug: string[] }[] {
   const pageSlugs: AuthPageSlug[] = ["privacy", "tos", "delete-account"];
-  const canonicalLangs: AuthLang[] = ["tur", "eng", "deu", "spa", "fra", "por", "rus"];
-  const legacyLangs = ["tr", "en", "de", "es", "fr", "pt", "ru"];
+  const canonicalLangs: AuthLang[] = ["en", "tr", "de", "es", "fr", "pt", "ru"];
+  const legacyLangs = ["eng", "tur", "deu", "spa", "fra", "por", "rus"];
 
   const result: { slug: string[] }[] = [];
 
   for (const pageSlug of pageSlugs) {
-    // 1-segment: /auth/privacy
+    // 1-segment: /auth/privacy (defaults to "en")
     result.push({ slug: [pageSlug] });
 
-    // Canonical 3-letter: /auth/tur/privacy, /auth/eng/privacy, etc.
+    // Canonical 2-letter: /auth/en/privacy, /auth/tr/privacy, etc.
     for (const clang of canonicalLangs) {
       result.push({ slug: [clang, pageSlug] });
     }
 
-    // Legacy 2-letter: /auth/tr/privacy, /auth/en/privacy, etc.
+    // Legacy 3-letter: /auth/eng/privacy, /auth/tur/privacy, etc.
     for (const llang of legacyLangs) {
       result.push({ slug: [llang, pageSlug] });
     }

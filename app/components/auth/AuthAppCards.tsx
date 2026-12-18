@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FaAndroid, FaWindows, FaGlobe, FaExternalLinkAlt, FaRocket, FaArrowRight } from "react-icons/fa";
+import { ArrowRight, ExternalLink, Globe, Rocket, Smartphone, Monitor } from "lucide-react";
 
 export interface AuthApp {
   name: string;
   description: string;
   icon: string;
-  color: string;
   packageId: string;
   webUrl: string;
   windowsProtocol?: string;
@@ -19,7 +18,6 @@ export const apps: AuthApp[] = [
     description:
       "An educational geography app where you test your knowledge of capitals, flags, distances, and continents.",
     icon: "🌍",
-    color: "from-blue-500 to-cyan-400",
     packageId: "com.keremkuyucu.geogame",
     webUrl: "https://geogame.kuyucu.dev/",
     windowsProtocol: "com.keremkuyucu.geogame://",
@@ -29,7 +27,6 @@ export const apps: AuthApp[] = [
     description:
       "A score tracking app for the classic Turkish tile game Okey — keep tallies, track rounds, and settle scores.",
     icon: "🎲",
-    color: "from-orange-500 to-rose-400",
     packageId: "com.keremkuyucu.okeydefteri",
     webUrl: "https://okey.kuyucu.dev/",
   },
@@ -72,7 +69,7 @@ export default function AuthAppCards() {
   };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {apps.map((app) => {
         const isLaunching = launchingApp === app.name;
         const displayHost = app.webUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -89,82 +86,76 @@ export default function AuthAppCards() {
                 handleLaunch(app);
               }
             }}
-            className="group relative bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 dark:border-gray-800 hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+            className="group relative bg-md-surface-container hover:bg-md-surface-container-highest rounded-[28px] p-6 sm:p-7 m3-shape-transition flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-md-primary/40"
           >
             <div>
               {/* Header */}
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${app.color} flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform duration-300`}
-                  >
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-[16px] group-hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-2xl shrink-0">
                     {app.icon}
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-lg font-bold text-md-on-surface group-hover:text-md-primary transition-colors">
                       {app.name}
                     </h3>
-                    <p className="text-xs text-gray-400 dark:text-gray-500">
+                    <p className="text-xs text-md-on-surface-variant">
                       {app.windowsProtocol ? "Android, Windows & Web" : "Mobile & Web"}
                     </p>
                   </div>
                 </div>
 
-                <div className="w-8 h-8 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/50 transition-colors">
-                  <FaArrowRight className="text-xs group-hover:translate-x-0.5 transition-transform duration-200" />
+                <div className="w-9 h-9 rounded-full bg-md-surface-container-high group-hover:bg-md-primary text-md-on-surface-variant group-hover:text-md-on-primary flex items-center justify-center m3-shape-transition shrink-0">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" aria-hidden="true" />
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">
+              <p className="text-md-on-surface-variant text-sm leading-relaxed mb-5">
                 {app.description}
               </p>
 
               {/* Badges / Package and Web identifiers */}
               <div className="flex flex-wrap gap-2 mb-6">
-                <div
+                <span
                   title={`Android Package: ${app.packageId}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 text-xs font-mono"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-surface-container-high text-md-on-surface text-xs font-mono"
                 >
-                  <FaAndroid className="text-emerald-600 dark:text-emerald-400 text-xs shrink-0" />
-                  <span className="truncate max-w-[170px]">{app.packageId}</span>
-                </div>
+                  <Smartphone className="w-3.5 h-3.5 text-md-primary shrink-0" aria-hidden="true" />
+                  <span className="truncate max-w-[175px]">{app.packageId}</span>
+                </span>
 
                 {app.windowsProtocol && (
-                  <div
+                  <span
                     title={`Windows Protocol: ${app.windowsProtocol}`}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/50 text-sky-700 dark:text-sky-300 text-xs font-mono"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-surface-container-high text-md-on-surface text-xs font-mono"
                   >
-                    <FaWindows className="text-sky-600 dark:text-sky-400 text-xs shrink-0" />
+                    <Monitor className="w-3.5 h-3.5 text-md-primary shrink-0" aria-hidden="true" />
                     <span>Windows</span>
-                  </div>
+                  </span>
                 )}
 
-                <div
+                <span
                   title={`Web URL: ${app.webUrl}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/50 text-blue-700 dark:text-blue-300 text-xs font-mono"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-mono"
                 >
-                  <FaGlobe className="text-blue-600 dark:text-blue-400 text-xs shrink-0" />
+                  <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{displayHost}</span>
-                </div>
+                </span>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="pt-4 border-t border-gray-100 dark:border-gray-800/80 flex items-center gap-2">
+            <div className="pt-4 border-t border-md-outline-variant/40 flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-sm ${
-                  isLaunching
-                    ? "bg-blue-700 text-white"
-                    : "bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-blue-500/20 group-hover:shadow-md group-hover:shadow-blue-500/25"
-                }`}
+                className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-md-primary hover:opacity-90 text-md-on-primary text-sm font-bold m3-shape-transition active:scale-[0.98] cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleLaunch(app);
                 }}
               >
-                <FaRocket className={`text-xs ${isLaunching ? "animate-bounce" : ""}`} />
+                <Rocket className={`w-3.5 h-3.5 ${isLaunching ? "animate-bounce" : ""}`} aria-hidden="true" />
                 <span>{isLaunching ? "Opening..." : "Launch App"}</span>
               </button>
 
@@ -172,11 +163,11 @@ export default function AuthAppCards() {
                 <a
                   href={app.windowsProtocol}
                   title="Open Windows App"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold m3-shape-transition"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <FaWindows className="text-xs text-sky-600 dark:text-sky-400" />
-                  <span className="text-xs">Windows</span>
+                  <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Windows</span>
                 </a>
               )}
 
@@ -185,11 +176,11 @@ export default function AuthAppCards() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Open directly in browser"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold m3-shape-transition"
                 onClick={(e) => e.stopPropagation()}
               >
-                <FaExternalLinkAlt className="text-xs" />
-                <span className="text-xs">Web</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Web</span>
               </a>
             </div>
           </div>

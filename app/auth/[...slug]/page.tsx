@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
 import Navbar from "@/app/components/layout/Navbar";
 import FooterComponent from "@/app/components/layout/Footer";
 import AuthLangDropdown from "@/app/components/auth/AuthLangDropdown";
@@ -51,46 +52,60 @@ export default async function DynamicAuthPage({ params }: PageProps) {
   const { lang, pageSlug } = parsed;
 
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-black transition-colors duration-300">
+    <div className="min-h-screen bg-md-surface text-md-on-surface">
       <Navbar showLangSwitcher={false} />
 
-      <section className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
-        <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 dark:border-gray-800">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-              {pageSlug === "privacy" && authContent.privacy[lang].title}
-              {pageSlug === "tos" && authContent.tos[lang].title}
-              {pageSlug === "delete-account" && authContent["delete-account"][lang].title}
-            </h1>
+      <div className="md:pl-[88px] flex flex-col min-h-screen">
+        <main className="flex-1">
+          <section className="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+            <div className="max-w-4xl mx-auto">
+              <Link
+                href="/auth"
+                className="inline-flex items-center gap-2 h-9 px-4 mb-5 rounded-full bg-md-surface-container hover:bg-md-secondary-container text-md-on-surface-variant hover:text-md-on-secondary-container text-sm font-medium m3-shape-transition"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Auth</span>
+              </Link>
 
-            {/* Language Switcher */}
-            <AuthLangDropdown currentLang={lang} pageSlug={pageSlug} />
-          </div>
+              <article className="bg-md-surface-container rounded-[32px] p-6 sm:p-10 md:p-12">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                  <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-md-on-surface">
+                    {pageSlug === "privacy" && authContent.privacy[lang].title}
+                    {pageSlug === "tos" && authContent.tos[lang].title}
+                    {pageSlug === "delete-account" && authContent["delete-account"][lang].title}
+                  </h1>
 
-          <p className="text-gray-500 dark:text-gray-400 mb-8">
-            {pageSlug === "privacy" && authContent.privacy[lang].lastUpdated}
-            {pageSlug === "tos" && authContent.tos[lang].lastUpdated}
-            {pageSlug === "delete-account" && authContent["delete-account"][lang].lastUpdated}
-          </p>
+                  {/* Language Switcher */}
+                  <AuthLangDropdown currentLang={lang} pageSlug={pageSlug} />
+                </div>
 
-          {/* Document Content */}
-          <div className="space-y-8 text-gray-700 dark:text-gray-300 leading-relaxed">
-            {pageSlug === "privacy" && (
-              <PrivacyView content={authContent.privacy[lang]} lang={lang} />
-            )}
-            {pageSlug === "tos" && (
-              <TosView content={authContent.tos[lang]} lang={lang} />
-            )}
-            {pageSlug === "delete-account" && (
-              <DeleteAccountView content={authContent["delete-account"][lang]} />
-            )}
-          </div>
-        </div>
-      </section>
+                <p className="text-sm text-md-on-surface-variant mb-8 pb-6 border-b border-md-outline-variant/40">
+                  {pageSlug === "privacy" && authContent.privacy[lang].lastUpdated}
+                  {pageSlug === "tos" && authContent.tos[lang].lastUpdated}
+                  {pageSlug === "delete-account" && authContent["delete-account"][lang].lastUpdated}
+                </p>
 
-      <FooterComponent />
-    </main>
+                {/* Document Content */}
+                <div className="space-y-8 text-md-on-surface/90 leading-relaxed">
+                  {pageSlug === "privacy" && (
+                    <PrivacyView content={authContent.privacy[lang]} lang={lang} />
+                  )}
+                  {pageSlug === "tos" && (
+                    <TosView content={authContent.tos[lang]} lang={lang} />
+                  )}
+                  {pageSlug === "delete-account" && (
+                    <DeleteAccountView content={authContent["delete-account"][lang]} />
+                  )}
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <FooterComponent />
+      </div>
+    </div>
   );
 }
 
@@ -111,14 +126,14 @@ function PrivacyView({
 
       {/* Section 1 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section1.title}
         </h2>
         <p className="mb-3">{sections.section1.intro}</p>
         <ul className="list-disc pl-6 space-y-2">
           {sections.section1.googleItems.map((item, i) => (
             <li key={i}>
-              <strong>{item.label}</strong> {item.text}
+              <strong className="text-md-on-surface">{item.label}</strong> {item.text}
             </li>
           ))}
         </ul>
@@ -127,7 +142,7 @@ function PrivacyView({
         <ul className="list-disc pl-6 space-y-2 mt-2">
           {sections.section1.telemetryItems.map((item, i) => (
             <li key={i}>
-              <strong>{item.label}</strong> {item.text}
+              <strong className="text-md-on-surface">{item.label}</strong> {item.text}
             </li>
           ))}
         </ul>
@@ -135,14 +150,14 @@ function PrivacyView({
 
       {/* Section 2 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section2.title}
         </h2>
         <ul className="list-disc pl-6 space-y-2">
           {sections.section2.items.map((item, i) => (
             <li key={i}>
               {item.text}{" "}
-              <span className="text-gray-500 dark:text-gray-400 text-sm">
+              <span className="text-md-on-surface-variant text-sm">
                 ({item.legalBasis})
               </span>
             </li>
@@ -152,7 +167,7 @@ function PrivacyView({
 
       {/* Section 3 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section3.title}
         </h2>
         {sections.section3.paragraphs.map((p, i) => (
@@ -164,7 +179,7 @@ function PrivacyView({
 
       {/* Section 4 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section4.title}
         </h2>
         <p className="mb-3">{sections.section4.intro}</p>
@@ -175,12 +190,12 @@ function PrivacyView({
                 href={prov.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 hover:underline"
+                className="font-medium text-md-primary hover:underline"
               >
                 {prov.name}
               </a>{" "}
               – {prov.description}{" "}
-              <span className="text-gray-500 dark:text-gray-400 text-sm">
+              <span className="text-md-on-surface-variant text-sm">
                 ({prov.role})
               </span>
               {prov.extraNotice && (
@@ -191,7 +206,7 @@ function PrivacyView({
                     href={prov.extraNotice.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                    className="font-medium text-md-primary hover:underline"
                   >
                     {prov.extraNotice.linkText}
                   </a>
@@ -205,7 +220,7 @@ function PrivacyView({
 
       {/* Section 5 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section5.title}
         </h2>
         <p>{sections.section5.intro}</p>
@@ -218,7 +233,7 @@ function PrivacyView({
 
       {/* Section 6 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section6.title}
         </h2>
         <p>{sections.section6.text}</p>
@@ -226,7 +241,7 @@ function PrivacyView({
 
       {/* Section 7 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section7.title}
         </h2>
         {sections.section7.paragraphs.map((p, i) => (
@@ -238,7 +253,7 @@ function PrivacyView({
           {sections.section7.contact.prefix}
           <a
             href={`mailto:${sections.section7.contact.email}`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {sections.section7.contact.email}
           </a>
@@ -248,7 +263,7 @@ function PrivacyView({
 
       {/* Section 8 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section8.title}
         </h2>
         <p className="mb-3">{sections.section8.intro}</p>
@@ -260,7 +275,7 @@ function PrivacyView({
                 <>
                   <Link
                     href={`/auth/${lang}/delete-account`}
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                    className="font-medium text-md-primary hover:underline"
                   >
                     {r.link.label}
                   </Link>
@@ -275,7 +290,7 @@ function PrivacyView({
 
       {/* Section 9 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section9.title}
         </h2>
         <p>{sections.section9.text}</p>
@@ -283,14 +298,14 @@ function PrivacyView({
 
       {/* Section 10 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section10.title}
         </h2>
         <p>
           {sections.section10.text}
           <a
             href={`mailto:${sections.section10.email}`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {sections.section10.email}
           </a>
@@ -310,7 +325,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 1 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section1.title}
         </h2>
         <p>{sections.section1.text}</p>
@@ -318,7 +333,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 2 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section2.title}
         </h2>
         <p className="mb-3">{sections.section2.intro}</p>
@@ -329,7 +344,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
               {item.emailLink && (
                 <a
                   href={`mailto:${item.emailLink.email}`}
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                  className="font-medium text-md-primary hover:underline"
                 >
                   {item.emailLink.email}
                 </a>
@@ -342,7 +357,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 3 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section3.title}
         </h2>
         <p className="mb-3">{sections.section3.intro}</p>
@@ -355,7 +370,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 4 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section4.title}
         </h2>
         <p>{sections.section4.text}</p>
@@ -363,7 +378,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 5 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section5.title}
         </h2>
         <p className="mb-3">{sections.section5.intro}</p>
@@ -376,7 +391,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 6 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section6.title}
         </h2>
         <p className="mb-3">{sections.section6.intro}</p>
@@ -389,21 +404,21 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 7 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section7.title}
         </h2>
         <p>
           {sections.section7.textBeforeEmail}
           <a
             href={`mailto:${sections.section7.email}`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {sections.section7.email}
           </a>
           {sections.section7.textBetween}
           <Link
             href={`/auth/${lang}/delete-account`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {sections.section7.deleteLinkText}
           </Link>
@@ -413,7 +428,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 8 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section8.title}
         </h2>
         {sections.section8.paragraphs.map((p, i) => (
@@ -428,14 +443,14 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 9 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section9.title}
         </h2>
         <p className="mb-3">
           {sections.section9.textBeforeLink}
           <Link
             href={`/auth/${lang}/privacy`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {sections.section9.privacyLinkText}
           </Link>
@@ -446,7 +461,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 10 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section10.title}
         </h2>
         <p>{sections.section10.text}</p>
@@ -454,7 +469,7 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 11 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section11.title}
         </h2>
         <p>{sections.section11.text}</p>
@@ -462,14 +477,14 @@ function TosView({ content, lang }: { content: TosContent; lang: AuthLang }) {
 
       {/* Section 12 */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {sections.section12.title}
         </h2>
         <p>
           {sections.section12.textBeforeEmail}
           <a
             href={`mailto:${sections.section12.email}`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {sections.section12.email}
           </a>
@@ -489,26 +504,26 @@ function DeleteAccountView({ content }: { content: DeleteAccountContent }) {
 
       {/* How to request */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {howTo.title}
         </h2>
         <p className="mb-4">{howTo.intro}</p>
-        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-6 text-center">
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+        <div className="bg-md-primary-container text-md-on-primary-container rounded-[24px] p-6 text-center">
+          <p className="text-sm opacity-80 mb-2">
             {howTo.emailBoxTitle}
           </p>
           <a
             href={`mailto:${howTo.email}?subject=${encodeURIComponent(
               howTo.emailSubject
             )}`}
-            className="text-lg md:text-xl font-semibold text-blue-600 dark:text-blue-400 hover:underline break-all"
+            className="text-lg md:text-xl font-bold hover:underline break-all"
           >
             {howTo.email}
           </a>
         </div>
-        <div className="mt-4 flex items-start gap-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4">
-          <span className="text-amber-500 text-xl leading-none mt-0.5">⚠️</span>
-          <p className="text-sm text-amber-800 dark:text-amber-300">
+        <div className="mt-4 flex items-start gap-3 bg-md-tertiary-container text-md-on-tertiary-container rounded-[20px] p-4">
+          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="text-sm">
             <strong>{howTo.warningTitle}</strong> {howTo.warningText}
           </p>
         </div>
@@ -516,7 +531,7 @@ function DeleteAccountView({ content }: { content: DeleteAccountContent }) {
 
       {/* What data deleted */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {whatDeleted.title}
         </h2>
         <p className="mb-3">{whatDeleted.intro}</p>
@@ -530,7 +545,7 @@ function DeleteAccountView({ content }: { content: DeleteAccountContent }) {
 
       {/* Processing Time */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {processingTime.title}
         </h2>
         <p>{processingTime.text}</p>
@@ -538,14 +553,14 @@ function DeleteAccountView({ content }: { content: DeleteAccountContent }) {
 
       {/* Contact */}
       <div>
-        <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+        <h2 className="text-xl font-bold mb-3 text-md-on-surface">
           {contact.title}
         </h2>
         <p>
           {contact.textBeforeEmail}
           <a
             href={`mailto:${contact.email}`}
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="font-medium text-md-primary hover:underline"
           >
             {contact.email}
           </a>

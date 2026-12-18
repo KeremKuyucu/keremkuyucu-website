@@ -16,13 +16,13 @@ export const DEFAULT_OG_IMAGE: {
 };
 
 export const CANONICAL_AUTH_LANGS: readonly AuthLang[] = [
-  "eng",
-  "tur",
-  "deu",
-  "spa",
-  "fra",
-  "por",
-  "rus",
+  "en",
+  "tr",
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "ru",
 ];
 
 export const AUTH_PAGE_SLUGS: readonly AuthPageSlug[] = [
@@ -32,23 +32,23 @@ export const AUTH_PAGE_SLUGS: readonly AuthPageSlug[] = [
 ];
 
 export const AUTH_LANG_TO_HREFLANG: Record<AuthLang, string> = {
-  eng: "en",
-  tur: "tr",
-  deu: "de",
-  spa: "es",
-  fra: "fr",
-  por: "pt",
-  rus: "ru",
+  en: "en",
+  tr: "tr",
+  de: "de",
+  es: "es",
+  fr: "fr",
+  pt: "pt",
+  ru: "ru",
 };
 
 const AUTH_LANG_TO_OG_LOCALE: Record<AuthLang, string> = {
-  eng: "en_US",
-  tur: "tr_TR",
-  deu: "de_DE",
-  spa: "es_ES",
-  fra: "fr_FR",
-  por: "pt_PT",
-  rus: "ru_RU",
+  en: "en_US",
+  tr: "tr_TR",
+  de: "de_DE",
+  es: "es_ES",
+  fr: "fr_FR",
+  pt: "pt_PT",
+  ru: "ru_RU",
 };
 
 const AUTH_SEGMENT_TO_BCP47: Record<string, string> = {
@@ -154,14 +154,14 @@ export function buildAuthLanguageAlternates(pageSlug: AuthPageSlug): {
   "x-default": string;
 } {
   return {
-    en: toAbsoluteUrl(`/auth/eng/${pageSlug}`),
-    tr: toAbsoluteUrl(`/auth/tur/${pageSlug}`),
-    de: toAbsoluteUrl(`/auth/deu/${pageSlug}`),
-    es: toAbsoluteUrl(`/auth/spa/${pageSlug}`),
-    fr: toAbsoluteUrl(`/auth/fra/${pageSlug}`),
-    pt: toAbsoluteUrl(`/auth/por/${pageSlug}`),
-    ru: toAbsoluteUrl(`/auth/rus/${pageSlug}`),
-    "x-default": toAbsoluteUrl(`/auth/eng/${pageSlug}`),
+    en: toAbsoluteUrl(`/auth/en/${pageSlug}`),
+    tr: toAbsoluteUrl(`/auth/tr/${pageSlug}`),
+    de: toAbsoluteUrl(`/auth/de/${pageSlug}`),
+    es: toAbsoluteUrl(`/auth/es/${pageSlug}`),
+    fr: toAbsoluteUrl(`/auth/fr/${pageSlug}`),
+    pt: toAbsoluteUrl(`/auth/pt/${pageSlug}`),
+    ru: toAbsoluteUrl(`/auth/ru/${pageSlug}`),
+    "x-default": toAbsoluteUrl(`/auth/en/${pageSlug}`),
   };
 }
 
@@ -216,10 +216,10 @@ export function getHtmlLangForPath(pathname: string | null): string {
     const segments = pathname.split("/").filter(Boolean);
     // segments[0] === "auth"
     if (segments.length === 2) {
-      // Single-segment auth policy aliases (/auth/privacy, /auth/tos, /auth/delete-account) render Turkish
+      // Single-segment auth policy aliases (/auth/privacy, /auth/tos, /auth/delete-account) default to English
       const doc = segments[1].toLowerCase();
       if (doc === "privacy" || doc === "tos" || doc === "delete-account") {
-        return "tr";
+        return "en";
       }
     } else if (segments.length >= 3) {
       const mapped = AUTH_SEGMENT_TO_BCP47[segments[1].toLowerCase()];
