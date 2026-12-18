@@ -10,7 +10,7 @@ export const categoryInfoEN: { [key: string]: CategoryInfo } = {
   CopilotButton: {
     name: "Copilot Button",
     slug: "copilot-button",
-    description: "C++20 Win32 utility that remaps the Windows Copilot key to mic and media controls.",
+    description: "C++20 Win32 tray utility that remaps the Windows Copilot key to mic, media, and custom actions.",
   },
   OkeyDefteri: {
     name: "Okey Defteri",
@@ -20,7 +20,7 @@ export const categoryInfoEN: { [key: string]: CategoryInfo } = {
   DiscordStorage: {
     name: "DiscordStorage",
     slug: "discordstorage",
-    description: "Chunked file storage client and zero-database web sharing module over Discord.",
+    description: "Windows chunked file storage client and zero-database web sharing module over Discord.",
   },
   EglYillik: {
     name: "EGL Yıllık",
@@ -38,7 +38,7 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
   CopilotButton: {
     name: "Copilot Button",
     slug: "copilot-button",
-    description: "Windows Copilot tuşunu mikrofon ve medya kontrolüne dönüştüren C++20 Win32 aracı.",
+    description: "Windows Copilot tuşunu mikrofon, medya ve özel eylemlere dönüştüren C++20 Win32 aracı.",
   },
   OkeyDefteri: {
     name: "Okey Defteri",
@@ -48,7 +48,7 @@ export const categoryInfoTR: { [key: string]: CategoryInfo } = {
   DiscordStorage: {
     name: "DiscordStorage",
     slug: "discordstorage",
-    description: "Discord kanalları üzerinden parçalı dosya depolama istemcisi ve web paylaşım modülü.",
+    description: "Discord kanalları üzerinden Windows için parçalı dosya depolama istemcisi ve web paylaşım modülü.",
   },
   EglYillik: {
     name: "EGL Yıllık",
@@ -65,14 +65,14 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "mobile",
       title: "GeoGame",
       description:
-        "Geography quiz game featuring capitals, flags, distance estimation, and Supabase-backed leaderboards.",
+        "Geography quiz game featuring 7 game modes, 7 languages, and Supabase-backed leaderboards.",
       longDescription:
-        "Cross-platform geography game targeting Android, Windows, and Web with English and Turkish localization. Includes capitals, flags, distance estimation, and continent-based rounds backed by Supabase profiles and leaderboards.",
+        "Cross-platform geography game targeting Android and Web with 7-language localization (EN, TR, DE, FR, ES, PT, RU). Features 7 game modes—Coat of Arms, Flags, Capitals, Distance, Borderline, Border Path, and Find on Map—backed by offline play and Supabase profiles and leaderboards.",
       features: [
-        "Android, Windows & Web builds",
-        "Capitals, flags & distance modes",
+        "Android & Web builds",
+        "7 unique game modes",
         "Supabase auth & leaderboards",
-        "Bilingual (EN / TR)",
+        "7 languages supported",
       ],
       techStack: ["Flutter", "Dart", "Supabase"],
       githubLink: "https://github.com/KeremKuyucu/GeoGame",
@@ -88,14 +88,14 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "desktop",
       title: "Copilot Button",
       description:
-        "Native C++20 Win32 background tool remapping the Windows 11 Copilot key to game-safe mic mute, media playback, and OSD indicators.",
+        "C++20 Win32 system tray utility that remaps the Windows Copilot key to multi-tap mic, media, and custom actions.",
       longDescription:
-        "Single-binary native Windows utility written in C++20 using Win32 APIs. Intercepts the hardware Copilot key (Win + Shift + F23) with an anti-modifier leak hook so Shift/Win never stick in fullscreen games. Supports 1–4 click and long-press bindings for microphone mute, Spotify/YouTube Music control, on-screen status overlays, and config.ini editing.",
+        "Native Windows utility written in C++20 using Win32 APIs. Intercepts the Copilot key (LWin + LShift + F23 / VK_LAUNCH_APP1) via a low-level keyboard hook (WH_KEYBOARD_LL) without leaking Win or Shift to the Start Menu or breaking standard shortcuts. Maps 1–4 taps and press-and-hold gestures to MicMute, PushToTalk, media controls, LockScreen, or CustomApp, shows a persistent mic-mute overlay, supports portable mode, and compiles all settings directly via Config.hpp.",
       features: [
-        "Single-binary C++20 Win32 app",
-        "Anti-modifier leak hook for games",
-        "Multi-click & long-press gestures",
-        "On-screen OSD overlays",
+        "C++20 Win32 system tray app",
+        "Low-level hook without Win/Shift leak",
+        "1–4 taps & hold gesture actions",
+        "Persistent mic-mute overlay & portable mode",
       ],
       techStack: ["C++", "Win32 API", "Windows"],
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
@@ -110,12 +110,12 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       description:
         "Okey 101 score tracker with single-tap penalty entry, end-round tile calculator, and paired table support.",
       longDescription:
-        "Built for live Okey 101 tables on Android. Handles 4-player and paired games, end-round remaining tile calculation, situational player nicknames, local persistence via SharedPreferences, JSON export/import backups, and update checks against GitHub Releases.",
+        "Built for live Okey 101, Classic Okey, and Americano tables on Android. Handles 4-player and paired games, end-round remaining tile calculation, situational player nicknames, local persistence via SharedPreferences, career stats, and optional Supabase cloud backup.",
       features: [
         "4-player & paired score tracking",
         "End-round tile calculator",
-        "JSON backup & restore",
-        "GitHub Releases update checker",
+        "Career stats & match history",
+        "Offline-first & Supabase cloud backup",
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
@@ -131,14 +131,14 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       platform: "desktop",
       title: "DiscordStorage",
       description:
-        "Experimental cross-platform client that splits large files into SHA-256 verified chunks stored across Discord channels.",
+        "Experimental Windows desktop client that splits large files into SHA-256 verified chunks stored across Discord channels.",
       longDescription:
-        "Built as a technical experiment around rate-limit handling, retry queues, and chunked binary transfer. Splits files automatically into message-sized attachments, verifies reassembled files with SHA-256 checksums, and runs on both Android and Windows.",
+        "Built for Windows 10/11 as a technical experiment around rate-limit handling, retry queues, and chunked binary transfer. Splits files into ~10 MB segments, verifies reassembled files with streaming SHA-256 checksums, protects bot tokens with Windows DPAPI, and supports discordstorage:// deep links.",
       features: [
-        "Automatic file chunking",
-        "SHA-256 integrity verification",
-        "Rate-limit & retry handling",
-        "Android & Windows client",
+        "Resumable ~10 MB file chunking",
+        "Streaming SHA-256 verification",
+        "Windows DPAPI token encryption",
+        "Windows desktop client",
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
@@ -192,14 +192,14 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "mobile",
       title: "GeoGame",
       description:
-        "Başkent, bayrak ve mesafe tahmini modlarıyla Supabase destekli çok platformlu coğrafya bilgi oyunu.",
+        "7 oyun modu, 7 dil desteği ve Supabase liderlik tablosu sunan çok platformlu coğrafya bilgi oyunu.",
       longDescription:
-        "Android, Windows ve Web için Türkçe/İngilizce destekli coğrafya oyunu. Başkent, bayrak, mesafe tahmini ve kıta bazlı turlar ile Supabase tabanlı profil ve liderlik tablosu içerir.",
+        "Android ve Web için 7 dilde (TR, EN, DE, FR, ES, PT, RU) geliştirilmiş coğrafya oyunu. Arma Avı, Bayrak, Başkent, Mesafe, Sınır Hattı, Sınır Yolu ve Haritada Bul olmak üzere 7 oyun modu, çevrimdışı oynanış ve Supabase tabanlı profil ile liderlik tablosu içerir.",
       features: [
-        "Android, Windows ve Web derlemeleri",
-        "Başkent, bayrak ve mesafe modları",
+        "Android ve Web derlemeleri",
+        "7 farklı oyun modu",
         "Supabase profil ve liderlik tablosu",
-        "Türkçe ve İngilizce dil desteği",
+        "7 dil desteği",
       ],
       techStack: ["Flutter", "Dart", "Supabase"],
       githubLink: "https://github.com/KeremKuyucu/GeoGame",
@@ -215,14 +215,14 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "desktop",
       title: "Copilot Button",
       description:
-        "Windows 11 Copilot tuşunu oyunlarda takılma yapmayan mikrofon susturma, medya kontrolü ve OSD göstergesine dönüştüren C++20 Win32 aracı.",
+        "Windows Copilot tuşunu çoklu tıklama ile mikrofon, medya ve özel eylemlere dönüştüren C++20 Win32 sistem tepsisi aracı.",
       longDescription:
-        "Win32 API ile C++20'de yazılmış tek çalıştırılabilir dosyadan oluşan yerel Windows aracı. Donanımsal Copilot tuşunu (Win + Shift + F23) anti-modifier leak hook ile yakalayarak tam ekran oyunlarda Shift/Win kilitlenmesini önler. 1–4 tıklama ve basılı tutma hareketleriyle mikrofon susturma, Spotify/YouTube Music kontrolü, ekran üstü OSD ve config.ini yapılandırması sunar.",
+        "Win32 API ile C++20'de yazılmış yerel Windows aracı. Copilot tuşunu (LWin + LShift + F23 / VK_LAUNCH_APP1) düşük seviyeli klavye kancası (WH_KEYBOARD_LL) ile yakalayarak Başlat Menüsüne Win/Shift sızıntısını önler ve standart kısayolları bozmaz. 1–4 tıklama ve basılı tutma hareketlerine MicMute, PushToTalk, medya kontrolleri, LockScreen veya CustomApp atar; mikrofon susturma göstergesi, taşınabilir mod ve Config.hpp üzerinden derleme zamanı yapılandırma sunar.",
       features: [
-        "Tek binary C++20 Win32 uygulaması",
-        "Oyunlar için anti-modifier tuş koruması",
-        "Çoklu tıklama ve basılı tutma eylemleri",
-        "Ekran üstü (OSD) durum bildirimleri",
+        "C++20 Win32 sistem tepsisi uygulaması",
+        "Win/Shift sızıntısı önleyen düşük seviyeli hook",
+        "1–4 tıklama ve basılı tutma eylemleri",
+        "Kalıcı mikrofon göstergesi ve taşınabilir mod",
       ],
       techStack: ["C++", "Win32 API", "Windows"],
       githubLink: "https://github.com/KeremKuyucu/copilot-button",
@@ -237,12 +237,12 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       description:
         "Okey 101 masaları için tek dokunuşla ceza girişi, el sonu taş hesaplayıcı ve eşli oyun destekli Android uygulaması.",
       longDescription:
-        "4 oyunculu ve eşli Okey 101 masaları için geliştirildi. El sonu kalan taş hesap makinesi, duruma göre lakap atama, SharedPreferences ile yerel otomatik kayıt, JSON yedekleme/geri yükleme ve GitHub Releases üzerinden güncelleme kontrolü içerir.",
+        "101 Okey, Klasik Okey ve Americano masaları için geliştirildi. 4 oyunculu ve eşli oyun takibi, el sonu kalan taş hesap makinesi, duruma göre lakap atama, SharedPreferences ile yerel otomatik kayıt, kariyer istatistikleri ve isteğe bağlı Supabase bulut yedekleme içerir.",
       features: [
         "4 oyunculu ve eşli skor takibi",
         "El sonu taş hesap makinesi",
-        "JSON yedekleme ve geri yükleme",
-        "GitHub Releases güncelleme kontrolü",
+        "Kariyer istatistikleri ve maç geçmişi",
+        "Çevrimdışı çalışma ve Supabase bulut yedekleme",
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
@@ -258,14 +258,14 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       platform: "desktop",
       title: "DiscordStorage",
       description:
-        "Büyük dosyaları parçalayıp SHA-256 doğrulamasıyla Discord kanallarında saklayan deneysel çok platformlu istemci.",
+        "Büyük dosyaları ~10 MB parçalara bölüp SHA-256 doğrulamasıyla Discord kanallarında saklayan deneysel Windows masaüstü istemcisi.",
       longDescription:
-        "Rate-limit yönetimi, yeniden deneme kuyrukları ve parçalı dosya aktarımı üzerine teknik bir deney olarak geliştirildi. Dosyaları otomatik olarak bölüp yükler, indirirken birleştirir ve SHA-256 ile bütünlüğünü doğrular. Android ve Windows üzerinde çalışır.",
+        "Windows 10/11 için rate-limit yönetimi, yeniden deneme kuyrukları ve parçalı dosya aktarımı üzerine teknik bir deney olarak geliştirildi. Dosyaları ~10 MB parçalara bölüp yükler, indirirken streaming SHA-256 ile bütünlüğünü doğrular, bot tokenını Windows DPAPI ile şifreler ve discordstorage:// protokolünü destekler.",
       features: [
-        "Otomatik dosya parçalama",
-        "SHA-256 bütünlük doğrulaması",
-        "Rate-limit ve retry yönetimi",
-        "Android ve Windows istemcisi",
+        "Devam ettirilebilir ~10 MB parçalama",
+        "Streaming SHA-256 bütünlük doğrulaması",
+        "Windows DPAPI token şifreleme",
+        "Windows masaüstü istemcisi",
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/DiscordStorage",
