@@ -24,15 +24,15 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 }
 
 function getCorsHeaders(origin: string | null): Record<string, string> {
-    let allowedOrigin = "https://keremkuyucu.com.tr";
+    let allowedOrigin = "https://kuyucu.dev";
 
     if (origin) {
         try {
             const parsed = new URL(origin);
             if (
                 parsed.protocol === "https:" &&
-                (parsed.hostname === "keremkuyucu.com.tr" ||
-                    parsed.hostname.endsWith(".keremkuyucu.com.tr"))
+                (parsed.hostname === "kuyucu.dev" ||
+                    parsed.hostname.endsWith(".kuyucu.dev"))
             ) {
                 allowedOrigin = origin;
             }
@@ -437,10 +437,10 @@ Bu endpoint, mobil/web uygulamalarından (Flutter TelemetryService.sendError vb.
 hata, çökme (crash) ve istisna (exception) raporlarını toplar.
 
 📍 ENDPOINT BİLGİSİ:
-  - URL: https://keremkuyucu.com.tr/api/error-logs
+  - URL: https://kuyucu.dev/api/error-logs
   - Metot     : POST
   - Başlıklar : Content-Type: application/json
-  - CORS      : keremkuyucu.com.tr ve alt alan adları desteklenir.
+  - CORS      : kuyucu.dev ve alt alan adları desteklenir.
 
 --------------------------------------------------------------------------------
 📥 REQUEST BODY (JSON ŞEMASI):

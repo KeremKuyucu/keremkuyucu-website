@@ -112,10 +112,10 @@ export default function AuthHomePage() {
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Questions? Contact us at{" "}
               <a
-                href="mailto:help@keremkuyucu.com.tr"
+                href="mailto:help@kuyucu.dev"
                 className="text-blue-600 dark:text-blue-400 hover:underline"
               >
-                help@keremkuyucu.com.tr
+                help@kuyucu.dev
               </a>
             </p>
           </div>

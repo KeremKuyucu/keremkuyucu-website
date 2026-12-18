@@ -34,9 +34,9 @@ const productSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://keremkuyucu.com.tr"),
+  metadataBase: new URL("https://kuyucu.dev"),
   title: "Kerem Kuyucu — Software Developer & Engineering Student",
-  authors: [{ name: "Kerem Kuyucu", url: "https://keremkuyucu.com.tr" }],
+  authors: [{ name: "Kerem Kuyucu", url: "https://kuyucu.dev" }],
   description:
     "Electrical & Electronics Engineering student building mobile, desktop, and web software with Flutter, C++, and Next.js.",
   keywords: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "Kerem Kuyucu — Software Developer & Engineering Student",
     description:
       "Electrical & Electronics Engineering student building mobile, desktop, and web software with Flutter, C++, and Next.js.",
-    url: "https://keremkuyucu.com.tr",
+    url: "https://kuyucu.dev",
     siteName: "Kerem Kuyucu",
     locale: "en_US",
     type: "website",

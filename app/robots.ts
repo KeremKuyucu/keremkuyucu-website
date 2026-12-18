@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/api/", "/go/"],
     },
-    sitemap: "https://keremkuyucu.com.tr/sitemap.xml",
+    sitemap: "https://kuyucu.dev/sitemap.xml",
   };
 }

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUp, Code2 } from "lucide-react";
 import { translations, Language } from "@/app/data/translations";
 
-export const CONTACT_EMAIL = "contact@keremkuyucu.com.tr";
+export const CONTACT_EMAIL = "contact@kuyucu.dev";
 
 export const socialLinks = [
   {

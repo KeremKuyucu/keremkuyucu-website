@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 // İzin verilen güvenli alan adları
 const ALLOWED_HOSTS = new Set([
-    "keremkuyucu.com.tr",
+    "kuyucu.dev",
     "localhost:3000"
 ]);
 
@@ -24,7 +24,7 @@ function getSafeOrigin(request: Request, requestUrl: URL): string {
         return requestUrl.origin;
     }
 
-    return "https://keremkuyucu.com.tr";
+    return "https://kuyucu.dev";
 }
 
 function sanitizeNextUrl(rawNext: string | null): string {

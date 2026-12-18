@@ -76,7 +76,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       ],
       techStack: ["Flutter", "Dart", "Supabase"],
       githubLink: "https://github.com/KeremKuyucu/GeoGame",
-      viewLink: "https://geogame.keremkuyucu.com.tr",
+      viewLink: "https://geogame.kuyucu.dev",
       playStoreLink:
         "https://play.google.com/store/apps/details?id=com.keremkuyucu.geogame",
     },
@@ -119,7 +119,7 @@ export const projectsByCategoryEN: { [key: string]: Project[] } = {
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
-      viewLink: "https://okey.keremkuyucu.com.tr",
+      viewLink: "https://okey.kuyucu.dev",
       playStoreLink:
         "https://play.google.com/store/apps/details?id=com.keremkuyucu.okey_defteri",
     },
@@ -203,7 +203,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       ],
       techStack: ["Flutter", "Dart", "Supabase"],
       githubLink: "https://github.com/KeremKuyucu/GeoGame",
-      viewLink: "https://geogame.keremkuyucu.com.tr",
+      viewLink: "https://geogame.kuyucu.dev",
       playStoreLink:
         "https://play.google.com/store/apps/details?id=com.keremkuyucu.geogame",
     },
@@ -246,7 +246,7 @@ export const projectsByCategoryTR: { [key: string]: Project[] } = {
       ],
       techStack: ["Flutter", "Dart"],
       githubLink: "https://github.com/KeremKuyucu/OkeyDefteri",
-      viewLink: "https://okey.keremkuyucu.com.tr",
+      viewLink: "https://okey.kuyucu.dev",
       playStoreLink:
         "https://play.google.com/store/apps/details?id=com.keremkuyucu.okey_defteri",
     },

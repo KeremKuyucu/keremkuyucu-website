@@ -24,14 +24,14 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 }
 
 function getCorsHeaders(origin: string | null): Record<string, string> {
-  let allowedOrigin = 'https://keremkuyucu.com.tr'; // Default origin
+  let allowedOrigin = 'https://kuyucu.dev'; // Default origin
   if (origin) {
     try {
       const parsed = new URL(origin);
       if (
         parsed.protocol === 'https:' &&
-        (parsed.hostname === 'keremkuyucu.com.tr' ||
-          parsed.hostname.endsWith('.keremkuyucu.com.tr'))
+        (parsed.hostname === 'kuyucu.dev' ||
+          parsed.hostname.endsWith('.kuyucu.dev'))
       ) {
         allowedOrigin = origin;
       }
@@ -417,10 +417,10 @@ Bu endpoint, mobil/web uygulamalarından (Flutter TelemetryService vb.) veya ark
 analitik, telemetri ve olay (event) loglarını toplar.
 
 📍 ENDPOINT BİLGİSİ:
-  - URL: https://keremkuyucu.com.tr/api/logs
+  - URL: https://kuyucu.dev/api/logs
   - Metot     : POST
   - Başlıklar : Content-Type: application/json
-  - CORS      : keremkuyucu.com.tr ve alt alan adları desteklenir.
+  - CORS      : kuyucu.dev ve alt alan adları desteklenir.
 
 --------------------------------------------------------------------------------
 📥 REQUEST BODY (JSON ŞEMASI):

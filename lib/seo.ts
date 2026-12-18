@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { AuthLang, AuthPageSlug } from "@/app/data/auth-content";
 
-export const SITE_URL = "https://keremkuyucu.com.tr";
+export const SITE_URL = "https://kuyucu.dev";
 
 export const DEFAULT_OG_IMAGE: {
   url: string;

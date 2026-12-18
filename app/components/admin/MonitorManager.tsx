@@ -1237,11 +1237,11 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                     required
                                     placeholder={
                                         formData.type === "website"
-                                            ? "https://keremkuyucu.com.tr"
+                                            ? "https://kuyucu.dev"
                                             : formData.type === "tcp"
                                                 ? "203.0.113.10:22 veya server.alanadin.com:443"
                                                 : formData.type === "udp"
-                                                    ? "server.keremkuyucu.com.tr:5520 veya 1.1.1.1:53"
+                                                    ? "server.kuyucu.dev:5520 veya 1.1.1.1:53"
                                                     : "https://xxxxxxxx.supabase.co"
                                     }
                                     value={formData.supabase_url}

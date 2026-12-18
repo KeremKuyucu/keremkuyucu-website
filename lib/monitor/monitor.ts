@@ -413,7 +413,7 @@ export async function checkMonitorTarget(target: {
 
         try {
             const headers = {
-                'User-Agent': 'Mozilla/5.0 (compatible; KeremKuyucuMonitor/1.0; +https://keremkuyucu.com.tr)',
+                'User-Agent': 'Mozilla/5.0 (compatible; KeremKuyucuMonitor/1.0; +https://kuyucu.dev)',
                 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
             };
 

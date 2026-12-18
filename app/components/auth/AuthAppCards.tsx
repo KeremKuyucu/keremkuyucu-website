@@ -21,7 +21,7 @@ export const apps: AuthApp[] = [
     icon: "🌍",
     color: "from-blue-500 to-cyan-400",
     packageId: "com.keremkuyucu.geogame",
-    webUrl: "https://geogame.keremkuyucu.com.tr/",
+    webUrl: "https://geogame.kuyucu.dev/",
     windowsProtocol: "com.keremkuyucu.geogame://",
   },
   {
@@ -31,7 +31,7 @@ export const apps: AuthApp[] = [
     icon: "🎲",
     color: "from-orange-500 to-rose-400",
     packageId: "com.keremkuyucu.okeydefteri",
-    webUrl: "https://okey.keremkuyucu.com.tr/",
+    webUrl: "https://okey.kuyucu.dev/",
   },
 ];
 

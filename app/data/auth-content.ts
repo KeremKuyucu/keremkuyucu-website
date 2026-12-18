@@ -340,7 +340,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "Çocuğunuzun uygulamalarımızı kullanımı hakkında endişeleriniz varsa ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: " adresinden bizimle iletişime geçebilirsiniz.",
           },
         },
@@ -372,7 +372,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. İletişim",
           text: "Bu Gizlilik Politikası hakkında soru veya endişeleriniz için ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -502,7 +502,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "If you are a parent or guardian and have concerns about your child's use of our applications, please contact us at ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: ".",
           },
         },
@@ -534,7 +534,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. Contact Us",
           text: "If you have any questions or concerns about this Privacy Policy, please contact us at ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -664,7 +664,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "Wenn Sie als Elternteil oder Erziehungsberechtigter Bedenken hinsichtlich der Nutzung durch Ihr Kind haben, kontaktieren Sie uns bitte unter ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: ".",
           },
         },
@@ -696,7 +696,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. Kontakt",
           text: "Bei Fragen oder Bedenken zu dieser Datenschutzerklärung kontaktieren Sie uns bitte unter ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -826,7 +826,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "Si es padre o tutor y tiene inquietudes sobre el uso de nuestras aplicaciones por parte de su hijo, contáctenos en ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: ".",
           },
         },
@@ -858,7 +858,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. Contacto",
           text: "Si tiene alguna pregunta o inquietud sobre esta Política de privacidad, contáctenos en ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -988,7 +988,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "Si vous êtes parent ou tuteur et avez des préoccupations quant à l'utilisation par votre enfant, veuillez nous contacter à l'adresse ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: ".",
           },
         },
@@ -1020,7 +1020,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. Nous contacter",
           text: "Pour toute question ou préoccupation relative à cette Politique de confidentialité, contactez-nous à ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -1150,7 +1150,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "Se você é pai ou responsável e tem dúvidas sobre o uso de nossos aplicativos por seu filho, entre em contato em ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: ".",
           },
         },
@@ -1182,7 +1182,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. Fale Conosco",
           text: "Se tiver dúvidas sobre esta Política de Privacidade, entre em contato em ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -1312,7 +1312,7 @@ export const authContent: AuthContentData = {
           ],
           contact: {
             prefix: "Если вы родитель или опекун и у вас есть вопросы относительно использования приложений вашим ребенком, свяжитесь с нами по адресу ",
-            email: "help@keremkuyucu.com.tr",
+            email: "help@kuyucu.dev",
             suffix: ".",
           },
         },
@@ -1344,7 +1344,7 @@ export const authContent: AuthContentData = {
         section10: {
           title: "10. Связаться с нами",
           text: "Если у вас есть вопросы или пожелания относительно настоящей Политики конфиденциальности, свяжитесь с нами по адресу ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
         },
       },
     },
@@ -1376,7 +1376,7 @@ export const authContent: AuthContentData = {
               text: "Hesabınıza yetkisiz erişim tespit ederseniz derhal bildirimde bulunmanız gerekmektedir: ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: "",
               },
             },
@@ -1420,7 +1420,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Hesap Silme",
           textBeforeEmail: "Hesabınızı ve ilgili tüm verilerinizi kalıcı olarak silmek istiyorsanız ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " adresine e-posta gönderebilir ya da ",
           deleteLinkText: "Hesap ve Veri Silme",
           textAfterDeleteLink:
@@ -1452,7 +1452,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. İletişim",
           textBeforeEmail: "Bu Kullanım Koşulları hakkında soru veya önerileriniz için ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: " adresinden bizimle iletişime geçebilirsiniz.",
         },
       },
@@ -1483,7 +1483,7 @@ export const authContent: AuthContentData = {
               text: "If you discover any unauthorized access to your account, you must immediately notify us at ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: ".",
               },
             },
@@ -1527,7 +1527,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Account Deletion",
           textBeforeEmail: "If you wish to permanently delete your account and all associated data, you can send a request to ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " or visit our ",
           deleteLinkText: "Account & Data Deletion",
           textAfterDeleteLink:
@@ -1559,7 +1559,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. Contact Us",
           textBeforeEmail: "If you have any questions or suggestions regarding these Terms of Service, please contact us at ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: ".",
         },
       },
@@ -1590,7 +1590,7 @@ export const authContent: AuthContentData = {
               text: "Wenn Sie einen unbefugten Zugriff auf Ihr Konto feststellen, müssen Sie uns unverzüglich benachrichtigen: ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: ".",
               },
             },
@@ -1634,7 +1634,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Kontolöschung",
           textBeforeEmail: "Wenn Sie Ihr Konto und alle zugehörigen Daten dauerhaft löschen möchten, senden Sie eine Anfrage an ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " oder besuchen Sie unsere Seite zur ",
           deleteLinkText: "Konto- und Datenlöschung",
           textAfterDeleteLink:
@@ -1666,7 +1666,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. Kontakt",
           textBeforeEmail: "Bei Fragen oder Anregungen zu diesen Nutzungsbedingungen wenden Sie sich bitte an ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: ".",
         },
       },
@@ -1697,7 +1697,7 @@ export const authContent: AuthContentData = {
               text: "Si detecta cualquier acceso no autorizado a su cuenta, debe notificárnoslo inmediatamente a: ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: ".",
               },
             },
@@ -1741,7 +1741,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Eliminación de cuenta",
           textBeforeEmail: "Si desea eliminar permanentemente su cuenta y todos los datos asociados, envíe una solicitud a ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " o visite nuestra página de ",
           deleteLinkText: "Eliminación de cuenta y datos",
           textAfterDeleteLink:
@@ -1773,7 +1773,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. Contacto",
           textBeforeEmail: "Si tiene preguntas o sugerencias acerca de estos Términos de servicio, contáctenos en ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: ".",
         },
       },
@@ -1804,7 +1804,7 @@ export const authContent: AuthContentData = {
               text: "Si vous découvrez un accès non autorisé à votre compte, vous devez nous en informer immédiatement à l'adresse : ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: ".",
               },
             },
@@ -1848,7 +1848,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Suppression de compte",
           textBeforeEmail: "Si vous souhaitez supprimer définitivement votre compte et toutes les données associées, vous pouvez envoyer une demande à ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " ou visiter notre page de ",
           deleteLinkText: "Suppression de compte et données",
           textAfterDeleteLink:
@@ -1880,7 +1880,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. Nous contacter",
           textBeforeEmail: "Pour toute question ou suggestion concernant ces Conditions d'utilisation, veuillez nous contacter à ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: ".",
         },
       },
@@ -1911,7 +1911,7 @@ export const authContent: AuthContentData = {
               text: "Se você descobrir qualquer acesso não autorizado à sua conta, notifique-nos imediatamente em: ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: ".",
               },
             },
@@ -1955,7 +1955,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Exclusão de Conta",
           textBeforeEmail: "Se desejar excluir permanentemente sua conta e todos os dados associados, envie uma solicitação para ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " ou visite nossa página de ",
           deleteLinkText: "Exclusão de Conta e Dados",
           textAfterDeleteLink:
@@ -1987,7 +1987,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. Fale Conosco",
           textBeforeEmail: "Se você tiver dúvidas ou sugestões sobre estes Termos de Serviço, entre em contato em ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: ".",
         },
       },
@@ -2018,7 +2018,7 @@ export const authContent: AuthContentData = {
               text: "Если вы обнаружите несанкционированный доступ к вашей учетной записи, немедленно сообщите нам по адресу: ",
               emailLink: {
                 prefix: "",
-                email: "help@keremkuyucu.com.tr",
+                email: "help@kuyucu.dev",
                 suffix: ".",
               },
             },
@@ -2062,7 +2062,7 @@ export const authContent: AuthContentData = {
         section7: {
           title: "7. Удаление учетной записи",
           textBeforeEmail: "Если вы хотите навсегда удалить свою учетную запись и все связанные с ней данные, отправьте запрос на адрес ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textBetween: " или перейдите на страницу ",
           deleteLinkText: "Удаление аккаунта и данных",
           textAfterDeleteLink:
@@ -2094,7 +2094,7 @@ export const authContent: AuthContentData = {
         section12: {
           title: "12. Связаться с нами",
           textBeforeEmail: "Если у вас есть вопросы или предложения относительно настоящих Условий обслуживания, свяжитесь с нами по адресу ",
-          email: "help@keremkuyucu.com.tr",
+          email: "help@kuyucu.dev",
           textAfterEmail: ".",
         },
       },
@@ -2115,7 +2115,7 @@ export const authContent: AuthContentData = {
         intro:
           "Hesabınızın ve onunla ilişkili tüm verilerin silinmesini talep etmek için lütfen aşağıdaki adrese bir e-posta gönderin. Hesabınızı tespit edebilmemiz için kayıt olurken kullandığınız e-posta adresini veya kullanıcı adını belirttiğinizden emin olun.",
         emailBoxTitle: "Talebinizi ileteceğiniz adres:",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Hesap ve Veri Silme Talebi",
         warningTitle: "Önemli:",
         warningText:
@@ -2140,7 +2140,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Bize Ulaşın",
         textBeforeEmail: "Silme işlemiyle ilgili herhangi bir sorunuz veya endişeniz varsa, bizimle ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: " adresi üzerinden iletişime geçebilirsiniz.",
       },
     },
@@ -2158,7 +2158,7 @@ export const authContent: AuthContentData = {
         intro:
           "To request the deletion of your account and all data associated with it, please send an e-mail to the address below. Make sure to include the e-mail address or username you used to register so that we can locate your account.",
         emailBoxTitle: "Send your request to",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Account and Data Deletion Request",
         warningTitle: "Important:",
         warningText:
@@ -2183,7 +2183,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Contact Us",
         textBeforeEmail: "If you have any questions or concerns regarding the deletion process, feel free to reach out to us at ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: ".",
       },
     },
@@ -2201,7 +2201,7 @@ export const authContent: AuthContentData = {
         intro:
           "Um die Löschung Ihres Kontos und aller damit verknüpften Daten zu beantragen, senden Sie bitte eine E-Mail an die unten angegebene Adresse. Bitte geben Sie unbedingt die E-Mail-Adresse oder den Benutzernamen an, den Sie bei der Registrierung verwendet haben.",
         emailBoxTitle: "Senden Sie Ihren Antrag an:",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Antrag auf Konto- und Datenloeschung",
         warningTitle: "Wichtig:",
         warningText:
@@ -2226,7 +2226,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Kontakt",
         textBeforeEmail: "Wenn Sie Fragen oder Bedenken bezüglich des Löschvorgangs haben, wenden Sie sich bitte an ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: ".",
       },
     },
@@ -2244,7 +2244,7 @@ export const authContent: AuthContentData = {
         intro:
           "Para solicitar la eliminación de su cuenta y de todos los datos asociados a ella, envíe un correo electrónico a la dirección indicada abajo. Asegúrese de incluir la dirección de correo o nombre de usuario que utilizó para registrarse.",
         emailBoxTitle: "Envíe su solicitud a:",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Solicitud de eliminacion de cuenta y datos",
         warningTitle: "Importante:",
         warningText:
@@ -2269,7 +2269,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Contacto",
         textBeforeEmail: "Si tiene preguntas o dudas sobre el proceso de eliminación, comuníquese con nosotros en ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: ".",
       },
     },
@@ -2287,7 +2287,7 @@ export const authContent: AuthContentData = {
         intro:
           "Pour demander la suppression de votre compte et de toutes les données associées, veuillez envoyer un e-mail à l'adresse ci-dessous. Assurez-vous d'inclure l'adresse e-mail ou le nom d'utilisateur utilisé lors de votre inscription.",
         emailBoxTitle: "Envoyez votre demande à :",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Demande de suppression de compte et donnees",
         warningTitle: "Important :",
         warningText:
@@ -2312,7 +2312,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Nous contacter",
         textBeforeEmail: "Si vous avez des questions ou des inquiétudes concernant le processus de suppression, contactez-nous à ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: ".",
       },
     },
@@ -2330,7 +2330,7 @@ export const authContent: AuthContentData = {
         intro:
           "Para solicitar a exclusão da sua conta e de todos os dados associados a ela, envie um e-mail para o endereço abaixo. Certifique-se de incluir o endereço de e-mail ou nome de usuário utilizado no cadastro.",
         emailBoxTitle: "Envie sua solicitação para:",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Solicitacao de exclusao de conta e dados",
         warningTitle: "Importante:",
         warningText:
@@ -2355,7 +2355,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Fale Conosco",
         textBeforeEmail: "Se você tiver dúvidas sobre o processo de exclusão, entre em contato em ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: ".",
       },
     },
@@ -2373,7 +2373,7 @@ export const authContent: AuthContentData = {
         intro:
           "Чтобы запросить удаление вашей учетной записи и всех связанных с ней данных, отправьте электронное письмо по указанному ниже адресу. Обязательно укажите адрес электронной почты или имя пользователя, использованные при регистрации.",
         emailBoxTitle: "Отправьте ваш запрос по адресу:",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         emailSubject: "Запрос на удаление аккаунта и данных",
         warningTitle: "Важно:",
         warningText:
@@ -2398,7 +2398,7 @@ export const authContent: AuthContentData = {
       contact: {
         title: "Связаться с нами",
         textBeforeEmail: "Если у вас есть вопросы или сомнения относительно процесса удаления, свяжитесь с нами по адресу ",
-        email: "help@keremkuyucu.com.tr",
+        email: "help@kuyucu.dev",
         textAfterEmail: ".",
       },
     },
