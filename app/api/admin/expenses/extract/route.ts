@@ -214,24 +214,24 @@ function parseDate(value: unknown): string | null {
         return null;
     }
 
-    // 09/04/2026-15:50:29
-    const dateTimeMatch = text.match(
-        /^(\d{2})\/(\d{2})\/(\d{4})/
-    );
-
-    if (dateTimeMatch) {
-        const [, day, month, year] = dateTimeMatch;
-
-        return `${year}-${month}-${day}`;
-    }
-
-    // 09/04/2026
+    // 09/04/2026-15:50:29 or 09/04/2026
     const slashMatch = text.match(
-        /^(\d{2})\/(\d{2})\/(\d{4})$/
+        /^(\d{2})\/(\d{2})\/(\d{4})/
     );
 
     if (slashMatch) {
         const [, day, month, year] = slashMatch;
+
+        return `${year}-${month}-${day}`;
+    }
+
+    // 18.12.2026 21:02:12 or 18.12.2026 (Papara & Turkish bank exports)
+    const dotMatch = text.match(
+        /^(\d{2})\.(\d{2})\.(\d{4})/
+    );
+
+    if (dotMatch) {
+        const [, day, month, year] = dotMatch;
 
         return `${year}-${month}-${day}`;
     }
@@ -255,7 +255,8 @@ function getPeriodFromDate(date: string): string {
 function containsExcludedKeyword(
     description: string,
     transactionType: string,
-    transaction: string
+    transaction: string,
+    allowBillPayments = false
 ): boolean {
     const text = [
         description,
@@ -273,19 +274,20 @@ function containsExcludedKeyword(
         "bloke",
         "para yatırma",
         "para yatirma",
+        "cashback",
         "fast",
         "eft",
         "havale",
         "iade",
+        "iptal",
         "geri ödeme",
         "geri odeme",
         "borç ödeme",
         "borc odeme",
         "kart ödeme",
         "kart odeme",
-        "ödeme",
-        "odeme",
         "transfer",
+        ...(allowBillPayments ? [] : ["ödeme", "odeme"]),
     ];
 
     return excludedKeywords.some((keyword) =>
@@ -420,20 +422,20 @@ async function parseSpreadsheet(
             continue;
         }
 
-        // Header satırını "Tarih/Saat" kolonunu bularak tespit et.
+        // Header satırını "Tarih/Saat" veya Papara "İşlem Zamanı" kolonunu bularak tespit et.
         let headerIndex = -1;
 
         for (let i = 0; i < rows.length; i++) {
             const row = rows[i];
 
-            const hasDateHeader = row.some(
-                (cell) =>
-                    normalizeText(cell)
-                        .toLocaleLowerCase(
-                            "tr-TR"
-                        )
-                        .includes("tarih/saat")
-            );
+            const hasDateHeader = row.some((cell) => {
+                const normalized = normalizeText(cell).toLocaleLowerCase("tr-TR");
+                return (
+                    normalized.includes("tarih/saat") ||
+                    normalized.includes("işlem zamanı") ||
+                    normalized.includes("islem zamani")
+                );
+            });
 
             if (hasDateHeader) {
                 headerIndex = i;
@@ -462,12 +464,19 @@ async function parseSpreadsheet(
         const headers = rows[headerIndex].map(
             (cell) => normalizeText(cell)
         );
+        const normalizedHeaders = headers.map((h) =>
+            h.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")
+        );
 
-        // Banka dosyasındaki kolonları bul.
+        // Banka veya Papara dosyasındaki kolonları bul.
         const dateColumn = findColumn(
             headers,
             [
                 "Tarih/Saat",
+                "İşlem Zamanı",
+                "Islem Zamani",
+                "İşlem Tarihi",
+                "Islem Tarihi",
                 "Tarih",
             ]
         );
@@ -478,6 +487,7 @@ async function parseSpreadsheet(
                 "İşlem Tutarı*",
                 "İşlem Tutarı",
                 "İşlem Tutar",
+                "Tutar",
             ]
         );
 
@@ -489,12 +499,10 @@ async function parseSpreadsheet(
             ]
         );
 
-        const transactionColumn = findColumn(
-            headers,
-            [
-                "İşlem",
-                "Islem",
-            ]
+        // "İşlem" için yalnızca tam eşleşme kullan; böylece Papara'daki
+        // "İşlem Zamanı", "İşlem Tipi", "İşlem Ücreti", "İşlem Sonu Bakiye" ile çakışmaz.
+        const transactionColumn = normalizedHeaders.findIndex(
+            (h) => h === "işlem" || h === "islem"
         );
 
         const transactionTypeColumn = findColumn(
@@ -504,6 +512,14 @@ async function parseSpreadsheet(
                 "Islem Tipi",
             ]
         );
+
+        const isPaparaSheet =
+            normalizedHeaders.some(
+                (h) => h.includes("işlem zamanı") || h.includes("islem zamani")
+            ) &&
+            normalizedHeaders.some(
+                (h) => h.includes("işlem sonu bakiye") || h.includes("islem sonu bakiye")
+            );
 
         if (
             dateColumn === -1 ||
@@ -522,6 +538,37 @@ async function parseSpreadsheet(
             );
 
             continue;
+        }
+
+        // Papara iptal çiftlerini (-İptal (...)) ön-tara; karşılık gelen negatif ön provizyonları atla.
+        const cancelledCharges: {
+            date: string;
+            amount: number;
+            needle: string;
+            used: boolean;
+        }[] = [];
+
+        if (isPaparaSheet) {
+            for (let rowIndex = headerIndex + 1; rowIndex < rows.length; rowIndex++) {
+                const row = rows[rowIndex];
+                if (!row || row.length === 0) continue;
+
+                const date = parseDate(row[dateColumn]);
+                const amount = parseAmount(row[amountColumn]);
+                const description = normalizeText(row[descriptionColumn]);
+
+                if (!date || amount === null || amount <= 0 || !description) continue;
+
+                const cancelMatch = description.match(/-\s*İptal\s*\((.+)\)\s*$/i);
+                if (cancelMatch && cancelMatch[1]) {
+                    cancelledCharges.push({
+                        date,
+                        amount: Number(Math.abs(amount).toFixed(2)),
+                        needle: cancelMatch[1].trim().toLocaleLowerCase("tr-TR"),
+                        used: false,
+                    });
+                }
+            }
         }
 
         // Header'dan sonraki TÜM satırları tara.
@@ -580,25 +627,46 @@ async function parseSpreadsheet(
                 continue;
             }
 
-            // Banka ekstresinde çekimler negatif.
-            // Pozitif tutarlar para girişidir.
+            // Banka/Papara ekstresinde çekimler negatif.
+            // Pozitif tutarlar para girişidir (cashback, FAST, iptal/iade vb.).
             if (amount >= 0) {
                 continue;
             }
+
+            const normalizedType = transactionType.toLocaleLowerCase("tr-TR");
+            const allowBillPayments =
+                isPaparaSheet &&
+                (normalizedType === "ödeme işlemi" || normalizedType === "odeme islemi");
 
             // İade, transfer, blokaj vb. işlemleri çıkar.
             if (
                 containsExcludedKeyword(
                     description,
                     transactionType,
-                    transaction
+                    transaction,
+                    allowBillPayments
                 )
             ) {
                 continue;
             }
 
-            const absoluteAmount =
-                Math.abs(amount);
+            const absoluteAmount = Number(Math.abs(amount).toFixed(2));
+
+            // Papara'da aynı gün, aynı tutar ve açıklamayla iptal edilmiş ön provizyonu atla.
+            if (isPaparaSheet && cancelledCharges.length > 0) {
+                const descLower = description.toLocaleLowerCase("tr-TR");
+                const matchingCancel = cancelledCharges.find(
+                    (c) =>
+                        !c.used &&
+                        c.date === date &&
+                        c.amount === absoluteAmount &&
+                        descLower.includes(c.needle)
+                );
+                if (matchingCancel) {
+                    matchingCancel.used = true;
+                    continue;
+                }
+            }
 
             detectedPeriods.add(
                 getPeriodFromDate(date)
@@ -609,9 +677,7 @@ async function parseSpreadsheet(
                     allExpenses.length,
                 date,
                 description,
-                amount: Number(
-                    absoluteAmount.toFixed(2)
-                ),
+                amount: absoluteAmount,
             });
         }
     }

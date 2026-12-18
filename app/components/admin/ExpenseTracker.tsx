@@ -10,30 +10,30 @@ import React, {
 import { getAuthHeaders } from "@/lib/auth-headers";
 
 import {
-    FaWallet,
-    FaCloudUploadAlt,
-    FaTrash,
-    FaSync,
-    FaSearch,
-    FaCheck,
-    FaTimes,
-    FaFileInvoiceDollar,
-    FaChartPie,
-    FaExchangeAlt,
-    FaSpinner,
-    FaEdit,
-    FaSave,
-    FaInfoCircle,
-    FaFilter,
-    FaSortAmountDown,
-    FaSortAmountUp,
-    FaSortAlphaDown,
-    FaSortAlphaUp,
-    FaCalendarAlt,
-    FaArrowDown,
-    FaArrowUp,
-    FaShieldAlt,
-} from "react-icons/fa";
+    Wallet as FaWallet,
+    CloudUpload as FaCloudUploadAlt,
+    Trash2 as FaTrash,
+    RefreshCw as FaSync,
+    Search as FaSearch,
+    Check as FaCheck,
+    X as FaTimes,
+    Receipt as FaFileInvoiceDollar,
+    PieChart as FaChartPie,
+    ArrowLeftRight as FaExchangeAlt,
+    Loader2 as FaSpinner,
+    Pencil as FaEdit,
+    Save as FaSave,
+    Info as FaInfoCircle,
+    Filter as FaFilter,
+    ArrowDownWideNarrow as FaSortAmountDown,
+    ArrowUpWideNarrow as FaSortAmountUp,
+    ArrowDownAZ as FaSortAlphaDown,
+    ArrowUpAZ as FaSortAlphaUp,
+    Calendar as FaCalendarAlt,
+    ArrowDown as FaArrowDown,
+    ArrowUp as FaArrowUp,
+    ShieldCheck as FaShieldAlt,
+} from "lucide-react";
 
 import {
     EXPENSE_CATEGORIES as CATEGORIES,
@@ -47,81 +47,20 @@ import {
 } from "@/lib/pii-redactor";
 import ImageRedactionModal from "./ImageRedactionModal";
 
-// ─── Types ───────────────────────────────────────────────────────────────────
-
-interface Expense {
-    id: string;
-    date: string;
-    description: string;
-    amount: number;
-    currency: string;
-    category: string;
-    installment: string | null;
-    created_at: string;
-}
-
-interface CpiIndex {
-    period: string;
-    index_value: number;
-}
-
-interface ExtractedExpense {
-    date: string;
-    description: string;
-    amount: number;
-    category: string;
-    installment: string | null;
-}
-
-interface ExtractResult {
-    period: string;
-    expenses: ExtractedExpense[];
-}
-
-interface PreviewRow extends ExtractedExpense {
-    _tempId: string;
-    _excluded: boolean;
-    _editing: boolean;
-}
-
-interface ExpenseTrackerProps {
-    authToken: string;
-}
-
-type SortField = "date" | "amount" | "description";
-
-type SortDirection = "asc" | "desc";
-
-// ─── Constants ───────────────────────────────────────────────────────────────
-// CATEGORIES, CATEGORY_COLORS ve CATEGORY_ICONS → @/lib/expense-categories
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-function formatCurrency(amount: number): string {
-    return new Intl.NumberFormat("tr-TR", {
-        style: "currency",
-        currency: "TRY",
-        minimumFractionDigits: 2,
-    }).format(amount);
-}
-
-function formatDate(dateStr: string): string {
-    const d = new Date(dateStr + "T00:00:00");
-
-    return d.toLocaleDateString("tr-TR", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-    });
-}
-
-function getPeriodFromDate(dateStr: string): string {
-    return dateStr.substring(0, 7);
-}
-
-function generateTempId(): string {
-    return Math.random().toString(36).substring(2, 11);
-}
+import {
+    type Expense,
+    type CpiIndex,
+    type ExtractedExpense,
+    type ExtractResult,
+    type PreviewRow,
+    type ExpenseTrackerProps,
+    type SortField,
+    type SortDirection,
+    formatCurrency,
+    formatDate,
+    getPeriodFromDate,
+    generateTempId,
+} from "./expenses/shared";
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
@@ -726,9 +665,9 @@ export default function ExpenseTracker({
         }
 
         return sortDirection === "asc" ? (
-            <FaArrowUp className="text-[9px]" />
+            <FaArrowUp size="1em" className="text-[9px]" />
         ) : (
-            <FaArrowDown className="text-[9px]" />
+            <FaArrowDown size="1em" className="text-[9px]" />
         );
     };
 
@@ -906,7 +845,7 @@ export default function ExpenseTracker({
     if (isLoading) {
         return (
             <div className="flex items-center justify-center py-32">
-                <FaSpinner className="animate-spin text-3xl text-md-primary" />
+                <FaSpinner size="1em" className="animate-spin text-3xl text-md-primary" />
             </div>
         );
     }
@@ -922,12 +861,12 @@ export default function ExpenseTracker({
 
                 {/* Total */}
 
-                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 dark:border-zinc-800/50 p-5 shadow-sm">
+                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-5 shadow-sm">
 
                     <div className="flex items-center gap-3 mb-3">
 
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-none">
-                            <FaWallet className="text-sm" />
+                            <FaWallet size="1em" className="text-sm" />
                         </div>
 
                         <span className="text-sm font-medium text-md-on-surface-variant">
@@ -951,12 +890,12 @@ export default function ExpenseTracker({
 
                 {/* Filtered total */}
 
-                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 dark:border-zinc-800/50 p-5 shadow-sm">
+                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-5 shadow-sm">
 
                     <div className="flex items-center gap-3 mb-3">
 
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
-                            <FaExchangeAlt className="text-sm" />
+                            <FaExchangeAlt size="1em" className="text-sm" />
                         </div>
 
                         <span className="text-sm font-medium text-md-on-surface-variant">
@@ -983,12 +922,12 @@ export default function ExpenseTracker({
 
                 {/* Top category */}
 
-                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 dark:border-zinc-800/50 p-5 shadow-sm">
+                <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-5 shadow-sm">
 
                     <div className="flex items-center gap-3 mb-3">
 
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-                            <FaChartPie className="text-sm" />
+                            <FaChartPie size="1em" className="text-sm" />
                         </div>
 
                         <span className="text-sm font-medium text-md-on-surface-variant">
@@ -1015,11 +954,11 @@ export default function ExpenseTracker({
 
             {/* ───────────────── Upload Area ───────────────── */}
 
-            <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 dark:border-zinc-800/50 p-6 shadow-sm">
+            <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-6 shadow-sm">
 
                 <div className="flex items-center gap-3 mb-4">
 
-                    <FaFileInvoiceDollar className="text-md-primary text-lg" />
+                    <FaFileInvoiceDollar size="1em" className="text-md-primary text-lg" />
 
                     <h2 className="text-lg font-bold text-md-on-surface">
                         Ekstre Yükle & Ayrıştır
@@ -1028,7 +967,7 @@ export default function ExpenseTracker({
 
                 <div className="mb-4 p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 space-y-2.5">
                     <div className="flex items-start gap-2.5">
-                        <FaShieldAlt className="text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
+                        <FaShieldAlt size="1em" className="text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
                         <p className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
                             <strong>Otomatik Kişisel Bilgi Sansürleme Aktif:</strong>{" "}
                             Excel ve PDF ekstrelerindeki IBAN, kart numarası, T.C. kimlik no, hesap/müşteri/abone no, e-posta, telefon, adres ve ad-soyad bilgileri AI&apos;ya gönderilmeden önce otomatik olarak sansürlenir. Görsellerde ise göndermeden önce karartma aracı açılır ve EXIF bilgileri silinir.
@@ -1050,7 +989,7 @@ export default function ExpenseTracker({
                                 handleCustomRedactTermsChange(e.target.value)
                             }
                             placeholder="Örn: Ad Soyad, Mahalle Adı..."
-                            className="w-full px-3 py-1.5 text-xs rounded-lg bg-white/90 dark:bg-zinc-900/80 border border-emerald-200 dark:border-emerald-800/50 text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                            className="w-full px-3 py-1.5 text-xs rounded-lg bg-white/90 bg-md-surface-container border border-emerald-200 dark:border-emerald-800/50 text-md-on-surface placeholder:text-md-on-surface-variant focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
                         />
                     </div>
                 </div>
@@ -1063,8 +1002,8 @@ export default function ExpenseTracker({
                         fileInputRef.current?.click()
                     }
                     className={`relative cursor-pointer border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-300 ${isDragging
-                        ? "border-md-primary bg-violet-50 dark:bg-violet-900/10 scale-[1.01]"
-                        : "border-md-outline-variant/50 hover:border-violet-400 hover:bg-violet-50/50 dark:hover:bg-violet-900/5"
+                        ? "border-md-primary bg-md-primary-container/40 scale-[1.01]"
+                        : "border-md-outline-variant/50 hover:border-md-primary hover:bg-md-primary-container/50/50 dark:hover:bg-md-primary-container/30"
                         }`}
                 >
                     <input
@@ -1079,7 +1018,7 @@ export default function ExpenseTracker({
                         <div className="flex flex-col items-center gap-3 py-4">
 
                             <div className="w-12 h-12 rounded-2xl bg-md-primary-container flex items-center justify-center">
-                                <FaSpinner className="animate-spin text-xl text-md-primary" />
+                                <FaSpinner size="1em" className="animate-spin text-xl text-md-primary" />
                             </div>
 
                             <div>
@@ -1097,7 +1036,7 @@ export default function ExpenseTracker({
                         <div className="flex flex-col items-center gap-3 py-4">
 
                             <div className="w-12 h-12 rounded-2xl bg-md-surface-container-high flex items-center justify-center">
-                                <FaCloudUploadAlt className="text-xl text-md-on-surface-variant" />
+                                <FaCloudUploadAlt size="1em" className="text-xl text-md-on-surface-variant" />
                             </div>
 
                             <div>
@@ -1118,14 +1057,14 @@ export default function ExpenseTracker({
 
                 {redactionNotice && (
                     <div className="mt-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
-                        <FaShieldAlt className="flex-shrink-0 text-emerald-500" />
+                        <FaShieldAlt size="1em" className="flex-shrink-0 text-emerald-500" />
                         <span>{redactionNotice}</span>
                     </div>
                 )}
 
                 {extractError && (
                     <div className="mt-4 p-3 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-200/50 dark:border-red-800/30 text-sm text-red-600 dark:text-red-400 flex items-center gap-2">
-                        <FaTimes className="flex-shrink-0" />
+                        <FaTimes size="1em" className="flex-shrink-0" />
                         {extractError}
                     </div>
                 )}
@@ -1180,12 +1119,12 @@ export default function ExpenseTracker({
                                         ).length ===
                                         0
                                     }
-                                    className="flex items-center gap-2 px-4 py-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-none"
+                                    className="flex items-center gap-2 px-4 py-2 bg-md-primary hover:opacity-90 disabled:opacity-50 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-none"
                                 >
                                     {isSaving ? (
-                                        <FaSpinner className="animate-spin" />
+                                        <FaSpinner size="1em" className="animate-spin" />
                                     ) : (
-                                        <FaSave />
+                                        <FaSave size="1em" />
                                     )}
 
                                     Veritabanına Kaydet
@@ -1222,12 +1161,12 @@ export default function ExpenseTracker({
                                                     previewRows.every((row) => !row._excluded)
                                                         ? "border-md-primary bg-md-primary text-md-on-primary"
                                                         : previewRows.some((row) => !row._excluded)
-                                                        ? "border-violet-400 bg-violet-200 dark:bg-violet-900/40 text-md-primary"
-                                                        : "border-gray-300 dark:border-zinc-600"
+                                                        ? "border-md-primary bg-md-primary-container bg-md-primary-container/60 text-md-primary"
+                                                        : "border-md-outline-variant"
                                                 }`}
                                             >
                                                 {previewRows.every((row) => !row._excluded) ? (
-                                                    <FaCheck className="text-[10px]" />
+                                                    <FaCheck size="1em" className="text-[10px]" />
                                                 ) : previewRows.some((row) => !row._excluded) ? (
                                                     <span className="w-2 h-0.5 bg-md-primary block rounded" />
                                                 ) : null}
@@ -1279,12 +1218,12 @@ export default function ExpenseTracker({
                                                             )
                                                         }
                                                         className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${row._excluded
-                                                            ? "border-gray-300 dark:border-zinc-600"
+                                                            ? "border-md-outline-variant"
                                                             : "border-md-primary bg-md-primary text-md-on-primary"
                                                             }`}
                                                     >
                                                         {!row._excluded && (
-                                                            <FaCheck className="text-[10px]" />
+                                                            <FaCheck size="1em" className="text-[10px]" />
                                                         )}
                                                     </button>
                                                 </td>
@@ -1481,9 +1420,9 @@ export default function ExpenseTracker({
                                                             }
                                                         >
                                                             {row._editing ? (
-                                                                <FaCheck className="text-xs" />
+                                                                <FaCheck size="1em" className="text-xs" />
                                                             ) : (
-                                                                <FaEdit className="text-xs" />
+                                                                <FaEdit size="1em" className="text-xs" />
                                                             )}
                                                         </button>
 
@@ -1496,7 +1435,7 @@ export default function ExpenseTracker({
                                                             className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 text-md-on-surface-variant hover:text-red-500 transition-colors"
                                                             title="Kaldır"
                                                         >
-                                                            <FaTrash className="text-xs" />
+                                                            <FaTrash size="1em" className="text-xs" />
                                                         </button>
 
                                                     </div>
@@ -1514,7 +1453,7 @@ export default function ExpenseTracker({
 
             {/* ───────────────── Expenses ───────────────── */}
 
-            <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 dark:border-zinc-800/50 p-6 shadow-sm">
+            <div className="bg-md-surface-container backdrop-blur-xl rounded-2xl border border-white/20 border-md-outline-variant/30 p-6 shadow-sm">
 
                 {/* Header */}
 
@@ -1522,7 +1461,7 @@ export default function ExpenseTracker({
 
                     <div className="flex items-center gap-3">
 
-                        <FaWallet className="text-md-primary text-lg" />
+                        <FaWallet size="1em" className="text-md-primary text-lg" />
 
                         <div>
                             <h2 className="text-lg font-bold text-md-on-surface">
@@ -1543,7 +1482,7 @@ export default function ExpenseTracker({
                             className="p-2 rounded-lg hover:bg-md-surface-container-high text-md-on-surface-variant transition-colors"
                             title="Yenile"
                         >
-                            <FaSync
+                            <FaSync size="1em"
                                 className={`text-sm ${isRefreshing
                                     ? "animate-spin"
                                     : ""
@@ -1560,7 +1499,7 @@ export default function ExpenseTracker({
 
                         <div className="relative flex-1 min-w-[220px] xl:w-60">
 
-                            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
+                            <FaSearch size="1em" className="absolute left-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
 
                             <input
                                 type="text"
@@ -1579,7 +1518,7 @@ export default function ExpenseTracker({
 
                         <div className="relative">
 
-                            <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs pointer-events-none" />
+                            <FaFilter size="1em" className="absolute left-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs pointer-events-none" />
 
                             <select
                                 value={
@@ -1620,7 +1559,7 @@ export default function ExpenseTracker({
 
                         <div className="relative">
 
-                            <FaSortAmountDown className="absolute left-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs pointer-events-none" />
+                            <FaSortAmountDown size="1em" className="absolute left-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs pointer-events-none" />
 
                             <select
                                 value={`${sortField}-${sortDirection}`}
@@ -1683,7 +1622,7 @@ export default function ExpenseTracker({
                                 }`}
                             title="TÜFE düzeltmeli reel değeri göster"
                         >
-                            <FaExchangeAlt className="text-xs" />
+                            <FaExchangeAlt size="1em" className="text-xs" />
 
                             {showRealValues
                                 ? "Reel Değer"
@@ -1698,8 +1637,8 @@ export default function ExpenseTracker({
 
                     {(searchQuery ||
                         categoryFilter !== "all") && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-50 dark:bg-violet-900/10 text-md-primary text-xs font-medium">
-                                <FaSearch className="text-[9px]" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-md-primary-container/40 text-md-primary text-xs font-medium">
+                                <FaSearch size="1em" className="text-[9px]" />
 
                                 Filtre aktif
                             </span>
@@ -1709,19 +1648,19 @@ export default function ExpenseTracker({
 
                         {sortField === "amount" ? (
                             sortDirection === "desc" ? (
-                                <FaSortAmountDown />
+                                <FaSortAmountDown size="1em" />
                             ) : (
-                                <FaSortAmountUp />
+                                <FaSortAmountUp size="1em" />
                             )
                         ) : sortField ===
                             "description" ? (
                             sortDirection === "desc" ? (
-                                <FaSortAlphaUp />
+                                <FaSortAlphaUp size="1em" />
                             ) : (
-                                <FaSortAlphaDown />
+                                <FaSortAlphaDown size="1em" />
                             )
                         ) : (
-                            <FaCalendarAlt />
+                            <FaCalendarAlt size="1em" />
                         )}
 
                         {sortField === "amount"
@@ -1760,7 +1699,7 @@ export default function ExpenseTracker({
                     !stats.realAvailable && (
                         <div className="mb-4 p-3 rounded-xl bg-blue-50 dark:bg-blue-900/10 border border-blue-200/50 dark:border-blue-800/30 text-xs text-blue-600 dark:text-blue-400 flex items-center gap-2">
 
-                            <FaInfoCircle className="flex-shrink-0" />
+                            <FaInfoCircle size="1em" className="flex-shrink-0" />
 
                             TÜFE verisi bulunamadı.{" "}
                             <code className="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30">
@@ -1779,7 +1718,7 @@ export default function ExpenseTracker({
 
                         <div className="w-16 h-16 rounded-2xl bg-md-surface-container-high flex items-center justify-center mx-auto mb-4">
 
-                            <FaWallet className="text-2xl text-gray-300 dark:text-zinc-600" />
+                            <FaWallet size="1em" className="text-2xl text-md-on-surface-variant dark:text-md-on-surface-variant" />
                         </div>
 
                         <p className="text-sm text-md-on-surface-variant">
@@ -2011,9 +1950,9 @@ export default function ExpenseTracker({
                                                                 title="Kaydet"
                                                             >
                                                                 {isUpdatingExpense ? (
-                                                                    <FaSpinner className="animate-spin text-xs" />
+                                                                    <FaSpinner size="1em" className="animate-spin text-xs" />
                                                                 ) : (
-                                                                    <FaCheck className="text-xs" />
+                                                                    <FaCheck size="1em" className="text-xs" />
                                                                 )}
                                                             </button>
 
@@ -2026,10 +1965,10 @@ export default function ExpenseTracker({
                                                                 disabled={
                                                                     isUpdatingExpense
                                                                 }
-                                                                className="p-1.5 rounded-lg hover:bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-300 disabled:opacity-50 transition-colors"
+                                                                className="p-1.5 rounded-lg hover:bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface disabled:opacity-50 transition-colors"
                                                                 title="İptal"
                                                             >
-                                                                <FaTimes className="text-xs" />
+                                                                <FaTimes size="1em" className="text-xs" />
                                                             </button>
                                                         </div>
                                                     ) : (
@@ -2046,10 +1985,10 @@ export default function ExpenseTracker({
                                                                     editingExpenseId !==
                                                                     null
                                                                 }
-                                                                className="p-1.5 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-900/10 text-md-on-surface-variant hover:text-md-primary disabled:opacity-40 transition-colors"
+                                                                className="p-1.5 rounded-lg hover:bg-md-primary-container/50 dark:hover:bg-md-primary-container/40 text-md-on-surface-variant hover:text-md-primary disabled:opacity-40 transition-colors"
                                                                 title="Düzenle"
                                                             >
-                                                                <FaEdit className="text-xs" />
+                                                                <FaEdit size="1em" className="text-xs" />
                                                             </button>
 
                                                             {/* Delete */}
@@ -2071,9 +2010,9 @@ export default function ExpenseTracker({
                                                             >
                                                                 {deletingId ===
                                                                     expense.id ? (
-                                                                    <FaSpinner className="animate-spin text-xs" />
+                                                                    <FaSpinner size="1em" className="animate-spin text-xs" />
                                                                 ) : (
-                                                                    <FaTrash className="text-xs" />
+                                                                    <FaTrash size="1em" className="text-xs" />
                                                                 )}
                                                             </button>
                                                         </div>

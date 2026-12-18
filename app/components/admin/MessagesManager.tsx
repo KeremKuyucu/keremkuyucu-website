@@ -3,23 +3,23 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 import { getAuthHeaders } from "@/lib/auth-headers";
 import { buildCsvContent } from "@/lib/csv";
 import {
-    FaEnvelope,
-    FaClock,
-    FaUser,
-    FaTrash,
-    FaSearch,
-    FaSync,
-    FaCopy,
-    FaCheck,
-    FaReply,
-    FaTimes,
-    FaFileCsv,
-    FaFileCode,
-    FaCalendarAlt,
-    FaChevronLeft,
-    FaLaptop,
-    FaInbox
-} from "react-icons/fa";
+    Mail as FaEnvelope,
+    Clock as FaClock,
+    User as FaUser,
+    Trash2 as FaTrash,
+    Search as FaSearch,
+    RefreshCw as FaSync,
+    Copy as FaCopy,
+    Check as FaCheck,
+    Reply as FaReply,
+    X as FaTimes,
+    FileSpreadsheet as FaFileCsv,
+    FileCode2 as FaFileCode,
+    Calendar as FaCalendarAlt,
+    ChevronLeft as FaChevronLeft,
+    Laptop as FaLaptop,
+    Inbox as FaInbox,
+} from "lucide-react";
 
 interface ContactMessage {
     id: string;
@@ -255,7 +255,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
             <div className="bg-md-surface-container backdrop-blur-2xl p-5 md:p-6 rounded-3xl border border-white/20 dark:border-white/10 shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 w-full min-w-0">
                 <div className="flex items-center gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-violet-600 text-white flex items-center justify-center text-xl shadow-lg shadow-none shrink-0">
-                        <FaEnvelope />
+                        <FaEnvelope size="1em" />
                     </div>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -281,9 +281,9 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                     <button
                         onClick={() => fetchMessages()}
                         disabled={isLoading || isRefreshing}
-                        className="px-4 py-2 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-100 text-white dark:text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                        className="px-4 py-2 bg-md-surface-container-highest hover:bg-black dark:bg-white dark:hover:bg-md-surface-container-high text-white dark:text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-50 flex items-center gap-2"
                     >
-                        <FaSync className={isRefreshing ? "animate-spin" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin" : ""} />
                         <span>{isRefreshing ? "Yenileniyor..." : "Yenile"}</span>
                     </button>
 
@@ -295,16 +295,16 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                             className="px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
                             title="CSV olarak indir"
                         >
-                            <FaFileCsv className="text-sm" />
+                            <FaFileCsv size="1em" className="text-sm" />
                             <span className="hidden sm:inline">CSV</span>
                         </button>
                         <button
                             onClick={exportJSON}
                             disabled={filteredMessages.length === 0}
-                            className="px-3 py-2 bg-md-primary-container/40 hover:bg-violet-100 dark:hover:bg-violet-900/40 text-md-on-primary-container border border-md-primary/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
+                            className="px-3 py-2 bg-md-primary-container/40 hover:bg-md-primary-container dark:hover:bg-md-primary-container text-md-on-primary-container border border-md-primary/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
                             title="JSON olarak indir"
                         >
-                            <FaFileCode className="text-sm" />
+                            <FaFileCode size="1em" className="text-sm" />
                             <span className="hidden sm:inline">JSON</span>
                         </button>
                     </div>
@@ -324,7 +324,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                 <div className={`md:col-span-5 lg:col-span-4 flex flex-col gap-3.5 ${selectedMessage ? "hidden md:flex" : "flex"}`}>
                     {/* Search Input Card */}
                     <div className="bg-md-surface-container backdrop-blur-xl p-3.5 rounded-2xl border border-white/20 dark:border-white/10 shadow-sm relative">
-                        <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
+                        <FaSearch size="1em" className="absolute left-6 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
                         <input
                             type="text"
                             placeholder="İsim, e-posta, konu veya içerik ara..."
@@ -335,9 +335,9 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery("")}
-                                className="absolute right-6 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 text-xs"
+                                className="absolute right-6 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface text-xs"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         )}
                     </div>
@@ -352,7 +352,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                             </div>
                         ) : filteredMessages.length === 0 ? (
                             <div className="py-16 px-4 text-center flex flex-col items-center justify-center gap-2 text-md-on-surface-variant">
-                                <FaInbox className="text-3xl text-gray-300 dark:text-zinc-700" />
+                                <FaInbox size="1em" className="text-3xl text-md-on-surface-variant dark:text-md-on-surface" />
                                 <p className="text-xs font-medium">
                                     {searchQuery ? "Aramanıza uygun mesaj bulunamadı." : "Henüz gelen mesaj bulunmuyor."}
                                 </p>
@@ -369,12 +369,12 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                         className={`p-3.5 rounded-2xl cursor-pointer border transition-all relative group flex flex-col gap-1.5 ${
                                             isSelected
                                                 ? "bg-md-primary/10 border-md-primary/60 shadow-md ring-1 ring-md-primary/30"
-                                                : "bg-white/50 dark:bg-zinc-800/40 border-transparent hover:bg-white/80 dark:hover:bg-zinc-800/80 hover:border-gray-200 dark:hover:border-zinc-700"
+                                                : "bg-white/50 bg-md-surface-container-low border-transparent hover:bg-white/80 dark:hover:bg-md-surface-container-highest hover:border-md-outline-variant/40 dark:hover:border-zinc-700"
                                         }`}
                                     >
                                         <div className="flex items-center justify-between gap-2">
                                             <div className="flex items-center gap-2 min-w-0">
-                                                <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet-600 to-fuchsia-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0 shadow-sm">
+                                                <div className="w-7 h-7 rounded-lg bg-gradient-to-tr bg-md-primary text-white font-bold text-[10px] flex items-center justify-center shrink-0 shadow-sm">
                                                     {getInitials(msg.name)}
                                                 </div>
                                                 <span className="font-bold text-xs text-md-on-surface truncate" title={msg.name}>
@@ -420,14 +420,14 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                     {selectedMessage ? (
                         <div className="bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-xl overflow-hidden flex flex-col h-full min-h-[550px]">
                             {/* Detail Header */}
-                            <div className="p-5 md:p-6 border-b border-gray-100 dark:border-white/5 flex flex-col gap-4 bg-md-surface-container-low">
+                            <div className="p-5 md:p-6 border-b border-md-outline-variant/30 dark:border-white/5 flex flex-col gap-4 bg-md-surface-container-low">
                                 {/* Mobile Back Button & Actions */}
                                 <div className="flex items-center justify-between">
                                     <button
                                         onClick={() => setSelectedMessage(null)}
                                         className="md:hidden px-3 py-1.5 rounded-xl bg-md-surface-container-high text-xs font-bold flex items-center gap-1.5"
                                     >
-                                        <FaChevronLeft className="text-xs" /> Mesajlara Dön
+                                        <FaChevronLeft size="1em" className="text-xs" /> Mesajlara Dön
                                     </button>
 
                                     <div className="flex items-center gap-2 ml-auto">
@@ -435,7 +435,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                             href={`mailto:${selectedMessage.email}?subject=Re: ${encodeURIComponent(selectedMessage.subject)}`}
                                             className="px-3.5 py-1.5 bg-md-primary hover:opacity-90 text-md-on-primary rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
                                         >
-                                            <FaReply className="text-xs" /> Yanıtla
+                                            <FaReply size="1em" className="text-xs" /> Yanıtla
                                         </a>
 
                                         <button
@@ -445,7 +445,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                             title="Mesajı Sil"
                                         >
                                             {deletingId === selectedMessage.id ? (
-                                                <FaSync className="animate-spin text-xs text-rose-500" />
+                                                <FaSync size="1em" className="animate-spin text-xs text-rose-500" />
                                             ) : (
                                                 <FaTrash size={13} />
                                             )}
@@ -461,12 +461,12 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
 
                                     <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-violet-600 to-fuchsia-600 text-white font-bold text-sm flex items-center justify-center shadow-md">
+                                            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr bg-md-primary text-white font-bold text-sm flex items-center justify-center shadow-md">
                                                 {getInitials(selectedMessage.name)}
                                             </div>
                                             <div>
                                                 <div className="font-bold text-md-on-surface flex items-center gap-1.5">
-                                                    <FaUser className="text-md-on-surface-variant text-[10px]" />
+                                                    <FaUser size="1em" className="text-md-on-surface-variant text-[10px]" />
                                                     {selectedMessage.name}
                                                 </div>
                                                 <div className="flex items-center gap-1.5 text-md-on-surface-variant mt-0.5 font-mono text-[11px]">
@@ -481,7 +481,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                                         className="p-1 rounded hover:bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface-variant transition"
                                                         title="E-posta Kopyala"
                                                     >
-                                                        {copiedField === "msg-email" ? <FaCheck className="text-emerald-500 text-[10px]" /> : <FaCopy className="text-[10px]" />}
+                                                        {copiedField === "msg-email" ? <FaCheck size="1em" className="text-emerald-500 text-[10px]" /> : <FaCopy size="1em" className="text-[10px]" />}
                                                     </button>
                                                 </div>
                                             </div>
@@ -489,7 +489,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
 
                                         <div className="flex flex-col sm:items-end text-md-on-surface-variant text-[11px]">
                                             <span className="flex items-center gap-1.5 font-medium">
-                                                <FaClock className="text-[10px]" />
+                                                <FaClock size="1em" className="text-[10px]" />
                                                 {formatTimeInfo(selectedMessage.timestamp).formatted}
                                             </span>
                                             <span className="text-[10px] text-md-on-surface-variant">
@@ -508,18 +508,18 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                         onClick={() => handleCopy(selectedMessage.message, "msg-body")}
                                         className="text-xs text-md-primary font-bold hover:underline flex items-center gap-1.5"
                                     >
-                                        {copiedField === "msg-body" ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
+                                        {copiedField === "msg-body" ? <FaCheck size="1em" className="text-emerald-500" /> : <FaCopy size="1em" />}
                                         <span>{copiedField === "msg-body" ? "Kopyalandı" : "Metni Kopyala"}</span>
                                     </button>
                                 </div>
 
-                                <div className="p-6 rounded-2xl bg-md-surface-container-low border border-gray-100 dark:border-white/5 text-md-on-surface text-sm leading-relaxed whitespace-pre-wrap font-sans selection:bg-md-primary-container">
+                                <div className="p-6 rounded-2xl bg-md-surface-container-low border border-md-outline-variant/30 dark:border-white/5 text-md-on-surface text-sm leading-relaxed whitespace-pre-wrap font-sans selection:bg-md-primary-container">
                                     {selectedMessage.message}
                                 </div>
                             </div>
 
                             {/* Detail Footer Info */}
-                            <div className="p-4 md:p-5 border-t border-gray-100 dark:border-white/5 bg-md-surface-container-low flex flex-wrap items-center justify-between gap-2 text-[11px] text-md-on-surface-variant">
+                            <div className="p-4 md:p-5 border-t border-md-outline-variant/30 dark:border-white/5 bg-md-surface-container-low flex flex-wrap items-center justify-between gap-2 text-[11px] text-md-on-surface-variant">
                                 <span className="font-mono truncate">ID: {selectedMessage.id}</span>
                                 <div className="flex items-center gap-3">
                                     {selectedMessage.ip_address && (
@@ -529,15 +529,15 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                     )}
                                     {selectedMessage.user_agent && (
                                         <span className="flex items-center gap-1 truncate max-w-xs" title={selectedMessage.user_agent}>
-                                            <FaLaptop className="text-[10px]" /> {selectedMessage.user_agent}
+                                            <FaLaptop size="1em" className="text-[10px]" /> {selectedMessage.user_agent}
                                         </span>
                                     )}
                                 </div>
                             </div>
                         </div>
                     ) : (
-                        <div className="h-full min-h-[500px] flex flex-col items-center justify-center p-12 text-md-on-surface-variant bg-white/40 dark:bg-zinc-900/40 rounded-3xl border border-dashed border-md-outline-variant/40">
-                            <FaEnvelope className="text-4xl text-gray-300 dark:text-zinc-700 mb-3" />
+                        <div className="h-full min-h-[500px] flex flex-col items-center justify-center p-12 text-md-on-surface-variant bg-white/40 bg-md-surface-container-low rounded-3xl border border-dashed border-md-outline-variant/40">
+                            <FaEnvelope size="1em" className="text-4xl text-md-on-surface-variant dark:text-md-on-surface mb-3" />
                             <p className="font-semibold text-sm">Görüntülemek için soldan bir mesaj seçin.</p>
                             <p className="text-xs text-md-on-surface-variant mt-1">Mesaj detayları, yanıt seçenekleri ve iletişim bilgileri burada görünecektir.</p>
                         </div>

@@ -3,30 +3,30 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
-    FaCreditCard,
-    FaPlus,
-    FaTrash,
-    FaEdit,
-    FaSync,
-    FaSearch,
-    FaExternalLinkAlt,
-    FaCheck,
-    FaTimes,
-    FaExclamationCircle,
-    FaCalendarAlt,
-    FaGlobe,
-    FaServer,
-    FaCode,
-    FaRobot,
-    FaCloud,
-    FaMusic,
-    FaEllipsisH,
-    FaForward,
-    FaLayerGroup,
-    FaMoneyBillWave,
-    FaCalendarCheck,
-    FaClock
-} from "react-icons/fa";
+    CreditCard as FaCreditCard,
+    Plus as FaPlus,
+    Trash2 as FaTrash,
+    Pencil as FaEdit,
+    RefreshCw as FaSync,
+    Search as FaSearch,
+    ExternalLink as FaExternalLinkAlt,
+    Check as FaCheck,
+    X as FaTimes,
+    AlertCircle as FaExclamationCircle,
+    Calendar as FaCalendarAlt,
+    Globe as FaGlobe,
+    Server as FaServer,
+    Code2 as FaCode,
+    Bot as FaRobot,
+    Cloud as FaCloud,
+    Music as FaMusic,
+    MoreHorizontal as FaEllipsisH,
+    FastForward as FaForward,
+    Layers as FaLayerGroup,
+    Banknote as FaMoneyBillWave,
+    CalendarCheck as FaCalendarCheck,
+    Clock as FaClock,
+} from "lucide-react";
 
 export interface Subscription {
     id: string;
@@ -51,9 +51,9 @@ interface SubscriptionManagerProps {
 
 const CATEGORIES: Record<string, { label: string; icon: React.ElementType; color: string; bg: string }> = {
     hosting: { label: "Sunucu & Hosting", icon: FaServer, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/40" },
-    domain: { label: "Alan Adı (Domain)", icon: FaGlobe, color: "text-purple-500", bg: "bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-900/40" },
+    domain: { label: "Alan Adı (Domain)", icon: FaGlobe, color: "text-md-tertiary", bg: "bg-md-tertiary-container/60 border-md-outline-variant/40" },
     dev_tools: { label: "Yazılım & Araçlar", icon: FaCode, color: "text-emerald-500", bg: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40" },
-    ai: { label: "Yapay Zeka (AI)", icon: FaRobot, color: "text-md-tertiary", bg: "bg-fuchsia-50 dark:bg-fuchsia-950/40 border-fuchsia-200 dark:border-fuchsia-900/40" },
+    ai: { label: "Yapay Zeka (AI)", icon: FaRobot, color: "text-md-tertiary", bg: "bg-md-tertiary-container/60 border-md-outline-variant/40" },
     service: { label: "SaaS & Hizmet", icon: FaCloud, color: "text-cyan-500", bg: "bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-900/40" },
     entertainment: { label: "Medya & Eğlence", icon: FaMusic, color: "text-rose-500", bg: "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/40" },
     other: { label: "Diğer", icon: FaLayerGroup, color: "text-md-on-surface-variant", bg: "bg-md-surface-container-high border-md-outline-variant/50" }
@@ -348,8 +348,8 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
             {/* Top Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-600/10 dark:bg-indigo-400/10 text-md-primary flex items-center justify-center text-lg">
-                        <FaCreditCard />
+                    <div className="w-10 h-10 rounded-xl bg-md-primary-container/60 bg-md-primary-container/60 text-md-primary flex items-center justify-center text-lg">
+                        <FaCreditCard size="1em" />
                     </div>
                     <div>
                         <h2 className="text-xl font-bold text-md-on-surface">Abonelik & Domain Takibi</h2>
@@ -366,13 +366,13 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                         title="Yenile"
                         className="p-3 bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface rounded-xl text-sm font-semibold transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
                     >
-                        <FaSync className={isRefreshing ? "animate-spin" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin" : ""} />
                     </button>
                     <button
                         onClick={handleOpenCreateModal}
                         className="flex items-center gap-2 px-5 py-3 bg-md-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
                     >
-                        <FaPlus /> Yeni Abonelik Ekle
+                        <FaPlus size="1em" /> Yeni Abonelik Ekle
                     </button>
                 </div>
             </div>
@@ -380,7 +380,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
             {/* Table Missing Alert */}
             {tableMissing && (
                 <div className="p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl text-amber-900 dark:text-amber-200 flex items-start gap-4">
-                    <FaExclamationCircle className="text-2xl flex-shrink-0 text-amber-600 mt-1" />
+                    <FaExclamationCircle size="1em" className="text-2xl flex-shrink-0 text-amber-600 mt-1" />
                     <div className="space-y-1 text-sm">
                         <h4 className="font-bold text-base">Veritabanı Tablosu Henüz Oluşturulmamış</h4>
                         <p className="text-amber-800 dark:text-amber-300/90">
@@ -403,7 +403,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Aylık Sabit Maliyet</span>
-                        <FaMoneyBillWave className="text-emerald-500 text-sm" />
+                        <FaMoneyBillWave size="1em" className="text-emerald-500 text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.monthlyTRY > 0 && `${metrics.monthlyTRY.toLocaleString("tr-TR")} ₺`}
@@ -419,7 +419,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">7 Gün İçinde</span>
-                        <FaClock className="text-amber-500 text-sm" />
+                        <FaClock size="1em" className="text-amber-500 text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.upcoming7Days}
@@ -432,7 +432,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">30 Gün İçinde</span>
-                        <FaCalendarCheck className="text-md-primary text-sm" />
+                        <FaCalendarCheck size="1em" className="text-md-primary text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.upcoming30Days} servis
@@ -445,7 +445,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Aktif Servisler</span>
-                        <FaLayerGroup className="text-blue-500 text-sm" />
+                        <FaLayerGroup size="1em" className="text-blue-500 text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {metrics.activeCount} <span className="text-sm font-normal text-md-on-surface-variant">/ {subscriptions.length}</span>
@@ -459,20 +459,20 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
             {/* Search and Filters */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-md-surface-container p-3 rounded-2xl border border-md-outline-variant/40">
                 <div className="relative flex-1">
-                    <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
+                    <FaSearch size="1em" className="absolute left-4 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
                     <input
                         type="text"
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
                         placeholder="Abonelik adı, kart veya notlarda ara..."
-                        className="w-full pl-11 pr-4 py-2.5 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                        className="w-full pl-11 pr-4 py-2.5 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                     />
                     {searchQuery && (
                         <button
                             onClick={() => setSearchQuery("")}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant hover:text-md-on-surface-variant p-1"
                         >
-                            <FaTimes />
+                            <FaTimes size="1em" />
                         </button>
                     )}
                 </div>
@@ -482,7 +482,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     <select
                         value={filterStatus}
                         onChange={e => setFilterStatus(e.target.value)}
-                        className="px-3 py-2 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-xs font-semibold text-md-on-surface focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="px-3 py-2 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-xs font-semibold text-md-on-surface focus:outline-none focus:ring-2 focus:ring-md-primary"
                     >
                         <option value="all">Tüm Durumlar</option>
                         <option value="active">Sadece Aktif</option>
@@ -494,7 +494,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     <select
                         value={filterCategory}
                         onChange={e => setFilterCategory(e.target.value)}
-                        className="px-3 py-2 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-xs font-semibold text-md-on-surface focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="px-3 py-2 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-xs font-semibold text-md-on-surface focus:outline-none focus:ring-2 focus:ring-md-primary"
                     >
                         <option value="all">Tüm Kategoriler</option>
                         {Object.entries(CATEGORIES).map(([key, cat]) => (
@@ -506,7 +506,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     <select
                         value={sortBy}
                         onChange={e => setSortBy(e.target.value as any)}
-                        className="px-3 py-2 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-xs font-semibold text-md-on-surface focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="px-3 py-2 bg-md-surface-container-high border border-md-outline-variant/50 rounded-xl text-xs font-semibold text-md-on-surface focus:outline-none focus:ring-2 focus:ring-md-primary"
                     >
                         <option value="date">Yenileme Tarihine Göre</option>
                         <option value="price_desc">Fiyata Göre (Yüksek-Düşük)</option>
@@ -518,13 +518,13 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
             {/* Subscriptions Grid */}
             {isLoading ? (
                 <div className="py-20 text-center text-md-on-surface-variant">
-                    <FaSync className="animate-spin text-3xl mx-auto mb-3 text-md-primary" />
+                    <FaSync size="1em" className="animate-spin text-3xl mx-auto mb-3 text-md-primary" />
                     <p className="text-sm font-medium">Abonelikler yükleniyor...</p>
                 </div>
             ) : filteredSubs.length === 0 ? (
-                <div className="py-16 text-center bg-white/40 dark:bg-zinc-900/40 rounded-3xl border border-dashed border-gray-300 dark:border-zinc-800 p-8">
-                    <div className="w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-950/50 text-md-primary flex items-center justify-center text-2xl mx-auto mb-4">
-                        <FaCreditCard />
+                <div className="py-16 text-center bg-white/40 bg-md-surface-container-low rounded-3xl border border-dashed border-md-outline-variant border-md-outline-variant/40 p-8">
+                    <div className="w-16 h-16 rounded-2xl bg-md-primary-container text-md-primary flex items-center justify-center text-2xl mx-auto mb-4">
+                        <FaCreditCard size="1em" />
                     </div>
                     <h3 className="text-lg font-bold text-md-on-surface mb-1">
                         {searchQuery ? "Aramaya uygun abonelik bulunamadı" : "Henüz bir abonelik veya domain eklenmemiş"}
@@ -537,7 +537,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                             onClick={handleOpenCreateModal}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-md-primary hover:opacity-90 text-md-on-primary rounded-xl text-sm font-bold shadow-md transition-all"
                         >
-                            <FaPlus /> İlk Aboneliği Ekle
+                            <FaPlus size="1em" /> İlk Aboneliği Ekle
                         </button>
                     )}
                 </div>
@@ -577,7 +577,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                             <div
                                 key={sub.id}
                                 className={`flex flex-col justify-between bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border transition-all hover:shadow-md ${sub.status === "active"
-                                    ? "border-md-outline-variant/40 hover:border-indigo-300 dark:hover:border-indigo-800/60"
+                                    ? "border-md-outline-variant/40 hover:border-md-primary/40 dark:hover:border-indigo-800/60"
                                     : "border-md-outline-variant/30 opacity-60 bg-md-surface-container-low"
                                     }`}
                             >
@@ -619,7 +619,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         <div className="flex items-center justify-between">
                                             <span className="text-md-on-surface-variant">Yenileme Tarihi:</span>
                                             <span className="font-semibold text-md-on-surface flex items-center gap-1">
-                                                <FaCalendarAlt className="text-[10px] text-md-primary" />
+                                                <FaCalendarAlt size="1em" className="text-[10px] text-md-primary" />
                                                 {new Date(sub.renewal_date).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}
                                             </span>
                                         </div>
@@ -651,7 +651,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 rounded-xl text-xs font-bold transition-all disabled:opacity-50"
                                             title="Ödendi olarak işaretle ve bir sonraki döneme ilerlet"
                                         >
-                                            <FaForward className={advancingId === sub.id ? "animate-pulse" : "text-[10px]"} />
+                                            <FaForward size="1em" className={advancingId === sub.id ? "animate-pulse" : "text-[10px]"} />
                                             <span>Ödendi</span>
                                         </button>
 
@@ -661,10 +661,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                                 href={sub.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="p-2 bg-md-surface-container-high text-md-on-surface-variant hover:text-indigo-600 rounded-xl text-xs transition-colors"
+                                                className="p-2 bg-md-surface-container-high text-md-on-surface-variant hover:text-md-primary rounded-xl text-xs transition-colors"
                                                 title="Sağlayıcı Yönetim Paneline Git"
                                             >
-                                                <FaExternalLinkAlt />
+                                                <FaExternalLinkAlt size="1em" />
                                             </a>
                                         )}
                                     </div>
@@ -673,10 +673,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         {/* Edit */}
                                         <button
                                             onClick={() => handleOpenEditModal(sub)}
-                                            className="p-2 bg-md-surface-container-high text-md-on-surface-variant hover:text-indigo-600 rounded-xl text-xs transition-colors"
+                                            className="p-2 bg-md-surface-container-high text-md-on-surface-variant hover:text-md-primary rounded-xl text-xs transition-colors"
                                             title="Düzenle"
                                         >
-                                            <FaEdit />
+                                            <FaEdit size="1em" />
                                         </button>
 
                                         {/* Delete */}
@@ -686,7 +686,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                             className="p-2 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 rounded-xl text-xs transition-colors disabled:opacity-50"
                                             title="Sil"
                                         >
-                                            <FaTrash className={deletingId === sub.id ? "animate-spin" : ""} />
+                                            <FaTrash size="1em" className={deletingId === sub.id ? "animate-spin" : ""} />
                                         </button>
                                     </div>
                                 </div>
@@ -703,8 +703,8 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                         {/* Header */}
                         <div className="flex items-center justify-between p-6 border-b border-md-outline-variant/30">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
-                                    <FaCreditCard />
+                                <div className="w-10 h-10 rounded-xl bg-md-primary text-white flex items-center justify-center">
+                                    <FaCreditCard size="1em" />
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-lg text-md-on-surface">
@@ -719,7 +719,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                 onClick={() => setIsModalOpen(false)}
                                 className="w-8 h-8 rounded-full bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface flex items-center justify-center transition-colors"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         </div>
 
@@ -741,7 +741,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     value={formName}
                                     onChange={e => setFormName(e.target.value)}
                                     placeholder="Örn: Vercel Pro, Supabase, kuyucu.dev Domain, ChatGPT Plus..."
-                                    className="w-full px-4 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                    className="w-full px-4 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                     required
                                     autoFocus
                                 />
@@ -756,7 +756,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     <select
                                         value={formCategory}
                                         onChange={e => setFormCategory(e.target.value as any)}
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                     >
                                         {Object.entries(CATEGORIES).map(([key, cat]) => (
                                             <option key={key} value={key}>{cat.label}</option>
@@ -771,7 +771,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     <select
                                         value={formStatus}
                                         onChange={e => setFormStatus(e.target.value as any)}
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                     >
                                         <option value="active">Aktif</option>
                                         <option value="paused">Duraklatıldı</option>
@@ -792,7 +792,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         value={formPrice}
                                         onChange={e => setFormPrice(e.target.value)}
                                         placeholder="0.00"
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                         required
                                     />
                                 </div>
@@ -804,7 +804,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     <select
                                         value={formCurrency}
                                         onChange={e => setFormCurrency(e.target.value as any)}
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                     >
                                         <option value="TRY">TRY (₺)</option>
                                         <option value="USD">USD ($)</option>
@@ -820,7 +820,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     <select
                                         value={formBillingCycle}
                                         onChange={e => setFormBillingCycle(e.target.value as any)}
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                     >
                                         <option value="monthly">Aylık</option>
                                         <option value="yearly">Yıllık</option>
@@ -840,7 +840,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         type="date"
                                         value={formRenewalDate}
                                         onChange={e => setFormRenewalDate(e.target.value)}
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                         required
                                     />
                                 </div>
@@ -854,7 +854,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                         value={formPaymentMethod}
                                         onChange={e => setFormPaymentMethod(e.target.value)}
                                         placeholder="Örn: Enpara Sanal Kart..."
-                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                        className="w-full px-3 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                     />
                                 </div>
                             </div>
@@ -869,7 +869,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     value={formUrl}
                                     onChange={e => setFormUrl(e.target.value)}
                                     placeholder="https://vercel.com/dashboard..."
-                                    className="w-full px-4 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface"
+                                    className="w-full px-4 py-2.5 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface"
                                 />
                             </div>
 
@@ -883,7 +883,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                                     onChange={e => setFormNotes(e.target.value)}
                                     rows={2}
                                     placeholder="Örn: 2026 Kasım'a kadar indirimli, iptal etmek için 15 gün önce bildir..."
-                                    className="w-full px-4 py-2 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-md-on-surface resize-none"
+                                    className="w-full px-4 py-2 bg-md-surface-container-high/70 border border-md-outline-variant/50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-md-primary text-md-on-surface resize-none"
                                 />
                             </div>
 

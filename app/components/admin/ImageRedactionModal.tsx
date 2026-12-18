@@ -2,13 +2,13 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import {
-    FaShieldAlt,
-    FaUndo,
-    FaTrash,
-    FaTimes,
-    FaPaperPlane,
-    FaInfoCircle,
-} from "react-icons/fa";
+    ShieldCheck as FaShieldAlt,
+    Undo2 as FaUndo,
+    Trash2 as FaTrash,
+    X as FaTimes,
+    Send as FaPaperPlane,
+    Info as FaInfoCircle,
+} from "lucide-react";
 
 interface RedactionBox {
     /** Normalized coordinates (0..1) relative to image dimensions */
@@ -224,14 +224,14 @@ export default function ImageRedactionModal({
             onClick={() => !isExporting && onCancel()}
         >
             <div
-                className="bg-md-surface-container w-full max-w-4xl rounded-3xl border border-white/20 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+                className="bg-md-surface-container w-full max-w-4xl rounded-3xl border border-white/20 border-md-outline-variant/40 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className="p-4 sm:p-5 border-b border-md-outline-variant/30 flex items-center justify-between bg-gradient-to-r from-emerald-500/10 via-violet-500/10 to-transparent">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/25">
-                            <FaShieldAlt />
+                            <FaShieldAlt size="1em" />
                         </div>
                         <div>
                             <h3 className="font-bold text-base sm:text-lg text-md-on-surface">
@@ -246,16 +246,16 @@ export default function ImageRedactionModal({
                         type="button"
                         onClick={onCancel}
                         disabled={isExporting}
-                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 hover:bg-md-surface-container-high transition"
+                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition"
                     >
-                        <FaTimes />
+                        <FaTimes size="1em" />
                     </button>
                 </div>
 
                 {/* Toolbar & Tip */}
-                <div className="px-4 sm:px-5 py-3 border-b border-md-outline-variant/30 bg-gray-50/70 dark:bg-zinc-950/40 flex flex-wrap items-center justify-between gap-2">
+                <div className="px-4 sm:px-5 py-3 border-b border-md-outline-variant/30 bg-md-surface-container-low bg-md-surface-container-low flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs text-md-on-surface-variant">
-                        <FaInfoCircle className="text-md-primary shrink-0" />
+                        <FaInfoCircle size="1em" className="text-md-primary shrink-0" />
                         <span>
                             Karartılan bölgeler kalıcı olarak siyaha boyanır ve EXIF/konum bilgileri otomatik silinir.
                         </span>
@@ -271,7 +271,7 @@ export default function ImageRedactionModal({
                             disabled={boxes.length === 0 || isExporting}
                             className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-md-outline-variant/50 text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-40 transition flex items-center gap-1.5"
                         >
-                            <FaUndo />
+                            <FaUndo size="1em" />
                             Geri Al
                         </button>
                         <button
@@ -280,14 +280,14 @@ export default function ImageRedactionModal({
                             disabled={boxes.length === 0 || isExporting}
                             className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-md-outline-variant/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-40 transition flex items-center gap-1.5"
                         >
-                            <FaTrash />
+                            <FaTrash size="1em" />
                             Temizle
                         </button>
                     </div>
                 </div>
 
                 {/* Canvas Container */}
-                <div className="flex-1 overflow-auto p-4 bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center min-h-[280px]">
+                <div className="flex-1 overflow-auto p-4 bg-md-surface-container-high bg-md-surface-container-lowest flex items-center justify-center min-h-[280px]">
                     {loadError ? (
                         <p className="text-sm text-red-500 font-medium">{loadError}</p>
                     ) : !isLoaded ? (
@@ -305,12 +305,12 @@ export default function ImageRedactionModal({
                 </div>
 
                 {/* Footer */}
-                <div className="p-4 sm:p-5 border-t border-md-outline-variant/30 bg-gray-50/50 dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 sm:p-5 border-t border-md-outline-variant/30 bg-md-surface-container-low bg-md-surface-container flex flex-wrap items-center justify-between gap-3">
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={isExporting}
-                        className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-md-on-surface-variant hover:bg-gray-200/70 dark:hover:bg-zinc-800 transition"
+                        className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-md-on-surface-variant hover:bg-gray-200/70 dark:hover:bg-md-surface-container-high transition"
                     >
                         İptal
                     </button>
@@ -321,7 +321,7 @@ export default function ImageRedactionModal({
                         disabled={!isLoaded || !!loadError || isExporting}
                         className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 disabled:opacity-50 transition flex items-center gap-2"
                     >
-                        <FaPaperPlane />
+                        <FaPaperPlane size="1em" />
                         {isExporting
                             ? "Hazırlanıyor..."
                             : boxes.length > 0

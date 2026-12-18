@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { createClient } from "@/lib/supabase/client";
+import { getAuthHeaders } from "@/lib/auth-headers";
 
 type M3Seed = "lavender" | "sage" | "ocean" | "terracotta";
 
@@ -235,6 +236,60 @@ function AdminDashboardContent() {
     // Sidebar States
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [badgeCounts, setBadgeCounts] = useState<Record<string, number>>({});
+
+    // Fetch lightweight sidebar badge counts once authenticated
+    useEffect(() => {
+        if (!isAuthenticated || !authToken) return;
+
+        let cancelled = false;
+        const headers = getAuthHeaders(authToken);
+
+        const loadBadgeCounts = async () => {
+            const [messagesRes, errorsRes, subsRes] = await Promise.allSettled([
+                fetch("/api/admin/messages", { headers }).then((r) => (r.ok ? r.json() : null)),
+                fetch("/api/admin/error-logs?limit=10", { headers }).then((r) => (r.ok ? r.json() : null)),
+                fetch("/api/admin/subscriptions", { headers }).then((r) => (r.ok ? r.json() : null)),
+            ]);
+
+            if (cancelled) return;
+
+            const next: Record<string, number> = {};
+
+            if (messagesRes.status === "fulfilled" && Array.isArray(messagesRes.value?.messages)) {
+                next.messages = messagesRes.value.messages.length;
+            }
+
+            if (errorsRes.status === "fulfilled" && typeof errorsRes.value?.total_count === "number") {
+                next["error-logs"] = errorsRes.value.total_count;
+            }
+
+            if (subsRes.status === "fulfilled" && Array.isArray(subsRes.value?.subscriptions)) {
+                const now = new Date();
+                now.setHours(0, 0, 0, 0);
+                const limit = new Date(now);
+                limit.setDate(limit.getDate() + 14);
+
+                next.subscriptions = subsRes.value.subscriptions.filter(
+                    (s: { status?: string; renewal_date?: string }) => {
+                        if (s.status && s.status !== "active") return false;
+                        if (!s.renewal_date) return false;
+                        const d = new Date(s.renewal_date);
+                        if (Number.isNaN(d.getTime())) return false;
+                        d.setHours(0, 0, 0, 0);
+                        return d >= now && d <= limit;
+                    }
+                ).length;
+            }
+
+            setBadgeCounts(next);
+        };
+
+        loadBadgeCounts();
+        return () => {
+            cancelled = true;
+        };
+    }, [isAuthenticated, authToken]);
 
     // Restore M3 seed from localStorage
     useEffect(() => {
@@ -554,20 +609,44 @@ function AdminDashboardContent() {
                         {MODULES.map((module) => {
                             const isActive = activeTab === module.id;
                             const Icon = module.icon;
+                            const count = badgeCounts[module.id] ?? 0;
+                            const isAlert = module.id === "error-logs" || module.id === "subscriptions";
                             return (
                                 <button
                                     key={module.id}
                                     type="button"
                                     onClick={() => handleTabChange(module.id)}
-                                    title={isSidebarCollapsed ? module.label : undefined}
-                                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm m3-shape-transition group cursor-pointer ${
+                                    title={isSidebarCollapsed ? (count > 0 ? `${module.label} (${count})` : module.label) : undefined}
+                                    className={`relative w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm m3-shape-transition group cursor-pointer ${
                                         isActive
                                             ? "bg-md-secondary-container text-md-on-secondary-container font-bold"
                                             : "text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high font-medium"
                                     } ${isSidebarCollapsed ? "justify-center px-0" : ""}`}
                                 >
                                     <Icon className={`w-[18px] h-[18px] shrink-0 transition-transform ${isActive ? "scale-105" : "group-hover:scale-105"}`} />
-                                    {!isSidebarCollapsed && <span className="truncate">{module.label}</span>}
+                                    {!isSidebarCollapsed && (
+                                        <>
+                                            <span className="truncate flex-1 text-left">{module.label}</span>
+                                            {count > 0 && (
+                                                <span
+                                                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold leading-none shrink-0 ${
+                                                        isAlert
+                                                            ? "bg-md-error-container text-md-on-error-container"
+                                                            : "bg-md-primary text-md-on-primary"
+                                                    }`}
+                                                >
+                                                    {count > 99 ? "99+" : count}
+                                                </span>
+                                            )}
+                                        </>
+                                    )}
+                                    {isSidebarCollapsed && count > 0 && (
+                                        <span
+                                            className={`absolute top-1.5 right-2.5 w-2 h-2 rounded-full ${
+                                                isAlert ? "bg-md-error" : "bg-md-primary"
+                                            }`}
+                                        />
+                                    )}
                                 </button>
                             );
                         })}
@@ -758,6 +837,8 @@ function AdminDashboardContent() {
                                 {MODULES.map((module) => {
                                     const isActive = activeTab === module.id;
                                     const Icon = module.icon;
+                                    const count = badgeCounts[module.id] ?? 0;
+                                    const isAlert = module.id === "error-logs" || module.id === "subscriptions";
                                     return (
                                         <button
                                             key={module.id}
@@ -773,7 +854,18 @@ function AdminDashboardContent() {
                                             }`}
                                         >
                                             <Icon className="w-[18px] h-[18px] shrink-0" />
-                                            <span>{module.label}</span>
+                                            <span className="flex-1 text-left truncate">{module.label}</span>
+                                            {count > 0 && (
+                                                <span
+                                                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold leading-none shrink-0 ${
+                                                        isAlert
+                                                            ? "bg-md-error-container text-md-on-error-container"
+                                                            : "bg-md-primary text-md-on-primary"
+                                                    }`}
+                                                >
+                                                    {count > 99 ? "99+" : count}
+                                                </span>
+                                            )}
                                         </button>
                                     );
                                 })}

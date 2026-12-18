@@ -3,25 +3,25 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
-    FaLink,
-    FaPlus,
-    FaTrash,
-    FaEdit,
-    FaSync,
-    FaSearch,
-    FaCopy,
-    FaCheck,
-    FaExternalLinkAlt,
-    FaMousePointer,
-    FaToggleOn,
-    FaToggleOff,
-    FaTimes,
-    FaExclamationCircle,
-    FaCalendarAlt,
-    FaChartLine,
-    FaGlobe,
-    FaBolt
-} from "react-icons/fa";
+    Link2 as FaLink,
+    Plus as FaPlus,
+    Trash2 as FaTrash,
+    Pencil as FaEdit,
+    RefreshCw as FaSync,
+    Search as FaSearch,
+    Copy as FaCopy,
+    Check as FaCheck,
+    ExternalLink as FaExternalLinkAlt,
+    MousePointer2 as FaMousePointer,
+    ToggleRight as FaToggleOn,
+    ToggleLeft as FaToggleOff,
+    X as FaTimes,
+    AlertCircle as FaExclamationCircle,
+    Calendar as FaCalendarAlt,
+    TrendingUp as FaChartLine,
+    Globe as FaGlobe,
+    Zap as FaBolt,
+} from "lucide-react";
 
 export interface ShortLink {
     id: string;
@@ -291,8 +291,8 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                 <div>
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-violet-600/10 dark:bg-violet-400/10 text-md-primary flex items-center justify-center text-lg">
-                            <FaLink />
+                        <div className="w-10 h-10 rounded-xl bg-md-primary-container/60 bg-md-primary-container/60 text-md-primary flex items-center justify-center text-lg">
+                            <FaLink size="1em" />
                         </div>
                         <div>
                             <h2 className="text-xl font-bold text-md-on-surface">Kısa Link Yöneticisi</h2>
@@ -310,13 +310,13 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                         title="Yenile"
                         className="p-3 bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface rounded-xl text-sm font-semibold transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
                     >
-                        <FaSync className={isRefreshing ? "animate-spin" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin" : ""} />
                     </button>
                     <button
                         onClick={handleOpenCreateModal}
                         className="flex items-center gap-2 px-5 py-3 bg-md-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-none hover:shadow-violet-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
                     >
-                        <FaPlus /> Yeni Link Oluştur
+                        <FaPlus size="1em" /> Yeni Link Oluştur
                     </button>
                 </div>
             </div>
@@ -324,7 +324,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
             {/* Table Missing Alert */}
             {tableMissing && (
                 <div className="p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl text-amber-900 dark:text-amber-200 flex items-start gap-4">
-                    <FaExclamationCircle className="text-2xl flex-shrink-0 text-amber-600 mt-1" />
+                    <FaExclamationCircle size="1em" className="text-2xl flex-shrink-0 text-amber-600 mt-1" />
                     <div className="space-y-1 text-sm">
                         <h4 className="font-bold text-base">Veritabanı Tablosu Henüz Oluşturulmamış</h4>
                         <p className="text-amber-800 dark:text-amber-300/90">
@@ -347,7 +347,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Toplam Link</span>
-                        <FaLink className="text-md-primary text-sm" />
+                        <FaLink size="1em" className="text-md-primary text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {links.length}
@@ -360,20 +360,20 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Toplam Tıklanma</span>
-                        <FaMousePointer className="text-emerald-500 text-sm" />
+                        <FaMousePointer size="1em" className="text-emerald-500 text-sm" />
                     </div>
                     <div className="text-2xl font-extrabold text-md-on-surface">
                         {totalClicks.toLocaleString("tr-TR")}
                     </div>
                     <div className="text-xs text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
-                        <FaChartLine /> Tüm yönlendirmeler
+                        <FaChartLine size="1em" /> Tüm yönlendirmeler
                     </div>
                 </div>
 
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">En Popüler Link</span>
-                        <FaBolt className="text-amber-500 text-sm" />
+                        <FaBolt size="1em" className="text-amber-500 text-sm" />
                     </div>
                     <div className="text-lg font-bold text-md-on-surface truncate" title={mostPopularLink?.title || "-"}>
                         {mostPopularLink ? mostPopularLink.title : "-"}
@@ -386,7 +386,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-2xl border border-md-outline-variant/40 shadow-sm">
                     <div className="flex items-center justify-between text-md-on-surface-variant mb-2">
                         <span className="text-xs font-semibold uppercase tracking-wider">Kısa Link Formatı</span>
-                        <FaGlobe className="text-md-primary text-sm" />
+                        <FaGlobe size="1em" className="text-md-primary text-sm" />
                     </div>
                     <div className="text-sm font-mono font-semibold text-md-primary truncate">
                         {originUrl ? `${originUrl.replace(/^https?:\/\//, "")}/go/...` : "/go/[slug]"}
@@ -400,7 +400,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
             {/* Filter and Search Bar */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-md-surface-container p-3 rounded-2xl border border-md-outline-variant/40">
                 <div className="relative flex-1">
-                    <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
+                    <FaSearch size="1em" className="absolute left-4 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
                     <input
                         type="text"
                         value={searchQuery}
@@ -413,7 +413,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                             onClick={() => setSearchQuery("")}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-md-on-surface-variant hover:text-md-on-surface-variant p-1"
                         >
-                            <FaTimes />
+                            <FaTimes size="1em" />
                         </button>
                     )}
                 </div>
@@ -422,19 +422,19 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                     <div className="flex items-center bg-md-surface-container-high p-1 rounded-xl text-xs font-semibold">
                         <button
                             onClick={() => setFilterStatus("all")}
-                            className={`px-3 py-1.5 rounded-lg transition-all ${filterStatus === "all" ? "bg-white dark:bg-zinc-700 shadow-sm text-md-on-surface" : "text-md-on-surface-variant hover:text-gray-900"}`}
+                            className={`px-3 py-1.5 rounded-lg transition-all ${filterStatus === "all" ? "bg-white bg-md-surface-container-highest shadow-sm text-md-on-surface" : "text-md-on-surface-variant hover:text-gray-900"}`}
                         >
                             Tümü ({links.length})
                         </button>
                         <button
                             onClick={() => setFilterStatus("active")}
-                            className={`px-3 py-1.5 rounded-lg transition-all ${filterStatus === "active" ? "bg-white dark:bg-zinc-700 shadow-sm text-emerald-600 dark:text-emerald-400" : "text-md-on-surface-variant hover:text-gray-900"}`}
+                            className={`px-3 py-1.5 rounded-lg transition-all ${filterStatus === "active" ? "bg-white bg-md-surface-container-highest shadow-sm text-emerald-600 dark:text-emerald-400" : "text-md-on-surface-variant hover:text-gray-900"}`}
                         >
                             Aktif ({activeCount})
                         </button>
                         <button
                             onClick={() => setFilterStatus("inactive")}
-                            className={`px-3 py-1.5 rounded-lg transition-all ${filterStatus === "inactive" ? "bg-white dark:bg-zinc-700 shadow-sm text-amber-600 dark:text-amber-400" : "text-md-on-surface-variant hover:text-gray-900"}`}
+                            className={`px-3 py-1.5 rounded-lg transition-all ${filterStatus === "inactive" ? "bg-white bg-md-surface-container-highest shadow-sm text-amber-600 dark:text-amber-400" : "text-md-on-surface-variant hover:text-gray-900"}`}
                         >
                             Pasif ({links.length - activeCount})
                         </button>
@@ -455,13 +455,13 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
             {/* Links List */}
             {isLoading ? (
                 <div className="py-20 text-center text-md-on-surface-variant">
-                    <FaSync className="animate-spin text-3xl mx-auto mb-3 text-md-primary" />
+                    <FaSync size="1em" className="animate-spin text-3xl mx-auto mb-3 text-md-primary" />
                     <p className="text-sm font-medium">Linkler yükleniyor...</p>
                 </div>
             ) : filteredLinks.length === 0 ? (
-                <div className="py-16 text-center bg-white/40 dark:bg-zinc-900/40 rounded-3xl border border-dashed border-gray-300 dark:border-zinc-800 p-8">
-                    <div className="w-16 h-16 rounded-2xl bg-violet-100 dark:bg-violet-950/50 text-md-primary flex items-center justify-center text-2xl mx-auto mb-4">
-                        <FaLink />
+                <div className="py-16 text-center bg-white/40 bg-md-surface-container-low rounded-3xl border border-dashed border-md-outline-variant border-md-outline-variant/40 p-8">
+                    <div className="w-16 h-16 rounded-2xl bg-md-primary-container text-md-primary flex items-center justify-center text-2xl mx-auto mb-4">
+                        <FaLink size="1em" />
                     </div>
                     <h3 className="text-lg font-bold text-md-on-surface mb-1">
                         {searchQuery ? "Aramaya uygun link bulunamadı" : "Henüz bir kısa link eklenmemiş"}
@@ -474,7 +474,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                             onClick={handleOpenCreateModal}
                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-md-primary hover:opacity-90 text-md-on-primary rounded-xl text-sm font-bold shadow-md transition-all"
                         >
-                            <FaPlus /> İlk Linki Oluştur
+                            <FaPlus size="1em" /> İlk Linki Oluştur
                         </button>
                     )}
                 </div>
@@ -502,7 +502,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                             </h3>
 
                                             {/* Slug Badge */}
-                                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-md-on-primary-container font-mono text-xs font-bold border border-md-primary/30/40">
+                                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-md-primary-container/60 text-md-on-primary-container font-mono text-xs font-bold border border-md-primary/30/40">
                                                 <span>{shortPath}</span>
                                             </div>
 
@@ -524,10 +524,10 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                                 href={link.target_url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="hover:text-violet-600 dark:hover:text-violet-400 underline underline-offset-2 truncate max-w-lg flex items-center gap-1"
+                                                className="hover:text-md-primary hover:text-md-primary underline underline-offset-2 truncate max-w-lg flex items-center gap-1"
                                             >
                                                 <span className="truncate">{link.target_url}</span>
-                                                <FaExternalLinkAlt className="text-[10px] flex-shrink-0" />
+                                                <FaExternalLinkAlt size="1em" className="text-[10px] flex-shrink-0" />
                                             </a>
                                         </div>
 
@@ -541,7 +541,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                         {/* Meta: Clicks & Dates */}
                                         <div className="flex flex-wrap items-center gap-4 text-[11px] text-md-on-surface-variant pt-1">
                                             <span className="flex items-center gap-1 text-md-on-surface font-semibold">
-                                                <FaMousePointer className="text-emerald-500 text-[10px]" />
+                                                <FaMousePointer size="1em" className="text-emerald-500 text-[10px]" />
                                                 {link.clicks || 0} tıklanma
                                             </span>
                                             {link.last_clicked_at && (
@@ -550,7 +550,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                                 </span>
                                             )}
                                             <span className="flex items-center gap-1">
-                                                <FaCalendarAlt className="text-[10px]" />
+                                                <FaCalendarAlt size="1em" className="text-[10px]" />
                                                 Oluşturuldu: {new Date(link.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" })}
                                             </span>
                                         </div>
@@ -563,11 +563,11 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                             onClick={() => handleCopyShortUrl(link.slug)}
                                             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isCopied
                                                 ? "bg-emerald-500 text-white shadow-sm"
-                                                : "bg-md-surface-container-high text-md-on-surface hover:bg-violet-100 hover:text-violet-700 dark:hover:bg-violet-950/60 dark:hover:text-violet-300"
+                                                : "bg-md-surface-container-high text-md-on-surface hover:bg-md-primary-container hover:text-md-on-primary-container dark:hover:bg-md-primary-container/60 hover:text-md-primary"
                                                 }`}
                                             title="Kısa linki panoya kopyala"
                                         >
-                                            {isCopied ? <FaCheck /> : <FaCopy />}
+                                            {isCopied ? <FaCheck size="1em" /> : <FaCopy size="1em" />}
                                             <span>{isCopied ? "Kopyalandı!" : "Kopyala"}</span>
                                         </button>
 
@@ -576,10 +576,10 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                             href={shortPath}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="p-2.5 bg-md-surface-container-high text-md-on-surface-variant hover:text-violet-600 dark:hover:text-violet-400 rounded-xl text-xs font-semibold transition-colors"
+                                            className="p-2.5 bg-md-surface-container-high text-md-on-surface-variant hover:text-md-primary hover:text-md-primary rounded-xl text-xs font-semibold transition-colors"
                                             title="Yeni sekmede dene (/go/[slug])"
                                         >
-                                            <FaExternalLinkAlt />
+                                            <FaExternalLinkAlt size="1em" />
                                         </a>
 
                                         {/* Status Toggle Button */}
@@ -589,19 +589,19 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                             title={link.is_active ? "Pasife al" : "Aktifleştir"}
                                         >
                                             {link.is_active ? (
-                                                <FaToggleOn className="text-emerald-500" />
+                                                <FaToggleOn size="1em" className="text-emerald-500" />
                                             ) : (
-                                                <FaToggleOff className="text-md-on-surface-variant" />
+                                                <FaToggleOff size="1em" className="text-md-on-surface-variant" />
                                             )}
                                         </button>
 
                                         {/* Edit Button */}
                                         <button
                                             onClick={() => handleOpenEditModal(link)}
-                                            className="p-2.5 bg-md-surface-container-high text-md-on-surface-variant hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl text-xs font-semibold transition-colors"
+                                            className="p-2.5 bg-md-surface-container-high text-md-on-surface-variant hover:text-md-primary hover:text-md-primary rounded-xl text-xs font-semibold transition-colors"
                                             title="Düzenle"
                                         >
-                                            <FaEdit />
+                                            <FaEdit size="1em" />
                                         </button>
 
                                         {/* Delete Button */}
@@ -611,7 +611,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                             className="p-2.5 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50"
                                             title="Sil"
                                         >
-                                            <FaTrash className={deletingId === link.id ? "animate-spin" : ""} />
+                                            <FaTrash size="1em" className={deletingId === link.id ? "animate-spin" : ""} />
                                         </button>
                                     </div>
                                 </div>
@@ -629,7 +629,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                         <div className="flex items-center justify-between p-6 border-b border-md-outline-variant/30">
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center">
-                                    <FaLink />
+                                    <FaLink size="1em" />
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-lg text-md-on-surface">
@@ -644,7 +644,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                 onClick={() => setIsModalOpen(false)}
                                 className="w-8 h-8 rounded-full bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface flex items-center justify-center transition-colors"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         </div>
 
@@ -752,9 +752,9 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                                     className="text-2xl transition-colors"
                                 >
                                     {formIsActive ? (
-                                        <FaToggleOn className="text-emerald-500" />
+                                        <FaToggleOn size="1em" className="text-emerald-500" />
                                     ) : (
-                                        <FaToggleOff className="text-md-on-surface-variant" />
+                                        <FaToggleOff size="1em" className="text-md-on-surface-variant" />
                                     )}
                                 </button>
                             </div>

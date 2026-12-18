@@ -2,22 +2,22 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
-    FaStickyNote,
-    FaPlus,
-    FaTrash,
-    FaSave,
-    FaTimes,
-    FaSync,
-    FaSearch,
-    FaCopy,
-    FaCheck,
-    FaDownload,
-    FaClock,
-    FaChevronLeft,
-    FaEye,
-    FaEdit,
-    FaFileAlt
-} from "react-icons/fa";
+    StickyNote as FaStickyNote,
+    Plus as FaPlus,
+    Trash2 as FaTrash,
+    Save as FaSave,
+    X as FaTimes,
+    RefreshCw as FaSync,
+    Search as FaSearch,
+    Copy as FaCopy,
+    Check as FaCheck,
+    Download as FaDownload,
+    Clock as FaClock,
+    ChevronLeft as FaChevronLeft,
+    Eye as FaEye,
+    Pencil as FaEdit,
+    FileText as FaFileAlt,
+} from "lucide-react";
 
 interface Note {
     id: string;
@@ -251,7 +251,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
             <div className="bg-md-surface-container backdrop-blur-2xl p-5 md:p-6 rounded-3xl border border-white/20 dark:border-white/10 shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 w-full min-w-0">
                 <div className="flex items-center gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center text-xl shadow-lg shadow-orange-500/25 shrink-0">
-                        <FaStickyNote />
+                        <FaStickyNote size="1em" />
                     </div>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -272,16 +272,16 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                         onClick={handleCreateNew}
                         className="px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-orange-500/20 active:scale-95 flex items-center gap-2"
                     >
-                        <FaPlus className="text-xs" />
+                        <FaPlus size="1em" className="text-xs" />
                         <span>Yeni Not</span>
                     </button>
 
                     <button
                         onClick={() => fetchNotes()}
                         disabled={isLoading || isRefreshing}
-                        className="px-4 py-2 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-100 text-white dark:text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                        className="px-4 py-2 bg-md-surface-container-highest hover:bg-black dark:bg-white dark:hover:bg-md-surface-container-high text-white dark:text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-50 flex items-center gap-2"
                     >
-                        <FaSync className={isRefreshing ? "animate-spin" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin" : ""} />
                         <span>{isRefreshing ? "Yenileniyor..." : "Yenile"}</span>
                     </button>
                 </div>
@@ -293,7 +293,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                 <div className={`md:col-span-4 lg:col-span-4 flex flex-col gap-3.5 ${isEditing ? "hidden md:flex" : "flex"}`}>
                     {/* Search Bar */}
                     <div className="bg-md-surface-container backdrop-blur-xl p-3.5 rounded-2xl border border-white/20 dark:border-white/10 shadow-sm relative">
-                        <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
+                        <FaSearch size="1em" className="absolute left-6 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
                         <input
                             type="text"
                             placeholder="Notlarda ara..."
@@ -304,9 +304,9 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery("")}
-                                className="absolute right-6 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 text-xs"
+                                className="absolute right-6 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface text-xs"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         )}
                     </div>
@@ -321,7 +321,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                             </div>
                         ) : filteredNotes.length === 0 ? (
                             <div className="py-16 px-4 text-center flex flex-col items-center justify-center gap-3 text-md-on-surface-variant">
-                                <FaFileAlt className="text-3xl text-gray-300 dark:text-zinc-700" />
+                                <FaFileAlt size="1em" className="text-3xl text-md-on-surface-variant dark:text-md-on-surface" />
                                 <p className="text-xs font-medium">
                                     {searchQuery ? "Aramanıza uygun not bulunamadı." : "Henüz bir not eklenmedi."}
                                 </p>
@@ -346,7 +346,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                                         onClick={() => handleSelectNote(note)}
                                         className={`p-3.5 rounded-2xl cursor-pointer border transition-all relative group flex flex-col gap-1.5 ${isSelected
                                                 ? "bg-orange-500/10 border-orange-500/50 shadow-md ring-1 ring-orange-500/30"
-                                                : "bg-white/50 dark:bg-zinc-800/40 border-transparent hover:bg-white/80 dark:hover:bg-zinc-800/80 hover:border-gray-200 dark:hover:border-zinc-700"
+                                                : "bg-white/50 bg-md-surface-container-low border-transparent hover:bg-white/80 dark:hover:bg-md-surface-container-highest hover:border-md-outline-variant/40 dark:hover:border-zinc-700"
                                             }`}
                                     >
                                         <div className="flex items-center justify-between gap-2">
@@ -380,7 +380,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                                             title="Notu Sil"
                                         >
                                             {deletingId === note.id ? (
-                                                <FaSync className="animate-spin text-[10px] text-rose-500" />
+                                                <FaSync size="1em" className="animate-spin text-[10px] text-rose-500" />
                                             ) : (
                                                 <FaTrash size={11} />
                                             )}
@@ -397,13 +397,13 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                     {activeNote ? (
                         <div className="bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-xl overflow-hidden flex flex-col h-full min-h-[580px]">
                             {/* Editor Toolbar */}
-                            <div className="p-4 md:p-5 border-b border-gray-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-3 bg-white/40 dark:bg-zinc-800/40">
+                            <div className="p-4 md:p-5 border-b border-md-outline-variant/30 dark:border-white/5 flex flex-wrap items-center justify-between gap-3 bg-white/40 bg-md-surface-container-low">
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => setIsEditing(false)}
                                         className="md:hidden px-3 py-1.5 rounded-xl bg-md-surface-container-high text-xs font-bold flex items-center gap-1.5"
                                     >
-                                        <FaChevronLeft className="text-xs" /> Notlar
+                                        <FaChevronLeft size="1em" className="text-xs" /> Notlar
                                     </button>
 
                                     <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
@@ -415,20 +415,20 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                                         <button
                                             onClick={() => setViewMode("edit")}
                                             className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${viewMode === "edit"
-                                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                                     : "text-md-on-surface-variant"
                                                 }`}
                                         >
-                                            <FaEdit className="text-[10px]" /> Yaz
+                                            <FaEdit size="1em" className="text-[10px]" /> Yaz
                                         </button>
                                         <button
                                             onClick={() => setViewMode("preview")}
                                             className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${viewMode === "preview"
-                                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                                     : "text-md-on-surface-variant"
                                                 }`}
                                         >
-                                            <FaEye className="text-[10px]" /> Önizle
+                                            <FaEye size="1em" className="text-[10px]" /> Önizle
                                         </button>
                                     </div>
                                 </div>
@@ -438,17 +438,17 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                                     {/* Copy Button */}
                                     <button
                                         onClick={() => handleCopy(draftContent, "editor-copy")}
-                                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-gray-800 dark:hover:text-gray-200 hover:bg-md-surface-container-high transition"
+                                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface hover:bg-md-surface-container-high transition"
                                         title="Tümünü Kopyala"
                                     >
-                                        {copiedField === "editor-copy" ? <FaCheck className="text-emerald-500 text-xs" /> : <FaCopy size={13} />}
+                                        {copiedField === "editor-copy" ? <FaCheck size="1em" className="text-emerald-500 text-xs" /> : <FaCopy size={13} />}
                                     </button>
 
                                     {/* Download Button */}
                                     <button
                                         onClick={handleDownload}
                                         disabled={!draftContent}
-                                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-gray-800 dark:hover:text-gray-200 hover:bg-md-surface-container-high transition disabled:opacity-40"
+                                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface hover:bg-md-surface-container-high transition disabled:opacity-40"
                                         title="Markdown (.md) Olarak İndir"
                                     >
                                         <FaDownload size={13} />
@@ -473,11 +473,11 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                                         title="Ctrl + S ile kaydedebilirsiniz"
                                     >
                                         {isSaving ? (
-                                            <FaSync className="animate-spin text-xs" />
+                                            <FaSync size="1em" className="animate-spin text-xs" />
                                         ) : saveStatus === "saved" ? (
-                                            <FaCheck className="text-xs" />
+                                            <FaCheck size="1em" className="text-xs" />
                                         ) : (
-                                            <FaSave className="text-xs" />
+                                            <FaSave size="1em" className="text-xs" />
                                         )}
                                         <span>{isSaving ? "Kaydediliyor..." : saveStatus === "saved" ? "Kaydedildi!" : "Kaydet"}</span>
                                     </button>
@@ -509,7 +509,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                             </div>
 
                             {/* Editor Bottom Stats Bar */}
-                            <div className="p-3 md:p-4 border-t border-gray-100 dark:border-white/5 bg-md-surface-container-low flex flex-wrap items-center justify-between gap-3 text-[11px] text-md-on-surface-variant">
+                            <div className="p-3 md:p-4 border-t border-md-outline-variant/30 dark:border-white/5 bg-md-surface-container-low flex flex-wrap items-center justify-between gap-3 text-[11px] text-md-on-surface-variant">
                                 <div className="flex items-center gap-3">
                                     <span>{stats.words} kelime</span>
                                     <span>•</span>
@@ -522,21 +522,21 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                                     <span className="hidden sm:inline text-md-on-surface-variant">Kısayol: <kbd className="px-1.5 py-0.5 bg-md-surface-container-highest rounded text-[10px] font-mono">Ctrl+S</kbd></span>
                                     {activeNote.updatedAt && (
                                         <span className="flex items-center gap-1 font-medium">
-                                            <FaClock className="text-[10px]" /> Son güncelleme: {new Date(activeNote.updatedAt).toLocaleTimeString("tr-TR")}
+                                            <FaClock size="1em" className="text-[10px]" /> Son güncelleme: {new Date(activeNote.updatedAt).toLocaleTimeString("tr-TR")}
                                         </span>
                                     )}
                                 </div>
                             </div>
                         </div>
                     ) : (
-                        <div className="h-full min-h-[500px] flex flex-col items-center justify-center p-12 text-md-on-surface-variant bg-white/40 dark:bg-zinc-900/40 rounded-3xl border border-dashed border-md-outline-variant/40">
-                            <FaStickyNote className="text-5xl text-gray-300 dark:text-zinc-700 mb-3" />
+                        <div className="h-full min-h-[500px] flex flex-col items-center justify-center p-12 text-md-on-surface-variant bg-white/40 bg-md-surface-container-low rounded-3xl border border-dashed border-md-outline-variant/40">
+                            <FaStickyNote size="1em" className="text-5xl text-md-on-surface-variant dark:text-md-on-surface mb-3" />
                             <p className="font-semibold text-sm">Düzenlemek için soldan bir not seçin veya yeni oluşturun.</p>
                             <button
                                 onClick={handleCreateNew}
                                 className="mt-4 px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl text-xs font-bold shadow-md shadow-orange-500/20 hover:scale-105 transition-all flex items-center gap-2"
                             >
-                                <FaPlus className="text-xs" /> Yeni Not Oluştur
+                                <FaPlus size="1em" className="text-xs" /> Yeni Not Oluştur
                             </button>
                         </div>
                     )}

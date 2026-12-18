@@ -2,76 +2,39 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
-    FaServer,
-    FaGlobe,
-    FaPlus,
-    FaTrash,
-    FaEdit,
-    FaSync,
-    FaPlay,
-    FaCopy,
-    FaEye,
-    FaEyeSlash,
-    FaExternalLinkAlt,
-    FaClock,
-    FaSearch,
-    FaCheck,
-    FaTimes,
-    FaExclamationTriangle,
-    FaCheckCircle,
-    FaTimesCircle,
-    FaBell,
-    FaWifi,
-    FaBolt,
-    FaNetworkWired,
-} from "react-icons/fa";
+    Server as FaServer,
+    Globe as FaGlobe,
+    Plus as FaPlus,
+    Trash2 as FaTrash,
+    Pencil as FaEdit,
+    RefreshCw as FaSync,
+    Play as FaPlay,
+    Copy as FaCopy,
+    Eye as FaEye,
+    EyeOff as FaEyeSlash,
+    ExternalLink as FaExternalLinkAlt,
+    Clock as FaClock,
+    Search as FaSearch,
+    Check as FaCheck,
+    X as FaTimes,
+    AlertTriangle as FaExclamationTriangle,
+    CheckCircle2 as FaCheckCircle,
+    XCircle as FaTimesCircle,
+    Bell as FaBell,
+    Wifi as FaWifi,
+    Zap as FaBolt,
+    Network as FaNetworkWired,
+} from "lucide-react";
 
-export type MonitorTargetType = "supabase" | "website" | "tcp" | "udp";
+import {
+    type MonitorTargetType,
+    type MonitorProject,
+    type TestResult,
+    type MonitorManagerProps,
+    formatTestDate,
+} from "./monitor/shared";
 
-export interface MonitorProject {
-    id: string;
-    name: string;
-    supabase_url: string;
-    supabase_key?: string | null;
-    type: MonitorTargetType;
-    enabled: boolean;
-    last_tested_at?: string | null;
-    last_ping_ms?: number | null;
-    last_status?: "ok" | "error" | "timeout" | null;
-    last_error?: string | null;
-    created_at?: string;
-    updated_at?: string;
-}
-
-interface TestResult {
-    status: "idle" | "testing" | "ok" | "error" | "timeout";
-    duration?: number;
-    error?: string;
-    timestamp?: number;
-}
-
-interface MonitorManagerProps {
-    authToken: string;
-}
-
-function formatTestDate(dateStr?: string | null): string {
-    if (!dateStr) return "Henüz test edilmedi";
-    try {
-        const d = new Date(dateStr);
-        if (isNaN(d.getTime())) return "Bilinmeyen tarih";
-
-        return d.toLocaleString("tr-TR", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-        });
-    } catch {
-        return dateStr;
-    }
-}
+export type { MonitorTargetType, MonitorProject };
 
 export default function MonitorManager({ authToken }: MonitorManagerProps) {
     const [projects, setProjects] = useState<MonitorProject[]>([]);
@@ -511,9 +474,9 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         }`}
                 >
                     {notification.type === "success" ? (
-                        <FaCheckCircle className="text-xl shrink-0" />
+                        <FaCheckCircle size="1em" className="text-xl shrink-0" />
                     ) : (
-                        <FaTimesCircle className="text-xl shrink-0" />
+                        <FaTimesCircle size="1em" className="text-xl shrink-0" />
                     )}
                     <span className="text-sm font-semibold">{notification.message}</span>
                 </div>
@@ -536,7 +499,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         </div>
                     </div>
                     <div className="w-12 h-12 rounded-xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-xl">
-                        <FaServer />
+                        <FaServer size="1em" />
                     </div>
                 </div>
 
@@ -553,7 +516,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         </p>
                     </div>
                     <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
-                        <FaCheck />
+                        <FaCheck size="1em" />
                     </div>
                 </div>
 
@@ -567,7 +530,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         </p>
                     </div>
                     <div className="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl">
-                        <FaWifi />
+                        <FaWifi size="1em" />
                     </div>
                 </div>
 
@@ -577,11 +540,11 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                             Kesinti Bildirimi
                         </p>
                         <p className="text-sm font-bold mt-1 text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                            <FaBell className="text-emerald-500" /> Resend E-Posta Aktif
+                            <FaBell size="1em" className="text-emerald-500" /> Resend E-Posta Aktif
                         </p>
                     </div>
                     <div className="w-12 h-12 rounded-xl bg-md-tertiary-container/60 text-md-tertiary flex items-center justify-center text-xl">
-                        <FaBell />
+                        <FaBell size="1em" />
                     </div>
                 </div>
             </div>
@@ -590,7 +553,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
             <div className="bg-md-surface-container backdrop-blur-xl p-4 rounded-2xl border border-white/20 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="flex items-center gap-3 w-full md:w-auto flex-1">
                     <div className="relative w-full md:w-72">
-                        <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
+                        <FaSearch size="1em" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-sm" />
                         <input
                             type="text"
                             placeholder="İsim veya URL ara..."
@@ -604,7 +567,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         <button
                             onClick={() => setTypeFilter("all")}
                             className={`px-3 py-1.5 rounded-lg transition-all ${typeFilter === "all"
-                                    ? "bg-white dark:bg-zinc-700 shadow-sm text-md-on-surface"
+                                    ? "bg-white bg-md-surface-container-highest shadow-sm text-md-on-surface"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                         >
@@ -613,38 +576,38 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         <button
                             onClick={() => setTypeFilter("website")}
                             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${typeFilter === "website"
-                                    ? "bg-white dark:bg-zinc-700 shadow-sm text-blue-600 dark:text-blue-400"
+                                    ? "bg-white bg-md-surface-container-highest shadow-sm text-blue-600 dark:text-blue-400"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                         >
-                            <FaGlobe className="text-xs" /> Web ({websiteCount})
+                            <FaGlobe size="1em" className="text-xs" /> Web ({websiteCount})
                         </button>
                         <button
                             onClick={() => setTypeFilter("tcp")}
                             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${typeFilter === "tcp"
-                                    ? "bg-white dark:bg-zinc-700 shadow-sm text-emerald-600 dark:text-emerald-400"
+                                    ? "bg-white bg-md-surface-container-highest shadow-sm text-emerald-600 dark:text-emerald-400"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                         >
-                            <FaServer className="text-xs" /> TCP ({tcpCount})
+                            <FaServer size="1em" className="text-xs" /> TCP ({tcpCount})
                         </button>
                         <button
                             onClick={() => setTypeFilter("udp")}
                             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${typeFilter === "udp"
-                                    ? "bg-white dark:bg-zinc-700 shadow-sm text-amber-600 dark:text-amber-400"
+                                    ? "bg-white bg-md-surface-container-highest shadow-sm text-amber-600 dark:text-amber-400"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                         >
-                            <FaNetworkWired className="text-xs" /> UDP ({udpCount})
+                            <FaNetworkWired size="1em" className="text-xs" /> UDP ({udpCount})
                         </button>
                         <button
                             onClick={() => setTypeFilter("supabase")}
                             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${typeFilter === "supabase"
-                                    ? "bg-white dark:bg-zinc-700 shadow-sm text-md-primary"
+                                    ? "bg-white bg-md-surface-container-highest shadow-sm text-md-primary"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                         >
-                            <FaBolt className="text-xs" /> Supabase ({supabaseCount})
+                            <FaBolt size="1em" className="text-xs" /> Supabase ({supabaseCount})
                         </button>
                     </div>
                 </div>
@@ -656,7 +619,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         className="p-2.5 bg-md-surface-container-high hover:bg-md-surface-container-highest text-md-on-surface rounded-xl text-sm font-bold transition-all disabled:opacity-50 flex items-center gap-2"
                         title="Yenile"
                     >
-                        <FaSync className={isRefreshing ? "animate-spin" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin" : ""} />
                     </button>
 
                     <button
@@ -664,7 +627,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         disabled={isTestingAll || activeCount === 0}
                         className="px-4 py-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-xl text-sm font-bold transition-all disabled:opacity-50 flex items-center gap-2 shadow-sm"
                     >
-                        <FaPlay className={isTestingAll ? "animate-pulse" : "text-xs"} />
+                        <FaPlay size="1em" className={isTestingAll ? "animate-pulse" : "text-xs"} />
                         <span>{isTestingAll ? "Tümü Sınanıyor..." : "Tümünü Sına"}</span>
                     </button>
 
@@ -672,7 +635,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         onClick={() => handleOpenModal()}
                         className="px-5 py-2.5 bg-md-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-none hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
                     >
-                        <FaPlus />
+                        <FaPlus size="1em" />
                         <span>Yeni Hedef Ekle</span>
                     </button>
                 </div>
@@ -687,7 +650,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
             ) : filteredProjects.length === 0 ? (
                 <div className="bg-md-surface-container backdrop-blur-xl p-12 rounded-2xl border border-white/20 shadow-sm flex flex-col items-center justify-center text-center gap-4">
                     <div className="w-16 h-16 rounded-2xl bg-md-surface-container-high flex items-center justify-center text-2xl text-md-on-surface-variant">
-                        <FaServer />
+                        <FaServer size="1em" />
                     </div>
                     <div>
                         <h3 className="text-lg font-bold text-md-on-surface">
@@ -702,9 +665,9 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                     {!searchQuery && (
                         <button
                             onClick={() => handleOpenModal()}
-                            className="mt-2 px-5 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
+                            className="mt-2 px-5 py-2.5 bg-md-surface-container-highest dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
                         >
-                            <FaPlus /> İlk Hedefi Ekle
+                            <FaPlus size="1em" /> İlk Hedefi Ekle
                         </button>
                     )}
                 </div>
@@ -755,13 +718,13 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                     }`}
                                             >
                                                 {isWebsite ? (
-                                                    <FaGlobe className="text-xs" />
+                                                    <FaGlobe size="1em" className="text-xs" />
                                                 ) : isTcp ? (
-                                                    <FaServer className="text-xs" />
+                                                    <FaServer size="1em" className="text-xs" />
                                                 ) : isUdp ? (
-                                                    <FaNetworkWired className="text-xs" />
+                                                    <FaNetworkWired size="1em" className="text-xs" />
                                                 ) : (
-                                                    <FaBolt className="text-xs" />
+                                                    <FaBolt size="1em" className="text-xs" />
                                                 )}
                                                 {isWebsite
                                                     ? "Web Sitesi"
@@ -785,7 +748,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                 <span
                                                     className={`w-1.5 h-1.5 rounded-full ${project.enabled
                                                             ? "bg-emerald-500 animate-pulse"
-                                                            : "bg-gray-400"
+                                                            : "bg-md-outline"
                                                         }`}
                                                 />
                                                 {project.enabled ? "Aktif" : "Pasif"}
@@ -814,7 +777,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                             className="p-2 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high rounded-xl text-sm transition-all"
                                             title="Düzenle"
                                         >
-                                            <FaEdit />
+                                            <FaEdit size="1em" />
                                         </button>
 
                                         <button
@@ -822,19 +785,19 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                             className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl text-sm transition-all"
                                             title="Sil"
                                         >
-                                            <FaTrash />
+                                            <FaTrash size="1em" />
                                         </button>
                                     </div>
                                 </div>
 
                                 {/* URL & Payload / Key Details */}
-                                <div className="space-y-2 bg-gray-50/80 dark:bg-black/30 p-3 rounded-xl border border-md-outline-variant/30/60 text-xs">
+                                <div className="space-y-2 bg-md-surface-container-low dark:bg-black/30 p-3 rounded-xl border border-md-outline-variant/30/60 text-xs">
                                     <div className="flex items-center justify-between gap-2">
                                         <span className="text-md-on-surface-variant font-semibold w-12 flex-shrink-0">
                                             {isTcp || isUdp ? "Host:" : "URL:"}
                                         </span>
                                         {isTcp || isUdp ? (
-                                            <span className="font-mono text-gray-700 dark:text-zinc-300 truncate flex-1">
+                                            <span className="font-mono text-md-on-surface text-md-on-surface truncate flex-1">
                                                 {project.supabase_url}
                                             </span>
                                         ) : (
@@ -842,7 +805,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                 href={project.supabase_url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="font-mono text-gray-700 dark:text-zinc-300 truncate hover:text-md-primary transition-colors flex-1"
+                                                className="font-mono text-md-on-surface text-md-on-surface truncate hover:text-md-primary transition-colors flex-1"
                                             >
                                                 {project.supabase_url}
                                             </a>
@@ -852,13 +815,13 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                 onClick={() =>
                                                     handleCopy(project.supabase_url, `url-${project.id}`)
                                                 }
-                                                className="p-1 text-md-on-surface-variant hover:text-gray-700 dark:hover:text-zinc-200 transition-colors"
+                                                className="p-1 text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface transition-colors"
                                                 title="Kopyala"
                                             >
                                                 {copiedId === `url-${project.id}` ? (
-                                                    <FaCheck className="text-emerald-500" />
+                                                    <FaCheck size="1em" className="text-emerald-500" />
                                                 ) : (
-                                                    <FaCopy />
+                                                    <FaCopy size="1em" />
                                                 )}
                                             </button>
                                             {!isTcp && !isUdp && (
@@ -866,10 +829,10 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                     href={project.supabase_url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="p-1 text-md-on-surface-variant hover:text-gray-700 dark:hover:text-zinc-200 transition-colors"
+                                                    className="p-1 text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface transition-colors"
                                                     title="Tarayıcıda Aç"
                                                 >
-                                                    <FaExternalLinkAlt className="text-[10px]" />
+                                                    <FaExternalLinkAlt size="1em" className="text-[10px]" />
                                                 </a>
                                             )}
                                         </div>
@@ -880,7 +843,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                             <span className="text-md-on-surface-variant font-semibold w-12 flex-shrink-0">
                                                 Payload:
                                             </span>
-                                            <span className="font-mono text-gray-700 dark:text-zinc-300 truncate flex-1 select-all">
+                                            <span className="font-mono text-md-on-surface text-md-on-surface truncate flex-1 select-all">
                                                 {project.supabase_key}
                                             </span>
                                             <div className="flex items-center gap-1">
@@ -891,13 +854,13 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                             `payload-${project.id}`,
                                                         )
                                                     }
-                                                    className="p-1 text-md-on-surface-variant hover:text-gray-700 dark:hover:text-zinc-200 transition-colors"
+                                                    className="p-1 text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface transition-colors"
                                                     title="Payload Kopyala"
                                                 >
                                                     {copiedId === `payload-${project.id}` ? (
-                                                        <FaCheck className="text-emerald-500" />
+                                                        <FaCheck size="1em" className="text-emerald-500" />
                                                     ) : (
-                                                        <FaCopy />
+                                                        <FaCopy size="1em" />
                                                     )}
                                                 </button>
                                             </div>
@@ -909,7 +872,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                             <span className="text-md-on-surface-variant font-semibold w-12 flex-shrink-0">
                                                 Key:
                                             </span>
-                                            <span className="font-mono text-gray-700 dark:text-zinc-300 truncate flex-1 select-all">
+                                            <span className="font-mono text-md-on-surface text-md-on-surface truncate flex-1 select-all">
                                                 {isRevealed
                                                     ? project.supabase_key || "—"
                                                     : "•".repeat(24)}
@@ -917,10 +880,10 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                             <div className="flex items-center gap-1">
                                                 <button
                                                     onClick={() => toggleRevealKey(project.id)}
-                                                    className="p-1 text-md-on-surface-variant hover:text-gray-700 dark:hover:text-zinc-200 transition-colors"
+                                                    className="p-1 text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface transition-colors"
                                                     title={isRevealed ? "Gizle" : "Göster"}
                                                 >
-                                                    {isRevealed ? <FaEyeSlash /> : <FaEye />}
+                                                    {isRevealed ? <FaEyeSlash size="1em" /> : <FaEye size="1em" />}
                                                 </button>
                                                 <button
                                                     onClick={() =>
@@ -929,13 +892,13 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                             `key-${project.id}`,
                                                         )
                                                     }
-                                                    className="p-1 text-md-on-surface-variant hover:text-gray-700 dark:hover:text-zinc-200 transition-colors"
+                                                    className="p-1 text-md-on-surface-variant hover:text-md-on-surface hover:text-md-on-surface transition-colors"
                                                     title="Key Kopyala"
                                                 >
                                                     {copiedId === `key-${project.id}` ? (
-                                                        <FaCheck className="text-emerald-500" />
+                                                        <FaCheck size="1em" className="text-emerald-500" />
                                                     ) : (
-                                                        <FaCopy />
+                                                        <FaCopy size="1em" />
                                                     )}
                                                 </button>
                                             </div>
@@ -949,8 +912,8 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                         <span className="text-md-on-surface-variant font-semibold block text-[11px]">
                                             Son Test Tarihi:
                                         </span>
-                                        <span className="font-medium text-gray-700 dark:text-zinc-300 flex items-center gap-1 mt-0.5">
-                                            <FaClock className="text-[10px] text-md-on-surface-variant" />
+                                        <span className="font-medium text-md-on-surface text-md-on-surface flex items-center gap-1 mt-0.5">
+                                            <FaClock size="1em" className="text-[10px] text-md-on-surface-variant" />
                                             {formatTestDate(project.last_tested_at)}
                                         </span>
                                     </div>
@@ -980,7 +943,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                 {/* Last Error Message Alert */}
                                 {currentError && (
                                     <div className="bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 p-2 rounded-xl text-xs flex items-center gap-2">
-                                        <FaExclamationTriangle className="shrink-0 text-sm" />
+                                        <FaExclamationTriangle size="1em" className="shrink-0 text-sm" />
                                         <span className="truncate" title={currentError}>
                                             {currentError}
                                         </span>
@@ -992,17 +955,17 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                     <div className="flex items-center gap-2 text-xs">
                                         {test?.status === "testing" ? (
                                             <span className="flex items-center gap-1.5 text-md-primary font-medium">
-                                                <FaSync className="animate-spin text-xs" />
+                                                <FaSync size="1em" className="animate-spin text-xs" />
                                                 Kontrol yapılıyor...
                                             </span>
                                         ) : currentStatus === "ok" ? (
                                             <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-lg">
-                                                <FaCheckCircle />
+                                                <FaCheckCircle size="1em" />
                                                 Çalışıyor ({currentDuration || 0}ms)
                                             </span>
                                         ) : currentStatus === "timeout" ? (
                                             <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold bg-amber-500/10 px-2.5 py-1 rounded-lg">
-                                                <FaClock />
+                                                <FaClock size="1em" />
                                                 Zaman Aşımı
                                             </span>
                                         ) : currentStatus === "error" ? (
@@ -1010,12 +973,12 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                 className="flex items-center gap-1.5 text-red-600 dark:text-red-400 font-bold bg-red-500/10 px-2.5 py-1 rounded-lg truncate max-w-[200px]"
                                                 title={currentError || "Hata"}
                                             >
-                                                <FaTimesCircle />
+                                                <FaTimesCircle size="1em" />
                                                 {currentError || "Hata"}
                                             </span>
                                         ) : (
                                             <span className="text-md-on-surface-variant font-medium flex items-center gap-1">
-                                                <FaClock className="text-[10px]" />
+                                                <FaClock size="1em" className="text-[10px]" />
                                                 Henüz sınanmadı
                                             </span>
                                         )}
@@ -1024,9 +987,9 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                     <button
                                         onClick={() => handleTestProject(project)}
                                         disabled={test?.status === "testing" || isTestingAll}
-                                        className="px-3.5 py-1.5 bg-md-surface-container-high hover:bg-violet-600 hover:text-white dark:hover:bg-violet-600 text-md-on-surface rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-50"
+                                        className="px-3.5 py-1.5 bg-md-surface-container-high hover:bg-md-primary hover:text-white dark:hover:bg-md-primary text-md-on-surface rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-50"
                                     >
-                                        <FaPlay className="text-[10px]" />
+                                        <FaPlay size="1em" className="text-[10px]" />
                                         <span>Sına</span>
                                     </button>
                                 </div>
@@ -1043,7 +1006,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center text-lg">
-                                    {editingProject ? <FaEdit /> : <FaPlus />}
+                                    {editingProject ? <FaEdit size="1em" /> : <FaPlus size="1em" />}
                                 </div>
                                 <div>
                                     <h2 className="text-xl font-bold text-md-on-surface">
@@ -1056,9 +1019,9 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                             </div>
                             <button
                                 onClick={() => setIsModalOpen(false)}
-                                className="p-2 text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-zinc-200 rounded-xl hover:bg-md-surface-container-high transition-all"
+                                className="p-2 text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface rounded-xl hover:bg-md-surface-container-high transition-all"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         </div>
 
@@ -1078,7 +1041,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                         }
                                         className={`p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${formData.type === "website"
                                                 ? "border-blue-500 bg-blue-500/10 ring-2 ring-blue-500/20 shadow-sm"
-                                                : "border-md-outline-variant/40 hover:border-gray-300 dark:hover:border-zinc-700 bg-white/40 dark:bg-zinc-800/40"
+                                                : "border-md-outline-variant/40 hover:border-md-outline-variant dark:hover:border-zinc-700 bg-white/40 bg-md-surface-container-low"
                                             }`}
                                     >
                                         <div
@@ -1087,7 +1050,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                     : "bg-md-surface-container-high text-md-on-surface-variant"
                                                 }`}
                                         >
-                                            <FaGlobe />
+                                            <FaGlobe size="1em" />
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-sm font-bold text-md-on-surface truncate">
@@ -1109,7 +1072,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                         }
                                         className={`p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${formData.type === "tcp"
                                                 ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20 shadow-sm"
-                                                : "border-md-outline-variant/40 hover:border-gray-300 dark:hover:border-zinc-700 bg-white/40 dark:bg-zinc-800/40"
+                                                : "border-md-outline-variant/40 hover:border-md-outline-variant dark:hover:border-zinc-700 bg-white/40 bg-md-surface-container-low"
                                             }`}
                                     >
                                         <div
@@ -1118,7 +1081,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                     : "bg-md-surface-container-high text-md-on-surface-variant"
                                                 }`}
                                         >
-                                            <FaServer />
+                                            <FaServer size="1em" />
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-sm font-bold text-md-on-surface truncate">
@@ -1140,7 +1103,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                         }
                                         className={`p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${formData.type === "udp"
                                                 ? "border-amber-500 bg-amber-500/10 ring-2 ring-amber-500/20 shadow-sm"
-                                                : "border-md-outline-variant/40 hover:border-gray-300 dark:hover:border-zinc-700 bg-white/40 dark:bg-zinc-800/40"
+                                                : "border-md-outline-variant/40 hover:border-md-outline-variant dark:hover:border-zinc-700 bg-white/40 bg-md-surface-container-low"
                                             }`}
                                     >
                                         <div
@@ -1149,7 +1112,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                     : "bg-md-surface-container-high text-md-on-surface-variant"
                                                 }`}
                                         >
-                                            <FaNetworkWired />
+                                            <FaNetworkWired size="1em" />
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-sm font-bold text-md-on-surface truncate">
@@ -1171,7 +1134,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                         }
                                         className={`p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${formData.type === "supabase"
                                                 ? "border-md-primary bg-md-primary/10 ring-2 ring-md-primary/20 shadow-sm"
-                                                : "border-md-outline-variant/40 hover:border-gray-300 dark:hover:border-zinc-700 bg-white/40 dark:bg-zinc-800/40"
+                                                : "border-md-outline-variant/40 hover:border-md-outline-variant dark:hover:border-zinc-700 bg-white/40 bg-md-surface-container-low"
                                             }`}
                                     >
                                         <div
@@ -1180,7 +1143,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                                     : "bg-md-surface-container-high text-md-on-surface-variant"
                                                 }`}
                                         >
-                                            <FaBolt />
+                                            <FaBolt size="1em" />
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-sm font-bold text-md-on-surface truncate">
@@ -1271,7 +1234,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                             ) : formData.type === "udp" ? (
                                 <div className="space-y-2">
                                     <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-700 dark:text-amber-300 flex items-center gap-2.5">
-                                        <FaNetworkWired className="shrink-0 text-sm" />
+                                        <FaNetworkWired size="1em" className="shrink-0 text-sm" />
                                         <span>
                                             UDP paket sorgusu ile gecikme (ms) ölçülür. QUIC/Hytale (5520), DNS (53), NTP (123) ve Bedrock (19132) otomatik algılanır.
                                         </span>
@@ -1296,14 +1259,14 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                 </div>
                             ) : formData.type === "tcp" ? (
                                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2.5">
-                                    <FaServer className="shrink-0 text-sm" />
+                                    <FaServer size="1em" className="shrink-0 text-sm" />
                                     <span>
                                         TCP soket pingi ile port erişilebilirliği ve gecikme süresi (ms) ölçülür (SSH 22, Web 443, Minecraft 25565 vb.).
                                     </span>
                                 </div>
                             ) : (
                                 <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-xs text-blue-700 dark:text-blue-300 flex items-center gap-2.5">
-                                    <FaGlobe className="shrink-0 text-sm" />
+                                    <FaGlobe size="1em" className="shrink-0 text-sm" />
                                     <span>
                                         Web siteleri ve HTTP servisleri için durum kodu ve yanıt süresi (ping) ölçülür.
                                     </span>
@@ -1313,7 +1276,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                             {/* Enabled Switch */}
                             <div className="flex items-center justify-between p-3.5 bg-md-surface-container-low rounded-xl border border-md-outline-variant/40">
                                 <div>
-                                    <p className="text-sm font-bold text-gray-800 dark:text-zinc-200">
+                                    <p className="text-sm font-bold text-md-on-surface dark:text-zinc-200">
                                         İzleme Durumu
                                     </p>
                                     <p className="text-xs text-md-on-surface-variant">
@@ -1325,7 +1288,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                     onClick={() =>
                                         setFormData({ ...formData, enabled: !formData.enabled })
                                     }
-                                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${formData.enabled ? "bg-emerald-500" : "bg-gray-300 dark:bg-zinc-700"
+                                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${formData.enabled ? "bg-emerald-500" : "bg-md-surface-container-highest bg-md-surface-container-highest"
                                         }`}
                                 >
                                     <span
@@ -1347,7 +1310,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                     }
                                     className="px-4 py-2 bg-md-surface-container-high hover:bg-md-surface-container-highest text-xs font-bold rounded-xl transition-all disabled:opacity-50 flex items-center gap-1.5"
                                 >
-                                    <FaPlay className="text-[10px]" />
+                                    <FaPlay size="1em" className="text-[10px]" />
                                     <span>
                                         {modalTestResult.status === "testing"
                                             ? "Sınanıyor..."
@@ -1357,7 +1320,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
 
                                 {modalTestResult.status === "ok" && (
                                     <span className="text-xs text-emerald-500 font-bold flex items-center gap-1">
-                                        <FaCheckCircle /> Yanıt Alındı ({modalTestResult.duration}ms)
+                                        <FaCheckCircle size="1em" /> Yanıt Alındı ({modalTestResult.duration}ms)
                                     </span>
                                 )}
                                 {modalTestResult.status === "error" && (
@@ -1365,12 +1328,12 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                         className="text-xs text-red-500 font-bold flex items-center gap-1 truncate max-w-[200px]"
                                         title={modalTestResult.error}
                                     >
-                                        <FaTimesCircle /> {modalTestResult.error || "Hata"}
+                                        <FaTimesCircle size="1em" /> {modalTestResult.error || "Hata"}
                                     </span>
                                 )}
                                 {modalTestResult.status === "timeout" && (
                                     <span className="text-xs text-amber-500 font-bold flex items-center gap-1">
-                                        <FaClock /> Zaman aşımı
+                                        <FaClock size="1em" /> Zaman aşımı
                                     </span>
                                 )}
                             </div>
@@ -1380,23 +1343,23 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="px-5 py-2.5 rounded-xl text-sm font-bold text-md-on-surface-variant dark:text-zinc-400 hover:bg-md-surface-container-high transition-all"
+                                    className="px-5 py-2.5 rounded-xl text-sm font-bold text-md-on-surface-variant text-md-on-surface-variant hover:bg-md-surface-container-high transition-all"
                                 >
                                     Vazgeç
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="px-6 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center gap-2 shadow-lg"
+                                    className="px-6 py-2.5 bg-md-surface-container-highest dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center gap-2 shadow-lg"
                                 >
                                     {isSubmitting ? (
                                         <>
-                                            <FaSync className="animate-spin text-xs" />
+                                            <FaSync size="1em" className="animate-spin text-xs" />
                                             <span>Kaydediliyor...</span>
                                         </>
                                     ) : (
                                         <>
-                                            <FaCheck />
+                                            <FaCheck size="1em" />
                                             <span>{editingProject ? "Güncelle" : "Kaydet"}</span>
                                         </>
                                     )}
@@ -1412,7 +1375,7 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-fade-in">
                     <div className="w-full max-w-md bg-md-surface-container rounded-3xl border border-white/20 shadow-2xl p-6 md:p-8 flex flex-col items-center text-center gap-5">
                         <div className="w-16 h-16 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center text-2xl">
-                            <FaExclamationTriangle />
+                            <FaExclamationTriangle size="1em" />
                         </div>
                         <div>
                             <h3 className="text-xl font-bold text-md-on-surface">
@@ -1441,12 +1404,12 @@ export default function MonitorManager({ authToken }: MonitorManagerProps) {
                             >
                                 {isDeleting ? (
                                     <>
-                                        <FaSync className="animate-spin text-xs" />
+                                        <FaSync size="1em" className="animate-spin text-xs" />
                                         <span>Siliniyor...</span>
                                     </>
                                 ) : (
                                     <>
-                                        <FaTrash />
+                                        <FaTrash size="1em" />
                                         <span>Evet, Sil</span>
                                     </>
                                 )}

@@ -4,118 +4,56 @@ import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import { buildCsvContent } from "@/lib/csv";
 import {
-    FaChartBar,
-    FaChartLine,
-    FaUser,
-    FaMobileAlt,
-    FaClock,
-    FaSync,
-    FaSearch,
-    FaFilter,
-    FaTrash,
-    FaCopy,
-    FaCheck,
-    FaTimes,
-    FaApple,
-    FaAndroid,
-    FaWindows,
-    FaLinux,
-    FaGlobe,
-    FaBolt,
-    FaHistory,
-    FaChevronLeft,
-    FaChevronRight,
-    FaFileCsv,
-    FaFileCode,
-    FaLayerGroup,
-    FaLaptop,
-    FaBug,
-    FaMagic,
-    FaRobot,
-    FaRoute,
-    FaExternalLinkAlt,
-    FaCodeBranch,
-    FaShieldAlt,
-    FaDesktop,
-    FaTabletAlt
-} from "react-icons/fa";
+    BarChart3 as FaChartBar,
+    TrendingUp as FaChartLine,
+    User as FaUser,
+    Smartphone as FaMobileAlt,
+    Clock as FaClock,
+    RefreshCw as FaSync,
+    Search as FaSearch,
+    Filter as FaFilter,
+    Trash2 as FaTrash,
+    Copy as FaCopy,
+    Check as FaCheck,
+    X as FaTimes,
+    Smartphone as FaApple,
+    Smartphone as FaAndroid,
+    Monitor as FaWindows,
+    Terminal as FaLinux,
+    Globe as FaGlobe,
+    Zap as FaBolt,
+    History as FaHistory,
+    ChevronLeft as FaChevronLeft,
+    ChevronRight as FaChevronRight,
+    FileSpreadsheet as FaFileCsv,
+    FileCode2 as FaFileCode,
+    Layers as FaLayerGroup,
+    Laptop as FaLaptop,
+    Bug as FaBug,
+    Sparkles as FaMagic,
+    Bot as FaRobot,
+    Route as FaRoute,
+    ExternalLink as FaExternalLinkAlt,
+    GitBranch as FaCodeBranch,
+    ShieldCheck as FaShieldAlt,
+    Monitor as FaDesktop,
+    Tablet as FaTabletAlt,
+} from "lucide-react";
 
 // ============================================================================
 // Types
 // ============================================================================
 
-export interface LogMetadata {
-    country?: string;
-    city?: string;
-    region?: string;
-    path?: string;
-    referrer?: string;
-    title?: string;
-    screen?: string;
-    language?: string;
-    app_version?: string;
-    is_debug?: boolean;
-    client_timestamp?: string;
-    [key: string]: unknown;
-}
+import {
+    type LogMetadata,
+    type AppLog,
+    type UserProfileInfo,
+    type AnalyticsManagerProps,
+    getCountryFlag,
+    COUNTRY_NAMES,
+} from "./analytics/shared";
 
-export interface AppLog {
-    id: string;
-    uid: string;
-    timestamp: string;
-    event: string;
-    platform: string;
-    app_name?: string;
-    metadata?: LogMetadata;
-    ip_address?: string;
-    user_agent?: string;
-    created_at?: string;
-}
-
-export interface UserProfileInfo {
-    name: string;
-    email?: string;
-    avatar_url?: string;
-}
-
-interface AnalyticsManagerProps {
-    authToken: string;
-    onNavigate?: (moduleId: string) => void;
-}
-
-// Country Code to Flag emoji helper
-function getCountryFlag(code?: string): string {
-    if (!code || code.length !== 2) return "🌐";
-    try {
-        const upper = code.toUpperCase();
-        return String.fromCodePoint(...[...upper].map(c => 127397 + c.charCodeAt(0)));
-    } catch {
-        return "🌐";
-    }
-}
-
-const COUNTRY_NAMES: Record<string, string> = {
-    TR: "Türkiye",
-    US: "ABD",
-    DE: "Almanya",
-    GB: "Birleşik Krallık",
-    FR: "Fransa",
-    NL: "Hollanda",
-    AZ: "Azerbaycan",
-    RU: "Rusya",
-    IT: "İtalya",
-    ES: "İspanya",
-    CA: "Kanada",
-    BR: "Brezilya",
-    IN: "Hindistan",
-    UA: "Ukrayna",
-    PL: "Polonya",
-    SE: "İsveç",
-    CH: "İsviçre",
-    AT: "Avusturya",
-    BE: "Belçika",
-    CY: "Kıbrıs"
-};
+export type { LogMetadata, AppLog, UserProfileInfo };
 
 // ============================================================================
 // Component
@@ -274,18 +212,18 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             return { name: "iOS", icon: FaApple, color: "text-blue-500 bg-blue-500/10 border-blue-500/20" };
         }
         if (p.includes("web") || ua.includes("mozilla") || ua.includes("chrome") || ua.includes("safari")) {
-            return { name: "Web", icon: FaGlobe, color: "text-md-primary bg-indigo-500/10 border-indigo-500/20" };
+            return { name: "Web", icon: FaGlobe, color: "text-md-primary bg-md-primary-container/60 border-md-primary/30" };
         }
         if (p.includes("windows") || ua.includes("windows")) {
             return { name: "Windows", icon: FaWindows, color: "text-sky-500 bg-sky-500/10 border-sky-500/20" };
         }
         if (p.includes("mac") || ua.includes("macintosh")) {
-            return { name: "macOS", icon: FaApple, color: "text-zinc-500 bg-zinc-500/10 border-zinc-500/20" };
+            return { name: "macOS", icon: FaApple, color: "text-md-on-surface-variant bg-md-surface-container-high border-md-outline-variant/40" };
         }
         if (p.includes("linux") || ua.includes("linux")) {
             return { name: "Linux", icon: FaLinux, color: "text-amber-500 bg-amber-500/10 border-amber-500/20" };
         }
-        return { name: platform || "Bilinmiyor", icon: FaLaptop, color: "text-md-on-surface-variant bg-gray-500/10 border-gray-500/20" };
+        return { name: platform || "Bilinmiyor", icon: FaLaptop, color: "text-md-on-surface-variant bg-md-surface-container-high border-md-outline-variant/40" };
     };
 
     // Helper: Parse Browser & Device
@@ -320,7 +258,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             return "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20";
         }
         if (ev.includes("page_view") || ev.includes("view") || ev.includes("route")) {
-            return "bg-indigo-500/10 text-md-primary border-indigo-500/20";
+            return "bg-md-primary-container/60 text-md-primary border-md-primary/30";
         }
         if (ev.includes("login") || ev.includes("auth") || ev.includes("success") || ev.includes("complete")) {
             return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20";
@@ -1029,8 +967,8 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             {/* Top Control Bar */}
             <div className="bg-md-surface-container backdrop-blur-2xl p-5 md:p-6 rounded-3xl border border-white/20 dark:border-white/10 shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 w-full">
                 <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-lg shadow-none shrink-0">
-                        <FaChartBar />
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr bg-md-primary text-white flex items-center justify-center text-xl shadow-lg shadow-none shrink-0">
+                        <FaChartBar size="1em" />
                     </div>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -1061,7 +999,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         className="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-md-primary hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md shadow-none active:scale-95 transition-all disabled:opacity-50"
                         title="Gemini AI ile son verileri analiz et ve özet rapor al"
                     >
-                        <FaMagic className={isAiLoading ? "animate-spin" : ""} />
+                        <FaMagic size="1em" className={isAiLoading ? "animate-spin" : ""} />
                         <span>{isAiLoading ? "Analiz Ediliyor..." : "AI Raporu Al"}</span>
                     </button>
 
@@ -1071,7 +1009,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             className="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border bg-red-500/10 text-red-500 dark:text-red-400 border-red-500/20 hover:bg-red-500/20 transition-all"
                             title="Hata Analizi sekmesine git"
                         >
-                            <FaBug />
+                            <FaBug size="1em" />
                             <span>Hata Analizi</span>
                         </button>
                     )}
@@ -1086,7 +1024,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         }`}
                         title="30 saniyede bir otomatik yenile"
                     >
-                        <FaSync className={`text-xs ${autoRefresh ? "animate-spin" : ""}`} />
+                        <FaSync size="1em" className={`text-xs ${autoRefresh ? "animate-spin" : ""}`} />
                         <span>Oto-Yenile</span>
                     </button>
 
@@ -1108,9 +1046,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     <button
                         onClick={() => fetchLogs()}
                         disabled={isLoading || isRefreshing}
-                        className="px-3.5 py-2 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-100 text-white dark:text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-50 flex items-center gap-2"
+                        className="px-3.5 py-2 bg-md-surface-container-highest hover:bg-black dark:bg-white dark:hover:bg-md-surface-container-high text-white dark:text-black rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 disabled:opacity-50 flex items-center gap-2"
                     >
-                        <FaSync className={isRefreshing ? "animate-spin" : ""} />
+                        <FaSync size="1em" className={isRefreshing ? "animate-spin" : ""} />
                         <span>{isRefreshing ? "Yenileniyor..." : "Yenile"}</span>
                     </button>
 
@@ -1122,16 +1060,16 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             className="px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
                             title="Filtrelenen verileri CSV formatında indir"
                         >
-                            <FaFileCsv className="text-sm" />
+                            <FaFileCsv size="1em" className="text-sm" />
                             <span className="hidden sm:inline">CSV</span>
                         </button>
                         <button
                             onClick={exportJSON}
                             disabled={filteredLogs.length === 0}
-                            className="px-3 py-2 bg-md-primary-container/40 hover:bg-violet-100 dark:hover:bg-violet-900/40 text-md-on-primary-container border border-md-primary/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
+                            className="px-3 py-2 bg-md-primary-container/40 hover:bg-md-primary-container dark:hover:bg-md-primary-container text-md-on-primary-container border border-md-primary/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
                             title="Filtrelenen verileri JSON formatında indir"
                         >
-                            <FaFileCode className="text-sm" />
+                            <FaFileCode size="1em" className="text-sm" />
                             <span className="hidden sm:inline">JSON</span>
                         </button>
                     </div>
@@ -1141,7 +1079,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             {/* Multi-App Switcher Pills (Wrap into rows) */}
             <div className="bg-md-surface-container backdrop-blur-2xl p-3.5 md:p-4 rounded-3xl border border-white/20 dark:border-white/10 shadow-md flex flex-wrap items-center gap-2 w-full">
                 <span className="text-xs font-bold text-md-on-surface-variant uppercase tracking-wider pl-1 pr-1.5 flex items-center gap-1.5 py-1">
-                    <FaLayerGroup className="text-md-primary" /> Uygulama:
+                    <FaLayerGroup size="1em" className="text-md-primary" /> Uygulama:
                 </span>
 
                 {/* All Apps Pill */}
@@ -1153,7 +1091,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             : "bg-md-surface-container-high text-md-on-surface hover:bg-md-surface-container-highest"
                     }`}
                 >
-                    <FaGlobe />
+                    <FaGlobe size="1em" />
                     <span>Tüm Uygulamalar (Global Hub)</span>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] ${selectedApp === "all" ? "bg-white/20 text-white" : "bg-md-surface-container-highest text-md-on-surface-variant"}`}>
                         {logs.length}
@@ -1187,7 +1125,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     <div className="flex items-center justify-between mb-3">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Tekil Kullanıcı</span>
                         <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-sm shadow-inner shrink-0">
-                            <FaUser />
+                            <FaUser size="1em" />
                         </div>
                     </div>
                     <div className="text-2xl md:text-3xl font-black text-md-on-surface tracking-tight">
@@ -1195,7 +1133,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     </div>
                     <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                         <span className="flex items-center gap-1 truncate">
-                            <FaBolt className="text-[10px]" /> Bugün: {metrics.uniqueUsersToday}
+                            <FaBolt size="1em" className="text-[10px]" /> Bugün: {metrics.uniqueUsersToday}
                         </span>
                         <span className="text-md-on-surface-variant text-[10px]">%{metrics.stickinessPct} aktiflik</span>
                     </div>
@@ -1203,18 +1141,18 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                 {/* 2. Total Events & Growth */}
                 <div className="bg-md-surface-container backdrop-blur-xl p-5 rounded-3xl border border-white/20 dark:border-white/10 shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl -mr-6 -mt-6 pointer-events-none group-hover:bg-purple-500/20 transition-all" />
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-md-tertiary-container/60 rounded-full blur-2xl -mr-6 -mt-6 pointer-events-none group-hover:bg-md-tertiary-container/500/20 transition-all" />
                     <div className="flex items-center justify-between mb-3">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Toplam Olay</span>
-                        <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-sm shadow-inner shrink-0">
-                            <FaChartBar />
+                        <div className="w-9 h-9 rounded-xl bg-md-tertiary-container/60 text-md-tertiary flex items-center justify-center text-sm shadow-inner shrink-0">
+                            <FaChartBar size="1em" />
                         </div>
                     </div>
                     <div className="text-2xl md:text-3xl font-black text-md-on-surface tracking-tight">
                         {metrics.totalLogs.toLocaleString("tr-TR")}
                     </div>
-                    <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-purple-600 dark:text-purple-400 truncate">
-                        <FaHistory className="text-[10px] shrink-0" />
+                    <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-md-tertiary text-md-tertiary truncate">
+                        <FaHistory size="1em" className="text-[10px] shrink-0" />
                         <span className="truncate">
                             {dailyTrendData.growthDelta >= 0 ? `+${dailyTrendData.growthDelta}% son periyot` : `${dailyTrendData.growthDelta}% son periyot`}
                         </span>
@@ -1228,7 +1166,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         <span className="text-xs font-semibold text-md-on-surface-variant">Canlı Nabız</span>
                         <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-sm shadow-inner shrink-0 relative">
                             <span className="absolute w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                            <FaBolt />
+                            <FaBolt size="1em" />
                         </div>
                     </div>
                     <div className="text-2xl md:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight flex items-center gap-2">
@@ -1246,9 +1184,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     <div className="flex items-center justify-between mb-3">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Lider Platform</span>
                         <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-sm shadow-inner shrink-0">
-                            {metrics.topPlatform?.name.toLowerCase().includes("android") ? <FaAndroid /> :
-                             metrics.topPlatform?.name.toLowerCase().includes("ios") ? <FaApple /> :
-                             <FaGlobe />}
+                            {metrics.topPlatform?.name.toLowerCase().includes("android") ? <FaAndroid size="1em" /> :
+                             metrics.topPlatform?.name.toLowerCase().includes("ios") ? <FaApple size="1em" /> :
+                             <FaGlobe size="1em" />}
                         </div>
                     </div>
                     <div className="text-xl md:text-2xl font-black text-md-on-surface tracking-tight truncate capitalize">
@@ -1265,7 +1203,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     <div className="flex items-center justify-between mb-3">
                         <span className="text-xs font-semibold text-md-on-surface-variant">Ziyaretçi Ülkesi</span>
                         <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-sm shadow-inner shrink-0">
-                            <FaGlobe />
+                            <FaGlobe size="1em" />
                         </div>
                     </div>
                     <div className="text-xl md:text-2xl font-black text-md-on-surface tracking-tight flex items-center gap-2 truncate">
@@ -1281,7 +1219,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             {/* Visual Analytics & Charts Section */}
             <div className="bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-lg p-5 md:p-6 flex flex-col gap-5 w-full">
                 {/* Chart Header & Tabs */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-100 dark:border-white/5 pb-4 w-full">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-md-outline-variant/30 dark:border-white/5 pb-4 w-full">
                     <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-md-on-surface">Gelişmiş Görsel İstatistikler</span>
                         <span className="text-xs text-md-on-surface-variant font-medium">({filteredLogs.length} veri noktası)</span>
@@ -1292,55 +1230,55 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             onClick={() => setActiveChartTab("trend")}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                 activeChartTab === "trend"
-                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                             }`}
                         >
-                            <FaChartLine className="text-md-primary" />
+                            <FaChartLine size="1em" className="text-md-primary" />
                             <span>Aktivite Eğrisi</span>
                         </button>
                         <button
                             onClick={() => setActiveChartTab("hourly")}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                 activeChartTab === "hourly"
-                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                             }`}
                         >
-                            <FaClock className="text-amber-500" />
+                            <FaClock size="1em" className="text-amber-500" />
                             <span>24s Yoğunluk</span>
                         </button>
                         <button
                             onClick={() => setActiveChartTab("platforms")}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                 activeChartTab === "platforms"
-                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                             }`}
                         >
-                            <FaLaptop className="text-blue-500" />
+                            <FaLaptop size="1em" className="text-blue-500" />
                             <span>Platformlar</span>
                         </button>
                         <button
                             onClick={() => setActiveChartTab("events")}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                 activeChartTab === "events"
-                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                             }`}
                         >
-                            <FaBolt className="text-md-tertiary" />
+                            <FaBolt size="1em" className="text-md-tertiary" />
                             <span>Olaylar</span>
                         </button>
                         <button
                             onClick={() => setActiveChartTab("geo")}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                 activeChartTab === "geo"
-                                    ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                    ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                     : "text-md-on-surface-variant hover:text-md-on-surface"
                             }`}
                         >
-                            <FaGlobe className="text-emerald-500" />
+                            <FaGlobe size="1em" className="text-emerald-500" />
                             <span>Coğrafya</span>
                         </button>
                         {(selectedApp === "website" || selectedApp === "all") && (
@@ -1348,11 +1286,11 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 onClick={() => setActiveChartTab("pages")}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                     activeChartTab === "pages"
-                                        ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                        ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                         : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                             >
-                                <FaRoute className="text-md-primary" />
+                                <FaRoute size="1em" className="text-md-primary" />
                                 <span>Web Sayfaları</span>
                             </button>
                         )}
@@ -1361,11 +1299,11 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 onClick={() => setActiveChartTab("mobile")}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                                     activeChartTab === "mobile"
-                                        ? "bg-white dark:bg-zinc-700 text-md-on-surface shadow-sm"
+                                        ? "bg-white bg-md-surface-container-highest text-md-on-surface shadow-sm"
                                         : "text-md-on-surface-variant hover:text-md-on-surface"
                                 }`}
                             >
-                                <FaMobileAlt className="text-teal-500" />
+                                <FaMobileAlt size="1em" className="text-teal-500" />
                                 <span>Uygulama Sürümleri</span>
                             </button>
                         )}
@@ -1394,7 +1332,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             </div>
                             <div className="flex items-center gap-3">
                                 <span className="flex items-center gap-1.5">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-violet-600" /> Toplam Olay
+                                    <span className="w-2.5 h-2.5 rounded-full bg-md-primary" /> Toplam Olay
                                 </span>
                                 <span className="flex items-center gap-1.5">
                                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Tekil Kullanıcı
@@ -1407,7 +1345,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 Seçilen filtrede yeterli trend verisi yok.
                             </div>
                         ) : (
-                            <div className="relative w-full overflow-hidden bg-gradient-to-b from-violet-500/5 to-transparent rounded-2xl p-2 border border-gray-100 dark:border-white/5">
+                            <div className="relative w-full overflow-hidden bg-gradient-to-b from-violet-500/5 to-transparent rounded-2xl p-2 border border-md-outline-variant/30 dark:border-white/5">
                                 {/* SVG Chart */}
                                 <svg
                                     viewBox="0 0 800 220"
@@ -1521,11 +1459,11 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 {hoveredPoint && (
                                     <div
                                         style={{ left: Math.min(Math.max(hoveredPoint.x - 60, 10), 650) }}
-                                        className="absolute top-4 pointer-events-none bg-gray-900/95 dark:bg-white/95 text-white dark:text-black py-2 px-3.5 rounded-xl shadow-2xl backdrop-blur-md flex flex-col gap-1 z-30 transition-all border border-white/10 dark:border-black/10"
+                                        className="absolute top-4 pointer-events-none bg-md-surface-container-highest/95 dark:bg-white/95 text-white dark:text-black py-2 px-3.5 rounded-xl shadow-2xl backdrop-blur-md flex flex-col gap-1 z-30 transition-all border border-white/10 dark:border-black/10"
                                     >
                                         <div className="font-bold text-xs">{hoveredPoint.date}</div>
                                         <div className="flex items-center gap-3 text-[11px] font-semibold">
-                                            <span className="text-violet-400 dark:text-violet-600">{hoveredPoint.count} işlem</span>
+                                            <span className="text-md-primary dark:text-md-primary">{hoveredPoint.count} işlem</span>
                                             <span className="text-emerald-400 dark:text-emerald-600">{hoveredPoint.users} tekil kullanıcı</span>
                                         </div>
                                     </div>
@@ -1548,7 +1486,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         </div>
 
                         <div className="w-full overflow-x-auto custom-scrollbar pb-2">
-                            <div className="h-52 pt-8 pb-2 flex items-end justify-between gap-1 sm:gap-1.5 px-1 border-b border-gray-100 dark:border-white/5 min-w-[500px] sm:min-w-full">
+                            <div className="h-52 pt-8 pb-2 flex items-end justify-between gap-1 sm:gap-1.5 px-1 border-b border-md-outline-variant/30 dark:border-white/5 min-w-[500px] sm:min-w-full">
                                 {hourlyData.items.map((hourItem) => {
                                     const heightPct = Math.max(hourItem.percentage, 4);
                                     const isPeak = hourlyData.peakHour?.hour === hourItem.hour && hourItem.count > 0;
@@ -1558,7 +1496,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                             key={hourItem.hour}
                                             className="flex-1 min-w-[10px] max-w-[36px] flex flex-col items-center gap-1.5 group relative h-full justify-end"
                                         >
-                                            <div className="absolute -top-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-gray-900 dark:bg-white text-white dark:text-black text-[11px] font-bold py-1 px-2.5 rounded-lg shadow-xl whitespace-nowrap z-20">
+                                            <div className="absolute -top-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-md-surface-container-highest dark:bg-white text-white dark:text-black text-[11px] font-bold py-1 px-2.5 rounded-lg shadow-xl whitespace-nowrap z-20">
                                                 Saat {hourItem.label}: {hourItem.count} işlem
                                             </div>
 
@@ -1596,7 +1534,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col gap-3 min-w-0 ${
                                         selectedPlatform.toLowerCase() === item.platform.toLowerCase()
                                             ? "bg-md-primary/10 border-md-primary/60 shadow-md ring-1 ring-md-primary/30"
-                                            : "bg-white/40 dark:bg-zinc-800/40 border-gray-100 dark:border-white/5 hover:bg-white/80 dark:hover:bg-zinc-800/80"
+                                            : "bg-white/40 bg-md-surface-container-low border-md-outline-variant/30 dark:border-white/5 hover:bg-white/80 dark:hover:bg-md-surface-container-highest"
                                     }`}
                                 >
                                     <div className="flex items-center justify-between min-w-0">
@@ -1634,7 +1572,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col gap-2.5 min-w-0 ${
                                     selectedEvent === item.event
                                         ? "bg-md-primary/10 border-md-primary/60 shadow-md ring-1 ring-md-primary/30"
-                                        : "bg-white/40 dark:bg-zinc-800/40 border-gray-100 dark:border-white/5 hover:bg-white/80 dark:hover:bg-zinc-800/80"
+                                        : "bg-white/40 bg-md-surface-container-low border-md-outline-variant/30 dark:border-white/5 hover:bg-white/80 dark:hover:bg-md-surface-container-highest"
                                 }`}
                             >
                                 <div className="flex items-center justify-between gap-2 min-w-0">
@@ -1676,7 +1614,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                         className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col gap-2.5 ${
                                             selectedCountry.toLowerCase() === geo.code.toLowerCase()
                                                 ? "bg-rose-500/10 border-rose-500/50 shadow-md ring-1 ring-rose-500/30"
-                                                : "bg-white/40 dark:bg-zinc-800/40 border-gray-100 dark:border-white/5 hover:bg-white/80 dark:hover:bg-zinc-800/80"
+                                                : "bg-white/40 bg-md-surface-container-low border-md-outline-variant/30 dark:border-white/5 hover:bg-white/80 dark:hover:bg-md-surface-container-highest"
                                         }`}
                                     >
                                         <div className="flex items-center justify-between">
@@ -1715,11 +1653,11 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         )}
 
                         {/* Device & Browser Intelligence */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-gray-100 dark:border-white/5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-md-outline-variant/30 dark:border-white/5">
                             {/* Browsers */}
-                            <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 space-y-3">
+                            <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 space-y-3">
                                 <span className="font-bold text-xs text-md-on-surface flex items-center gap-2">
-                                    <FaDesktop className="text-md-primary" /> Tarayıcı Dağılımı
+                                    <FaDesktop size="1em" className="text-md-primary" /> Tarayıcı Dağılımı
                                 </span>
                                 <div className="space-y-2">
                                     {devicesAndBrowsers.browsers.map(b => (
@@ -1737,9 +1675,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             </div>
 
                             {/* Device Types */}
-                            <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 space-y-3">
+                            <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 space-y-3">
                                 <span className="font-bold text-xs text-md-on-surface flex items-center gap-2">
-                                    <FaMobileAlt className="text-emerald-500" /> Cihaz Türü
+                                    <FaMobileAlt size="1em" className="text-emerald-500" /> Cihaz Türü
                                 </span>
                                 <div className="space-y-2">
                                     {devicesAndBrowsers.devices.map(d => (
@@ -1763,10 +1701,10 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                 {activeChartTab === "pages" && (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
                         {/* Top Visited Pages */}
-                        <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 flex flex-col gap-3">
+                        <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 flex flex-col gap-3">
                             <div className="flex items-center justify-between">
                                 <span className="font-bold text-sm text-md-on-surface flex items-center gap-2">
-                                    <FaRoute className="text-md-primary" /> En Çok Gezilen Sayfalar / Projeler
+                                    <FaRoute size="1em" className="text-md-primary" /> En Çok Gezilen Sayfalar / Projeler
                                 </span>
                                 <span className="text-xs text-md-on-surface-variant font-semibold">{webTrafficData.topPages.length} sayfa</span>
                             </div>
@@ -1800,9 +1738,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         {/* Top Referrers & Screen resolutions */}
                         <div className="flex flex-col gap-4">
                             {/* Referrers */}
-                            <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 flex flex-col gap-3">
+                            <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 flex flex-col gap-3">
                                 <span className="font-bold text-sm text-md-on-surface flex items-center gap-2">
-                                    <FaExternalLinkAlt className="text-emerald-500 text-xs" /> Trafik Kaynakları (Referrer)
+                                    <FaExternalLinkAlt size="1em" className="text-emerald-500 text-xs" /> Trafik Kaynakları (Referrer)
                                 </span>
                                 {webTrafficData.topReferrers.length === 0 ? (
                                     <div className="py-4 text-center text-md-on-surface-variant text-xs">Kaynak verisi bulunamadı.</div>
@@ -1821,7 +1759,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             </div>
 
                             {/* Screen resolutions */}
-                            <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 flex flex-col gap-2">
+                            <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 flex flex-col gap-2">
                                 <span className="font-bold text-xs text-md-on-surface">Ekran Çözünürlükleri</span>
                                 <div className="flex flex-wrap gap-2">
                                     {webTrafficData.screens.map(([res, count]) => (
@@ -1839,9 +1777,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                 {activeChartTab === "mobile" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                         {/* App Versions */}
-                        <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 flex flex-col gap-3">
+                        <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 flex flex-col gap-3">
                             <span className="font-bold text-sm text-md-on-surface flex items-center gap-2">
-                                <FaCodeBranch className="text-teal-500" /> Uygulama Versiyon Dağılımı
+                                <FaCodeBranch size="1em" className="text-teal-500" /> Uygulama Versiyon Dağılımı
                             </span>
                             {mobileTelemetryData.versions.length === 0 ? (
                                 <div className="py-6 text-center text-md-on-surface-variant text-xs">Versiyon bilgisi bulunamadı.</div>
@@ -1863,9 +1801,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         </div>
 
                         {/* Environment Debug vs Release */}
-                        <div className="p-4 bg-white/40 dark:bg-zinc-800/40 rounded-2xl border border-gray-100 dark:border-white/5 flex flex-col justify-between">
+                        <div className="p-4 bg-white/40 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 flex flex-col justify-between">
                             <span className="font-bold text-sm text-md-on-surface flex items-center gap-2">
-                                <FaShieldAlt className="text-amber-500" /> Çalışma Ortamı (Debug vs Release)
+                                <FaShieldAlt size="1em" className="text-amber-500" /> Çalışma Ortamı (Debug vs Release)
                             </span>
                             <div className="grid grid-cols-2 gap-3 my-4">
                                 <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
@@ -1893,9 +1831,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
                 {/* Top Power Users (2 cols) */}
                 <div className="lg:col-span-2 bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-lg p-5 flex flex-col gap-4">
-                    <div className="flex items-center justify-between border-b border-gray-100 dark:border-white/5 pb-3">
+                    <div className="flex items-center justify-between border-b border-md-outline-variant/30 dark:border-white/5 pb-3">
                         <div className="flex items-center gap-2">
-                            <FaUser className="text-md-primary text-sm" />
+                            <FaUser size="1em" className="text-md-primary text-sm" />
                             <h3 className="font-bold text-base text-md-on-surface">En Aktif Kullanıcılar (Top Power Users)</h3>
                         </div>
                         <span className="text-xs text-md-on-surface-variant font-medium">İlk 10 Kullanıcı</span>
@@ -1904,7 +1842,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     <div className="overflow-x-auto custom-scrollbar">
                         <table className="w-full text-left text-xs whitespace-nowrap">
                             <thead>
-                                <tr className="text-md-on-surface-variant font-semibold border-b border-gray-100 dark:border-white/5 pb-2">
+                                <tr className="text-md-on-surface-variant font-semibold border-b border-md-outline-variant/30 dark:border-white/5 pb-2">
                                     <th className="pb-2.5 font-bold">Kullanıcı</th>
                                     <th className="pb-2.5 font-bold">Birincil Platform / App</th>
                                     <th className="pb-2.5 font-bold">Toplam İşlem</th>
@@ -1916,10 +1854,10 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 {powerUsers.map(user => {
                                     const time = formatTimestamp(user.lastSeen);
                                     return (
-                                        <tr key={user.uid} className="hover:bg-violet-50/50 dark:hover:bg-zinc-800/50 transition">
+                                        <tr key={user.uid} className="hover:bg-md-primary-container/50/50 dark:hover:bg-md-surface-container-high transition">
                                             <td className="py-2.5 pr-3">
                                                 <div className="flex items-center gap-2">
-                                                    <div className="w-7 h-7 rounded-full bg-violet-600/20 text-violet-600 flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                                                    <div className="w-7 h-7 rounded-full bg-md-primary-container text-md-primary flex items-center justify-center font-bold text-xs uppercase shrink-0">
                                                         {user.name.charAt(0)}
                                                     </div>
                                                     <div className="min-w-0">
@@ -1945,7 +1883,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                                     className="px-2.5 py-1 bg-md-primary/10 hover:bg-md-primary hover:text-white text-md-primary rounded-lg text-xs font-bold transition flex items-center gap-1.5 ml-auto"
                                                     title="Kullanıcının yaptığı tüm adımları zaman tünelinde incele"
                                                 >
-                                                    <FaRoute className="text-[10px]" />
+                                                    <FaRoute size="1em" className="text-[10px]" />
                                                     <span>Yolculuk</span>
                                                 </button>
                                             </td>
@@ -1959,7 +1897,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                 {/* Real-Time Live Activity Stream Ticker (1 col) */}
                 <div className="bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-lg p-5 flex flex-col gap-4">
-                    <div className="flex items-center justify-between border-b border-gray-100 dark:border-white/5 pb-3">
+                    <div className="flex items-center justify-between border-b border-md-outline-variant/30 dark:border-white/5 pb-3">
                         <div className="flex items-center gap-2">
                             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                             <h3 className="font-bold text-base text-md-on-surface">Canlı Olay Akışı</h3>
@@ -1978,7 +1916,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                     <div
                                         key={eventLog.id}
                                         onClick={() => setSelectedLog(eventLog)}
-                                        className="p-2.5 rounded-2xl bg-white/40 dark:bg-zinc-800/40 border border-gray-100 dark:border-white/5 hover:border-md-primary/40 transition cursor-pointer flex items-center justify-between gap-2"
+                                        className="p-2.5 rounded-2xl bg-white/40 bg-md-surface-container-low border border-md-outline-variant/30 dark:border-white/5 hover:border-md-primary/40 transition cursor-pointer flex items-center justify-between gap-2"
                                     >
                                         <div className="min-w-0 space-y-0.5">
                                             <div className="flex items-center gap-1.5">
@@ -2009,7 +1947,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 w-full">
                     {/* Search Input */}
                     <div className="lg:col-span-2 relative min-w-0">
-                        <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
+                        <FaSearch size="1em" className="absolute left-4 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
                         <input
                             type="text"
                             placeholder="UID, IP, Olay, Uygulama, Ülke veya Sayfa ara..."
@@ -2020,9 +1958,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery("")}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 text-xs"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface text-xs"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         )}
                     </div>
@@ -2065,10 +2003,10 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                 </div>
 
                 {/* Date Pills & Filter Reset */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100 dark:border-white/5 w-full">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-md-outline-variant/30 dark:border-white/5 w-full">
                     <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-xs font-semibold text-md-on-surface-variant mr-1 flex items-center gap-1">
-                            <FaFilter className="text-[10px]" /> Süre:
+                            <FaFilter size="1em" className="text-[10px]" /> Süre:
                         </span>
                         {(["all", "today", "yesterday", "7d", "30d", "90d"] as const).map((range) => {
                             const labels: Record<string, string> = {
@@ -2100,7 +2038,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             onClick={resetFilters}
                             className="text-xs font-bold text-rose-500 hover:text-rose-600 dark:hover:text-rose-400 flex items-center gap-1.5 transition-colors"
                         >
-                            <FaTimes className="text-[10px]" /> Filtreleri Temizle ({filteredLogs.length} sonuç)
+                            <FaTimes size="1em" className="text-[10px]" /> Filtreleri Temizle ({filteredLogs.length} sonuç)
                         </button>
                     )}
                 </div>
@@ -2108,9 +2046,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
             {/* Logs Table Card */}
             <div className="bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-xl overflow-hidden flex flex-col w-full">
-                <div className="p-4 md:p-5 border-b border-gray-100 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white/40 dark:bg-zinc-800/40">
+                <div className="p-4 md:p-5 border-b border-md-outline-variant/30 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white/40 bg-md-surface-container-low">
                     <div className="flex items-center gap-2">
-                        <FaClock className="text-md-primary text-sm" />
+                        <FaClock size="1em" className="text-md-primary text-sm" />
                         <h3 className="font-bold text-base text-md-on-surface">Gerçek Zamanlı Log Kayıtları</h3>
                         <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-md-surface-container-high text-md-on-surface-variant">
                             {filteredLogs.length} Kayıt
@@ -2136,17 +2074,17 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                 <div className="overflow-x-auto custom-scrollbar min-h-[350px] w-full">
                     {isLoading && logs.length === 0 ? (
                         <div className="p-12 flex flex-col items-center justify-center gap-3 text-md-on-surface-variant">
-                            <FaSync className="animate-spin text-2xl text-md-primary" />
+                            <FaSync size="1em" className="animate-spin text-2xl text-md-primary" />
                             <p className="text-sm">Analitik verileri yükleniyor...</p>
                         </div>
                     ) : filteredLogs.length === 0 ? (
                         <div className="p-12 flex flex-col items-center justify-center gap-3 text-md-on-surface-variant">
-                            <FaFilter className="text-3xl text-gray-300 dark:text-zinc-700" />
+                            <FaFilter size="1em" className="text-3xl text-md-on-surface-variant dark:text-md-on-surface" />
                             <p className="text-sm font-medium">Bu filtre kriterlerine uyan log kaydı bulunamadı.</p>
                             {hasActiveFilters && (
                                 <button
                                     onClick={resetFilters}
-                                    className="px-4 py-2 bg-md-primary text-md-on-primary rounded-xl text-xs font-bold hover:bg-violet-700 transition"
+                                    className="px-4 py-2 bg-md-primary text-md-on-primary rounded-xl text-xs font-bold hover:opacity-90 transition"
                                 >
                                     Filtreleri Sıfırla
                                 </button>
@@ -2154,7 +2092,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         </div>
                     ) : (
                         <table className="w-full text-left text-xs whitespace-nowrap">
-                            <thead className="bg-gray-50/60 dark:bg-zinc-800/60 sticky top-0 backdrop-blur-md border-b border-gray-100 dark:border-white/5">
+                            <thead className="bg-md-surface-container-low bg-md-surface-container-high sticky top-0 backdrop-blur-md border-b border-md-outline-variant/30 dark:border-white/5">
                                 <tr>
                                     <th className="px-5 py-3.5 font-bold text-md-on-surface-variant">Zaman</th>
                                     <th className="px-5 py-3.5 font-bold text-md-on-surface-variant">Uygulama</th>
@@ -2180,12 +2118,12 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                         <tr
                                             key={log.id}
                                             onClick={() => setSelectedLog(log)}
-                                            className="hover:bg-violet-50/50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer group"
+                                            className="hover:bg-md-primary-container/50/50 dark:hover:bg-md-surface-container-high transition-colors cursor-pointer group"
                                         >
                                             {/* Timestamp */}
                                             <td className="px-5 py-3.5">
                                                 <div className="flex flex-col">
-                                                    <span className="font-semibold text-gray-900 dark:text-gray-200">
+                                                    <span className="font-semibold text-gray-900 text-md-on-surface">
                                                         {timeInfo.formatted}
                                                     </span>
                                                     {timeInfo.relative && (
@@ -2199,7 +2137,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                             {/* App */}
                                             <td className="px-5 py-3.5">
                                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-md-surface-container-high text-md-on-surface border border-md-outline-variant/50 capitalize">
-                                                    <FaLayerGroup className="text-[10px] text-md-primary" />
+                                                    <FaLayerGroup size="1em" className="text-[10px] text-md-primary" />
                                                     {log.app_name || "Bilinmiyor"}
                                                 </span>
                                             </td>
@@ -2232,7 +2170,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                                             <span className="font-bold text-xs text-md-on-surface truncate max-w-[150px]" title={usersMap[log.uid].name}>
                                                                 {usersMap[log.uid].name}
                                                             </span>
-                                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-violet-100 dark:bg-violet-950/70 text-md-on-primary-container border border-md-primary/30 shrink-0">
+                                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-md-primary-container bg-md-primary-container/70 text-md-on-primary-container border border-md-primary/30 shrink-0">
                                                                 Kayıtlı
                                                             </span>
                                                         </div>
@@ -2264,7 +2202,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                                 <div className="flex items-center justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
                                                     <button
                                                         onClick={() => setJourneyUserId(log.uid)}
-                                                        className="px-2 py-1 bg-md-primary-container/40 text-md-primary rounded-lg text-xs font-bold hover:bg-violet-100 transition"
+                                                        className="px-2 py-1 bg-md-primary-container/40 text-md-primary rounded-lg text-xs font-bold hover:bg-md-primary-container transition"
                                                         title="Kullanıcının Yolculuğunu Gör"
                                                     >
                                                         Yolculuk
@@ -2282,9 +2220,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                                         title="Bu logu sil"
                                                     >
                                                         {deletingId === log.id ? (
-                                                            <FaSync className="animate-spin text-xs text-rose-500" />
+                                                            <FaSync size="1em" className="animate-spin text-xs text-rose-500" />
                                                         ) : (
-                                                            <FaTrash className="text-xs" />
+                                                            <FaTrash size="1em" className="text-xs" />
                                                         )}
                                                     </button>
                                                 </div>
@@ -2299,7 +2237,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                 {/* Pagination Controls */}
                 {filteredLogs.length > 0 && (
-                    <div className="p-4 border-t border-gray-100 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3 bg-white/40 dark:bg-zinc-800/40 text-xs w-full">
+                    <div className="p-4 border-t border-md-outline-variant/30 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3 bg-white/40 bg-md-surface-container-low text-xs w-full">
                         <div className="text-md-on-surface-variant font-medium">
                             <strong className="text-md-on-surface">
                                 {Math.min((currentPage - 1) * pageSize + 1, filteredLogs.length)}
@@ -2317,7 +2255,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 disabled={currentPage === 1}
                                 className="p-2 rounded-xl border border-md-outline-variant/50 bg-md-surface-container-high hover:bg-md-surface-container-highest disabled:opacity-40 transition"
                             >
-                                <FaChevronLeft className="text-xs" />
+                                <FaChevronLeft size="1em" className="text-xs" />
                             </button>
 
                             <span className="px-3 py-1.5 font-bold text-md-on-surface">
@@ -2329,7 +2267,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                 disabled={currentPage === totalPages}
                                 className="p-2 rounded-xl border border-md-outline-variant/50 bg-md-surface-container-high hover:bg-md-surface-container-highest disabled:opacity-40 transition"
                             >
-                                <FaChevronRight className="text-xs" />
+                                <FaChevronRight size="1em" className="text-xs" />
                             </button>
                         </div>
                     </div>
@@ -2347,10 +2285,10 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Modal Header */}
-                        <div className="p-5 md:p-6 border-b border-gray-100 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-violet-600/10 via-fuchsia-600/10 to-transparent">
+                        <div className="p-5 md:p-6 border-b border-md-outline-variant/30 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-violet-600/10 via-fuchsia-600/10 to-transparent">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-fuchsia-600 text-white flex items-center justify-center text-lg shadow-md shadow-violet-500/30 shrink-0">
-                                    <FaRobot />
+                                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr bg-md-primary text-white flex items-center justify-center text-lg shadow-md shadow-violet-500/30 shrink-0">
+                                    <FaRobot size="1em" />
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-lg text-md-on-surface flex items-center gap-2">
@@ -2364,9 +2302,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                             <button
                                 onClick={() => setShowAiModal(false)}
-                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 hover:bg-md-surface-container-high transition"
+                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         </div>
 
@@ -2374,7 +2312,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         <div className="p-5 md:p-6 overflow-y-auto space-y-4 text-xs leading-relaxed text-md-on-surface">
                             {isAiLoading ? (
                                 <div className="py-16 flex flex-col items-center justify-center gap-3 text-md-on-surface-variant">
-                                    <FaMagic className="animate-spin text-3xl text-md-primary" />
+                                    <FaMagic size="1em" className="animate-spin text-3xl text-md-primary" />
                                     <p className="text-sm font-bold text-md-on-surface">
                                         Gemini telemetri verilerinizi analiz ediyor...
                                     </p>
@@ -2385,13 +2323,13 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             ) : aiInsights ? (
                                 <div className="prose dark:prose-invert max-w-none text-xs space-y-3">
                                     <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">
-                                        <FaShieldAlt className="shrink-0 text-emerald-500" />
+                                        <FaShieldAlt size="1em" className="shrink-0 text-emerald-500" />
                                         <span>
                                             Veriler AI&apos;ya gönderilmeden önce kişisel bilgilerden arındırıldı
                                             {aiRedactionCount > 0 ? ` (${aiRedactionCount} alan sansürlendi)` : " (yalnızca anonim toplu metrikler paylaşıldı)"}.
                                         </span>
                                     </div>
-                                    <div className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed p-4 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5">
+                                    <div className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
                                         {aiInsights}
                                     </div>
                                 </div>
@@ -2401,20 +2339,20 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="p-4 md:p-5 border-t border-gray-100 dark:border-white/5 bg-md-surface-container-low flex items-center justify-between">
+                        <div className="p-4 md:p-5 border-t border-md-outline-variant/30 dark:border-white/5 bg-md-surface-container-low flex items-center justify-between">
                             {aiInsights && (
                                 <button
                                     onClick={() => handleCopy(aiInsights, "ai-report")}
-                                    className="px-4 py-2 bg-white dark:bg-zinc-700 text-md-on-surface rounded-xl font-bold flex items-center gap-2 border border-gray-200 dark:border-zinc-600 transition"
+                                    className="px-4 py-2 bg-white bg-md-surface-container-highest text-md-on-surface rounded-xl font-bold flex items-center gap-2 border border-md-outline-variant/40 border-md-outline-variant transition"
                                 >
-                                    {copiedField === "ai-report" ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
+                                    {copiedField === "ai-report" ? <FaCheck size="1em" className="text-emerald-500" /> : <FaCopy size="1em" />}
                                     <span>{copiedField === "ai-report" ? "Kopyalandı!" : "Raporu Kopyala"}</span>
                                 </button>
                             )}
 
                             <button
                                 onClick={() => setShowAiModal(false)}
-                                className="px-5 py-2 bg-gray-900 dark:bg-white text-white dark:text-black rounded-xl font-bold hover:bg-black dark:hover:bg-gray-200 transition ml-auto"
+                                className="px-5 py-2 bg-md-surface-container-highest dark:bg-white text-white dark:text-black rounded-xl font-bold hover:bg-black dark:hover:bg-md-surface-container-highest transition ml-auto"
                             >
                                 Kapat
                             </button>
@@ -2434,10 +2372,10 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
-                        <div className="p-5 md:p-6 border-b border-gray-100 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-violet-600/10 to-indigo-600/10">
+                        <div className="p-5 md:p-6 border-b border-md-outline-variant/30 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-violet-600/10 to-indigo-600/10">
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center text-lg shadow-md shadow-violet-500/30 shrink-0">
-                                    <FaRoute />
+                                    <FaRoute size="1em" />
                                 </div>
                                 <div className="min-w-0">
                                     <h3 className="font-bold text-lg text-md-on-surface truncate">
@@ -2451,9 +2389,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                             <button
                                 onClick={() => setJourneyUserId(null)}
-                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 hover:bg-md-surface-container-high transition"
+                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         </div>
 
@@ -2474,8 +2412,8 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                                         return (
                                             <div key={jLog.id} className="relative group">
-                                                <div className="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-md-surface-container border-2 border-violet-600 group-hover:scale-125 transition" />
-                                                <div className="bg-md-surface-container-low p-3.5 rounded-2xl border border-gray-100 dark:border-white/5 space-y-1.5">
+                                                <div className="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-md-surface-container border-2 border-md-primary group-hover:scale-125 transition" />
+                                                <div className="bg-md-surface-container-low p-3.5 rounded-2xl border border-md-outline-variant/30 dark:border-white/5 space-y-1.5">
                                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                                         <span className={`px-2 py-0.5 rounded text-xs font-mono font-bold border ${getEventBadgeStyle(jLog.event)}`}>
                                                             {jLog.event}
@@ -2507,20 +2445,20 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         </div>
 
                         {/* Footer */}
-                        <div className="p-4 md:p-5 border-t border-gray-100 dark:border-white/5 bg-md-surface-container-low flex items-center justify-between">
+                        <div className="p-4 md:p-5 border-t border-md-outline-variant/30 dark:border-white/5 bg-md-surface-container-low flex items-center justify-between">
                             <button
                                 onClick={() => {
                                     setSearchQuery(journeyUserId);
                                     setJourneyUserId(null);
                                 }}
-                                className="px-4 py-2 bg-md-primary text-md-on-primary rounded-xl text-xs font-bold hover:bg-violet-700 transition"
+                                className="px-4 py-2 bg-md-primary text-md-on-primary rounded-xl text-xs font-bold hover:opacity-90 transition"
                             >
                                 Bu Kullanıcıyı Listede Filtrele
                             </button>
 
                             <button
                                 onClick={() => setJourneyUserId(null)}
-                                className="px-5 py-2 bg-gray-900 dark:bg-white text-white dark:text-black rounded-xl text-xs font-bold hover:bg-black dark:hover:bg-gray-200 transition"
+                                className="px-5 py-2 bg-md-surface-container-highest dark:bg-white text-white dark:text-black rounded-xl text-xs font-bold hover:bg-black dark:hover:bg-md-surface-container-highest transition"
                             >
                                 Kapat
                             </button>
@@ -2540,10 +2478,10 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
-                        <div className="p-5 md:p-6 border-b border-gray-100 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-violet-500/10 to-indigo-500/10">
+                        <div className="p-5 md:p-6 border-b border-md-outline-variant/30 dark:border-white/5 flex items-center justify-between bg-gradient-to-r from-violet-500/10 to-indigo-500/10">
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-xl bg-md-primary text-md-on-primary flex items-center justify-center text-lg shadow-md shadow-violet-500/30 shrink-0">
-                                    <FaChartBar />
+                                    <FaChartBar size="1em" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
@@ -2560,30 +2498,30 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                             <button
                                 onClick={() => setSelectedLog(null)}
-                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 hover:bg-md-surface-container-high transition"
+                                className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition"
                             >
-                                <FaTimes />
+                                <FaTimes size="1em" />
                             </button>
                         </div>
 
                         {/* Body */}
                         <div className="p-5 md:p-6 overflow-y-auto space-y-4 text-xs">
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">Uygulama</span>
                                     <span className="font-bold text-md-on-surface text-sm capitalize">
                                         {selectedLog.app_name || "-"}
                                     </span>
                                 </div>
 
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">Platform</span>
                                     <span className="font-bold text-md-on-surface text-sm capitalize">
                                         {selectedLog.platform}
                                     </span>
                                 </div>
 
-                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5 col-span-2 sm:col-span-1">
+                                <div className="p-3 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 col-span-2 sm:col-span-1">
                                     <span className="text-md-on-surface-variant font-semibold block mb-1">Zaman</span>
                                     <span className="font-bold text-md-on-surface">
                                         {new Date(selectedLog.timestamp).toLocaleString("tr-TR")}
@@ -2592,7 +2530,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             </div>
 
                             {/* User Info */}
-                            <div className="p-4 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5 space-y-2">
+                            <div className="p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 space-y-2">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                     <div className="space-y-1">
                                         <span className="text-md-on-surface-variant font-semibold block">Kullanıcı Bilgisi</span>
@@ -2602,7 +2540,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                                     <span className="text-sm font-bold text-md-on-surface">
                                                         {usersMap[selectedLog.uid].name}
                                                     </span>
-                                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 dark:bg-violet-950/70 text-md-on-primary-container">
+                                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-md-primary-container bg-md-primary-container/70 text-md-on-primary-container">
                                                         Kayıtlı Kullanıcı
                                                     </span>
                                                 </div>
@@ -2624,9 +2562,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                     <div className="flex items-center gap-2 shrink-0">
                                         <button
                                             onClick={() => handleCopy(selectedLog.uid, "modal-uid")}
-                                            className="px-3 py-1.5 bg-white dark:bg-zinc-700 rounded-xl font-bold text-md-on-surface border border-gray-200 dark:border-zinc-600 flex items-center gap-1.5"
+                                            className="px-3 py-1.5 bg-white bg-md-surface-container-highest rounded-xl font-bold text-md-on-surface border border-md-outline-variant/40 border-md-outline-variant flex items-center gap-1.5"
                                         >
-                                            {copiedField === "modal-uid" ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
+                                            {copiedField === "modal-uid" ? <FaCheck size="1em" className="text-emerald-500" /> : <FaCopy size="1em" />}
                                             <span>{copiedField === "modal-uid" ? "Kopyalandı" : "Kopyala"}</span>
                                         </button>
                                         <button
@@ -2634,7 +2572,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                                 setJourneyUserId(selectedLog.uid);
                                                 setSelectedLog(null);
                                             }}
-                                            className="px-3 py-1.5 bg-md-primary text-md-on-primary rounded-xl font-bold hover:bg-violet-700 transition"
+                                            className="px-3 py-1.5 bg-md-primary text-md-on-primary rounded-xl font-bold hover:opacity-90 transition"
                                         >
                                             Yolculuk
                                         </button>
@@ -2643,7 +2581,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                             </div>
 
                             {/* Geo & Network */}
-                            <div className="p-4 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5 space-y-2">
+                            <div className="p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 space-y-2">
                                 <span className="text-md-on-surface-variant font-semibold block">Ağ & Konum</span>
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex items-center gap-2">
@@ -2677,7 +2615,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                             if (isResolvingIp) {
                                                 return (
                                                     <span className="text-xs text-md-primary font-semibold flex items-center gap-1.5">
-                                                        <FaSync className="animate-spin text-xs" /> IP üzerinden konum sorgulanıyor...
+                                                        <FaSync size="1em" className="animate-spin text-xs" /> IP üzerinden konum sorgulanıyor...
                                                     </span>
                                                 );
                                             }
@@ -2696,9 +2634,9 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
 
                             {/* Metadata */}
                             {selectedLog.metadata && Object.keys(selectedLog.metadata).length > 0 && (
-                                <div className="p-4 bg-md-surface-container-low rounded-2xl border border-gray-100 dark:border-white/5 space-y-2">
+                                <div className="p-4 bg-md-surface-container-low rounded-2xl border border-md-outline-variant/30 dark:border-white/5 space-y-2">
                                     <span className="text-md-on-surface-variant font-semibold block">Ekstra Telemetri Verisi (Metadata)</span>
-                                    <pre className="p-3 bg-md-surface-container rounded-xl font-mono text-[11px] text-md-on-surface border border-gray-100 dark:border-white/5 overflow-x-auto">
+                                    <pre className="p-3 bg-md-surface-container rounded-xl font-mono text-[11px] text-md-on-surface border border-md-outline-variant/30 dark:border-white/5 overflow-x-auto">
                                         {JSON.stringify(selectedLog.metadata, null, 2)}
                                     </pre>
                                 </div>
@@ -2712,30 +2650,30 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                                         onClick={() => handleCopy(JSON.stringify(selectedLog, null, 2), "modal-json")}
                                         className="text-md-primary font-bold hover:underline flex items-center gap-1"
                                     >
-                                        {copiedField === "modal-json" ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
+                                        {copiedField === "modal-json" ? <FaCheck size="1em" className="text-emerald-500" /> : <FaCopy size="1em" />}
                                         <span>{copiedField === "modal-json" ? "JSON Kopyalandı!" : "JSON Kopyala"}</span>
                                     </button>
                                 </div>
-                                <pre className="p-4 bg-gray-950 text-gray-200 rounded-2xl font-mono text-[11px] overflow-x-auto border border-gray-800">
+                                <pre className="p-4 bg-md-surface-container-lowest text-md-on-surface rounded-2xl font-mono text-[11px] overflow-x-auto border border-md-outline-variant/50">
                                     {JSON.stringify(selectedLog, null, 2)}
                                 </pre>
                             </div>
                         </div>
 
                         {/* Footer */}
-                        <div className="p-4 md:p-5 border-t border-gray-100 dark:border-white/5 bg-md-surface-container-low flex items-center justify-between">
+                        <div className="p-4 md:p-5 border-t border-md-outline-variant/30 dark:border-white/5 bg-md-surface-container-low flex items-center justify-between">
                             <button
                                 onClick={() => handleDeleteLog(selectedLog.id)}
                                 disabled={deletingId === selectedLog.id}
                                 className="px-4 py-2 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-800 rounded-xl font-bold flex items-center gap-2 transition"
                             >
-                                <FaTrash />
+                                <FaTrash size="1em" />
                                 <span>{deletingId === selectedLog.id ? "Siliniyor..." : "Bu Logu Sil"}</span>
                             </button>
 
                             <button
                                 onClick={() => setSelectedLog(null)}
-                                className="px-5 py-2 bg-gray-900 dark:bg-white text-white dark:text-black rounded-xl font-bold hover:bg-black dark:hover:bg-gray-200 transition"
+                                className="px-5 py-2 bg-md-surface-container-highest dark:bg-white text-white dark:text-black rounded-xl font-bold hover:bg-black dark:hover:bg-md-surface-container-highest transition"
                             >
                                 Kapat
                             </button>
