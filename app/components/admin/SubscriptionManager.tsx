@@ -1,4 +1,7 @@
 "use client";
+import { toast } from "sonner";
+import { exportToCsv, exportToJson } from "@/lib/export-utils";
+import { useConfirm } from "./ConfirmDialog";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
@@ -60,6 +63,7 @@ const CATEGORIES: Record<string, { label: string; icon: React.ElementType; color
 };
 
 export default function SubscriptionManager({ authToken }: SubscriptionManagerProps) {
+    const confirmAction = useConfirm();
     const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -233,10 +237,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                 fetchSubscriptions(true);
             } else {
                 const data = await res.json();
-                alert(data.error || "İlerleme işlemi başarısız.");
+                toast.error(data.error || "İlerleme işlemi başarısız.");
             }
         } catch {
-            alert("Bağlantı hatası.");
+            toast.error("Bağlantı hatası.");
         } finally {
             setAdvancingId(null);
         }
@@ -244,7 +248,7 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
 
     // Delete subscription
     const handleDeleteSub = async (id: string) => {
-        if (!confirm("Bu aboneliği silmek istediğinize emin misiniz?")) return;
+        if (!await confirmAction("Bu aboneliği silmek istediğinize emin misiniz?")) return;
 
         setDeletingId(id);
         try {
@@ -258,10 +262,10 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                 setSubscriptions(prev => prev.filter(s => s.id !== id));
             } else {
                 const data = await res.json();
-                alert(data.error || "Silinirken hata oluştu.");
+                toast.error(data.error || "Silinirken hata oluştu.");
             }
         } catch {
-            alert("Bağlantı hatası.");
+            toast.error("Bağlantı hatası.");
         } finally {
             setDeletingId(null);
         }
@@ -359,7 +363,48 @@ export default function SubscriptionManager({ authToken }: SubscriptionManagerPr
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                    {subscriptions.length > 0 && (
+                        <>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    exportToCsv(
+                                        `abonelikler-${new Date().toISOString().slice(0, 10)}.csv`,
+                                        subscriptions as unknown as Record<string, unknown>[],
+                                        [
+                                            { key: "name", label: "Ad" },
+                                            { key: "category", label: "Kategori" },
+                                            { key: "price", label: "Fiyat" },
+                                            { key: "currency", label: "Para Birimi" },
+                                            { key: "billing_cycle", label: "Döngü" },
+                                            { key: "renewal_date", label: "Yenileme Tarihi" },
+                                            { key: "status", label: "Durum" },
+                                        ]
+                                    );
+                                    toast.success(`${subscriptions.length} abonelik CSV olarak indirildi.`);
+                                }}
+                                className="px-3 py-2.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold transition-colors cursor-pointer"
+                                title="CSV olarak dışa aktar"
+                            >
+                                CSV
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    exportToJson(
+                                        `abonelikler-${new Date().toISOString().slice(0, 10)}.json`,
+                                        subscriptions
+                                    );
+                                    toast.success(`${subscriptions.length} abonelik JSON olarak indirildi.`);
+                                }}
+                                className="px-3 py-2.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold transition-colors cursor-pointer"
+                                title="JSON olarak dışa aktar"
+                            >
+                                JSON
+                            </button>
+                        </>
+                    )}
                     <button
                         onClick={() => fetchSubscriptions()}
                         disabled={isRefreshing}

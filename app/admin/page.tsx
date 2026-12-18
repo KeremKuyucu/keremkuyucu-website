@@ -20,6 +20,7 @@ import {
     Menu,
     Moon,
     Palette,
+    RefreshCw,
     Server,
     ShieldCheck,
     StickyNote,
@@ -30,6 +31,9 @@ import {
 import { FcGoogle } from "react-icons/fc";
 import { createClient } from "@/lib/supabase/client";
 import { getAuthHeaders } from "@/lib/auth-headers";
+import { Toaster } from "@/components/ui/sonner";
+import { toast } from "sonner";
+import { ConfirmProvider } from "@/app/components/admin/ConfirmDialog";
 
 type M3Seed = "lavender" | "sage" | "ocean" | "terracotta";
 
@@ -244,8 +248,20 @@ function AdminDashboardContent() {
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [badgeCounts, setBadgeCounts] = useState<Record<string, number>>({});
+    const [badgeRefreshTick, setBadgeRefreshTick] = useState(0);
+    const [moduleRefreshKeys, setModuleRefreshKeys] = useState<Record<string, number>>({});
 
-    // Fetch lightweight sidebar badge counts once authenticated
+    const handleGlobalRefresh = useCallback(() => {
+        const current = MODULES.find((m) => m.id === activeTab) || MODULES[0];
+        setBadgeRefreshTick((prev) => prev + 1);
+        setModuleRefreshKeys((prev) => ({
+            ...prev,
+            [current.id]: (prev[current.id] ?? 0) + 1,
+        }));
+        toast.info(`${current.label} ve rozetler yenileniyor...`);
+    }, [activeTab]);
+
+    // Fetch lightweight sidebar badge counts once authenticated or refreshed
     useEffect(() => {
         if (!isAuthenticated || !authToken) return;
 
@@ -296,7 +312,7 @@ function AdminDashboardContent() {
         return () => {
             cancelled = true;
         };
-    }, [isAuthenticated, authToken]);
+    }, [isAuthenticated, authToken, badgeRefreshTick]);
 
     // Restore M3 seed from localStorage
     useEffect(() => {
@@ -917,7 +933,16 @@ function AdminDashboardContent() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs">
+                    <div className="flex items-center gap-2 text-xs">
+                        <button
+                            type="button"
+                            onClick={handleGlobalRefresh}
+                            title="Aktif modülü ve sidebar rozetlerini yenile"
+                            className="px-3.5 py-1.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container font-bold inline-flex items-center gap-1.5 m3-shape-transition cursor-pointer"
+                        >
+                            <RefreshCw className="w-3.5 h-3.5" />
+                            <span>Yenile</span>
+                        </button>
                         <span className="px-3 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container font-bold inline-flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                             Canlı Bağlantı
@@ -937,6 +962,7 @@ function AdminDashboardContent() {
                                     className={activeTab === module.id ? "block" : "hidden"}
                                 >
                                     <ModuleComponent
+                                        key={`${module.id}-${moduleRefreshKeys[module.id] ?? 0}`}
                                         authToken={authToken!}
                                         onNavigate={handleTabChange}
                                     />
@@ -970,8 +996,11 @@ function AdminPageLoadingFallback() {
 
 export default function AdminPage() {
     return (
-        <Suspense fallback={<AdminPageLoadingFallback />}>
-            <AdminDashboardContent />
-        </Suspense>
+        <ConfirmProvider>
+            <Suspense fallback={<AdminPageLoadingFallback />}>
+                <AdminDashboardContent />
+            </Suspense>
+            <Toaster position="bottom-right" />
+        </ConfirmProvider>
     );
 }

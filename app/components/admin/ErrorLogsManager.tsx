@@ -1,4 +1,7 @@
 "use client";
+import { toast } from "sonner";
+import { exportToCsv, exportToJson } from "@/lib/export-utils";
+import { useConfirm } from "./ConfirmDialog";
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
@@ -36,6 +39,7 @@ import {
 export type { AppErrorLog, UserProfileInfo };
 
 export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
+    const confirmAction = useConfirm();
     const [logs, setLogs] = useState<AppErrorLog[]>([]);
     const [knownApps, setKnownApps] = useState<string[]>([]);
     const [usersMap, setUsersMap] = useState<Record<string, UserProfileInfo>>({});
@@ -289,7 +293,7 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
 
     // Single delete
     const handleDeleteSingle = async (id: string) => {
-        if (!confirm("Bu hata kaydını silmek istediğinize emin misiniz?")) return;
+        if (!await confirmAction("Bu hata kaydını silmek istediğinize emin misiniz?")) return;
         setIsDeleting(true);
         setError(null);
         try {
@@ -323,7 +327,7 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
         if (selectedIds.size === 0) return;
         const idsToDelete = new Set(selectedIds);
         const deletedCount = idsToDelete.size;
-        if (!confirm(`Seçilen ${deletedCount} adet hata kaydını silmek istediğinize emin misiniz?`)) return;
+        if (!await confirmAction(`Seçilen ${deletedCount} adet hata kaydını silmek istediğinize emin misiniz?`)) return;
 
         setIsDeleting(true);
         setError(null);
@@ -355,7 +359,7 @@ export default function ErrorLogsManager({ authToken }: ErrorLogsManagerProps) {
     // Clear all
     const handleClearAll = async () => {
         const appLabel = selectedApp === "all" ? "tüm uygulamalara ait" : `'${selectedApp}' uygulamasına ait`;
-        if (!confirm(`DİKKAT: ${appLabel} TÜM hata kayıtları kalıcı olarak silinecek. Emin misiniz?`)) return;
+        if (!await confirmAction(`DİKKAT: ${appLabel} TÜM hata kayıtları kalıcı olarak silinecek. Emin misiniz?`)) return;
 
         setIsDeleting(true);
         setError(null);
@@ -529,7 +533,47 @@ create index if not exists idx_app_error_logs_uid on public.app_error_logs (uid)
                     </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                    {logs.length > 0 && (
+                        <>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    exportToCsv(
+                                        `hata-loglari-${new Date().toISOString().slice(0, 10)}.csv`,
+                                        logs as unknown as Record<string, unknown>[],
+                                        [
+                                            { key: "created_at", label: "Tarih" },
+                                            { key: "app_name", label: "Uygulama" },
+                                            { key: "platform", label: "Platform" },
+                                            { key: "event", label: "Olay" },
+                                            { key: "message", label: "Mesaj" },
+                                            { key: "ip_address", label: "IP" },
+                                        ]
+                                    );
+                                    toast.success(`${logs.length} hata kaydı CSV olarak indirildi.`);
+                                }}
+                                className="px-3 py-2 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold transition-colors cursor-pointer"
+                                title="CSV olarak dışa aktar"
+                            >
+                                CSV
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    exportToJson(
+                                        `hata-loglari-${new Date().toISOString().slice(0, 10)}.json`,
+                                        logs
+                                    );
+                                    toast.success(`${logs.length} hata kaydı JSON olarak indirildi.`);
+                                }}
+                                className="px-3 py-2 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold transition-colors cursor-pointer"
+                                title="JSON olarak dışa aktar"
+                            >
+                                JSON
+                            </button>
+                        </>
+                    )}
                     <button
                         onClick={() => fetchErrorLogs(true)}
                         disabled={isLoading || isRefreshing}

@@ -1,4 +1,6 @@
 "use client";
+import { toast } from "sonner";
+import { useConfirm } from "./ConfirmDialog";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import {
@@ -31,6 +33,7 @@ interface NotesManagerProps {
 }
 
 export default function NotesManager({ authToken }: NotesManagerProps) {
+    const confirmAction = useConfirm();
     const [notes, setNotes] = useState<Note[]>([]);
     const [activeNote, setActiveNote] = useState<Note | null>(null);
     const [draftContent, setDraftContent] = useState<string>("");
@@ -146,7 +149,7 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
     // Delete note
     const handleDelete = async (id: string, e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
-        if (!confirm("Bu notu kalıcı olarak silmek istediğinizden emin misiniz?")) return;
+        if (!await confirmAction("Bu notu kalıcı olarak silmek istediğinizden emin misiniz?")) return;
 
         setDeletingId(id);
         try {
@@ -164,11 +167,11 @@ export default function NotesManager({ authToken }: NotesManagerProps) {
                     setIsEditing(false);
                 }
             } else {
-                alert("Not silinemedi.");
+                toast.error("Not silinemedi.");
             }
         } catch (err) {
             console.error("Delete error:", err);
-            alert("Bağlantı hatası.");
+            toast.error("Bağlantı hatası.");
         } finally {
             setDeletingId(null);
         }

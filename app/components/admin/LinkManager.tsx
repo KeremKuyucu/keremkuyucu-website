@@ -1,4 +1,6 @@
 "use client";
+import { toast } from "sonner";
+import { useConfirm } from "./ConfirmDialog";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
@@ -41,6 +43,7 @@ interface LinkManagerProps {
 }
 
 export default function LinkManager({ authToken }: LinkManagerProps) {
+    const confirmAction = useConfirm();
     const [links, setLinks] = useState<ShortLink[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -229,7 +232,7 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
 
     // Delete link
     const handleDeleteLink = async (id: string) => {
-        if (!confirm("Bu kısa linki silmek istediğinize emin misiniz? Bu işlem geri alınamaz.")) return;
+        if (!await confirmAction("Bu kısa linki silmek istediğinize emin misiniz? Bu işlem geri alınamaz.")) return;
 
         setDeletingId(id);
         try {
@@ -243,10 +246,10 @@ export default function LinkManager({ authToken }: LinkManagerProps) {
                 setLinks(prev => prev.filter(l => l.id !== id));
             } else {
                 const data = await res.json();
-                alert(data.error || "Silinirken hata oluştu.");
+                toast.error(data.error || "Silinirken hata oluştu.");
             }
         } catch {
-            alert("Bağlantı hatası.");
+            toast.error("Bağlantı hatası.");
         } finally {
             setDeletingId(null);
         }

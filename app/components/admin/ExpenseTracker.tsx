@@ -8,6 +8,8 @@ import React, {
     useRef,
 } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
+import { exportToCsv, exportToJson } from "@/lib/export-utils";
+import { toast } from "sonner";
 
 import {
     Wallet as FaWallet,
@@ -1489,6 +1491,47 @@ export default function ExpenseTracker({
                                     }`}
                             />
                         </button>
+
+                        {filteredExpenses.length > 0 && (
+                            <div className="flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        exportToCsv(
+                                            `harcamalar-${new Date().toISOString().slice(0, 10)}.csv`,
+                                            filteredExpenses as unknown as Record<string, unknown>[],
+                                            [
+                                                { key: "date", label: "Tarih" },
+                                                { key: "description", label: "Açıklama" },
+                                                { key: "category", label: "Kategori" },
+                                                { key: "amount", label: "Tutar" },
+                                                { key: "currency", label: "Para Birimi" },
+                                                { key: "installment", label: "Taksit" },
+                                            ]
+                                        );
+                                        toast.success(`${filteredExpenses.length} harcama CSV olarak indirildi.`);
+                                    }}
+                                    className="px-2.5 py-1.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold transition-colors cursor-pointer"
+                                    title="CSV olarak dışa aktar"
+                                >
+                                    CSV
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        exportToJson(
+                                            `harcamalar-${new Date().toISOString().slice(0, 10)}.json`,
+                                            filteredExpenses
+                                        );
+                                        toast.success(`${filteredExpenses.length} harcama JSON olarak indirildi.`);
+                                    }}
+                                    className="px-2.5 py-1.5 rounded-full bg-md-surface-container-high hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container text-xs font-bold transition-colors cursor-pointer"
+                                    title="JSON olarak dışa aktar"
+                                >
+                                    JSON
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                     {/* Controls */}

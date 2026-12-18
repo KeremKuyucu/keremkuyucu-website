@@ -1,4 +1,6 @@
 "use client";
+import { toast } from "sonner";
+import { useConfirm } from "./ConfirmDialog";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
@@ -60,6 +62,7 @@ export type { LogMetadata, AppLog, UserProfileInfo };
 // ============================================================================
 
 export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsManagerProps) {
+    const confirmAction = useConfirm();
     // Data states
     const [logs, setLogs] = useState<AppLog[]>([]);
     const [usersMap, setUsersMap] = useState<Record<string, UserProfileInfo>>({});
@@ -174,7 +177,7 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
     // Delete single log
     const handleDeleteLog = async (id: string, e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
-        if (!confirm("Bu log kaydını kalıcı olarak silmek istediğinizden emin misiniz?")) return;
+        if (!await confirmAction("Bu log kaydını kalıcı olarak silmek istediğinizden emin misiniz?")) return;
 
         setDeletingId(id);
         try {
@@ -190,11 +193,11 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                     setSelectedLog(null);
                 }
             } else {
-                alert("Log silinemedi.");
+                toast.error("Log silinemedi.");
             }
         } catch (err) {
             console.error("Delete error:", err);
-            alert("Bağlantı hatası.");
+            toast.error("Bağlantı hatası.");
         } finally {
             setDeletingId(null);
         }
@@ -900,12 +903,12 @@ export default function AnalyticsManager({ authToken, onNavigate }: AnalyticsMan
                 setAiRedactionCount(data.redaction?.summary?.totalRedactions || 0);
             } else {
                 const errData = await res.json().catch(() => ({}));
-                alert(`AI analizi alınamadı: ${errData.error || "Sunucu hatası"}`);
+                toast.error(`AI analizi alınamadı: ${errData.error || "Sunucu hatası"}`);
                 setShowAiModal(false);
             }
         } catch (err) {
             console.error("AI Insights fetch error:", err);
-            alert("AI servisine bağlanırken bir hata oluştu.");
+            toast.error("AI servisine bağlanırken bir hata oluştu.");
             setShowAiModal(false);
         } finally {
             setIsAiLoading(false);

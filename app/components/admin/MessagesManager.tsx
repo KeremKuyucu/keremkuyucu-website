@@ -1,4 +1,6 @@
 "use client";
+import { toast } from "sonner";
+import { useConfirm } from "./ConfirmDialog";
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { getAuthHeaders } from "@/lib/auth-headers";
 import { buildCsvContent } from "@/lib/csv";
@@ -37,6 +39,7 @@ interface MessagesManagerProps {
 }
 
 export default function MessagesManager({ authToken }: MessagesManagerProps) {
+    const confirmAction = useConfirm();
     const [messages, setMessages] = useState<ContactMessage[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isRefreshing, setIsRefreshing] = useState(false);
@@ -107,7 +110,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
     // Handle single message delete
     const handleDeleteMessage = async (id: string, e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
-        if (!confirm("Bu mesajı kalıcı olarak silmek istediğinizden emin misiniz?")) return;
+        if (!await confirmAction("Bu mesajı kalıcı olarak silmek istediğinizden emin misiniz?")) return;
 
         setDeletingId(id);
         try {
@@ -129,11 +132,11 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                     return isDesktop ? (remaining[0] ?? null) : null;
                 });
             } else {
-                alert("Mesaj silinemedi.");
+                toast.error("Mesaj silinemedi.");
             }
         } catch (err) {
             console.error("Delete error:", err);
-            alert("Bağlantı hatası oluştu.");
+            toast.error("Bağlantı hatası oluştu.");
         } finally {
             setDeletingId(null);
         }
