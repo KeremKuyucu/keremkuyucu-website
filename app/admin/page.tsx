@@ -233,6 +233,13 @@ function AdminDashboardContent() {
         return MODULES[0].id;
     });
 
+    // Keep-alive cache of visited tabs so switching modules doesn't refetch or lose state
+    const [visitedTabs, setVisitedTabs] = useState<string[]>([activeTab]);
+
+    useEffect(() => {
+        setVisitedTabs((prev) => (prev.includes(activeTab) ? prev : [...prev, activeTab]));
+    }, [activeTab]);
+
     // Sidebar States
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -475,6 +482,7 @@ function AdminDashboardContent() {
         setAuthToken(null);
         setUserEmail(null);
         setIsAuthenticated(false);
+        setVisitedTabs([MODULES[0].id]);
         handleTabChange(MODULES[0].id);
     };
 
@@ -555,7 +563,6 @@ function AdminDashboardContent() {
     }
 
     const currentModule = MODULES.find((m) => m.id === activeTab) || MODULES[0];
-    const ActiveComponent = currentModule.component;
 
     // --- Render M3 Expressive Dashboard Layout ---
     return (
@@ -918,13 +925,24 @@ function AdminDashboardContent() {
                     </div>
                 </div>
 
-                {/* Module Dynamic Content */}
+                {/* Module Dynamic Content (Keep-Alive Cached) */}
                 <div className="p-4 md:p-8 flex-1">
                     <div className="max-w-7xl mx-auto w-full">
-                        <ActiveComponent
-                            authToken={authToken!}
-                            onNavigate={handleTabChange}
-                        />
+                        {MODULES.map((module) => {
+                            if (!visitedTabs.includes(module.id)) return null;
+                            const ModuleComponent = module.component;
+                            return (
+                                <div
+                                    key={module.id}
+                                    className={activeTab === module.id ? "block" : "hidden"}
+                                >
+                                    <ModuleComponent
+                                        authToken={authToken!}
+                                        onNavigate={handleTabChange}
+                                    />
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </main>
