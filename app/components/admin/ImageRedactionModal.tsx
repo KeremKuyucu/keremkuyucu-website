@@ -224,20 +224,20 @@ export default function ImageRedactionModal({
             onClick={() => !isExporting && onCancel()}
         >
             <div
-                className="bg-white dark:bg-zinc-900 w-full max-w-4xl rounded-3xl border border-white/20 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+                className="bg-md-surface-container w-full max-w-4xl rounded-3xl border border-white/20 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="p-4 sm:p-5 border-b border-gray-100 dark:border-zinc-800 flex items-center justify-between bg-gradient-to-r from-emerald-500/10 via-violet-500/10 to-transparent">
+                <div className="p-4 sm:p-5 border-b border-md-outline-variant/30 flex items-center justify-between bg-gradient-to-r from-emerald-500/10 via-violet-500/10 to-transparent">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/25">
                             <FaShieldAlt />
                         </div>
                         <div>
-                            <h3 className="font-bold text-base sm:text-lg text-gray-900 dark:text-white">
+                            <h3 className="font-bold text-base sm:text-lg text-md-on-surface">
                                 Görsel Kişisel Bilgi Sansürleme
                             </h3>
-                            <p className="text-xs text-gray-500 dark:text-gray-400">
+                            <p className="text-xs text-md-on-surface-variant">
                                 AI&apos;ya göndermeden önce Ad-Soyad, IBAN, Kart No ve adres alanlarını sürükleyerek karartın
                             </p>
                         </div>
@@ -246,30 +246,30 @@ export default function ImageRedactionModal({
                         type="button"
                         onClick={onCancel}
                         disabled={isExporting}
-                        className="p-2 rounded-xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition"
+                        className="p-2 rounded-xl text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 hover:bg-md-surface-container-high transition"
                     >
                         <FaTimes />
                     </button>
                 </div>
 
                 {/* Toolbar & Tip */}
-                <div className="px-4 sm:px-5 py-3 border-b border-gray-100 dark:border-zinc-800 bg-gray-50/70 dark:bg-zinc-950/40 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300">
-                        <FaInfoCircle className="text-violet-500 shrink-0" />
+                <div className="px-4 sm:px-5 py-3 border-b border-md-outline-variant/30 bg-gray-50/70 dark:bg-zinc-950/40 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs text-md-on-surface-variant">
+                        <FaInfoCircle className="text-md-primary shrink-0" />
                         <span>
                             Karartılan bölgeler kalıcı olarak siyaha boyanır ve EXIF/konum bilgileri otomatik silinir.
                         </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300">
+                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-md-primary-container text-md-on-primary-container">
                             {boxes.length} alan karartıldı
                         </span>
                         <button
                             type="button"
                             onClick={() => setBoxes((prev) => prev.slice(0, -1))}
                             disabled={boxes.length === 0 || isExporting}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800 disabled:opacity-40 transition flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-md-outline-variant/50 text-md-on-surface hover:bg-md-surface-container-high disabled:opacity-40 transition flex items-center gap-1.5"
                         >
                             <FaUndo />
                             Geri Al
@@ -278,7 +278,7 @@ export default function ImageRedactionModal({
                             type="button"
                             onClick={() => setBoxes([])}
                             disabled={boxes.length === 0 || isExporting}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 dark:border-zinc-700 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-40 transition flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-md-outline-variant/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-40 transition flex items-center gap-1.5"
                         >
                             <FaTrash />
                             Temizle
@@ -291,7 +291,7 @@ export default function ImageRedactionModal({
                     {loadError ? (
                         <p className="text-sm text-red-500 font-medium">{loadError}</p>
                     ) : !isLoaded ? (
-                        <p className="text-sm text-gray-400">Görsel hazırlanıyor...</p>
+                        <p className="text-sm text-md-on-surface-variant">Görsel hazırlanıyor...</p>
                     ) : (
                         <canvas
                             ref={canvasRef}
@@ -299,18 +299,18 @@ export default function ImageRedactionModal({
                             onPointerMove={handlePointerMove}
                             onPointerUp={finishDrag}
                             onPointerCancel={finishDrag}
-                            className="max-w-full max-h-[60vh] h-auto w-auto rounded-xl shadow-lg border border-gray-300 dark:border-zinc-700 cursor-crosshair touch-none select-none"
+                            className="max-w-full max-h-[60vh] h-auto w-auto rounded-xl shadow-lg border border-md-outline-variant cursor-crosshair touch-none select-none"
                         />
                     )}
                 </div>
 
                 {/* Footer */}
-                <div className="p-4 sm:p-5 border-t border-gray-100 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 sm:p-5 border-t border-md-outline-variant/30 bg-gray-50/50 dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-3">
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={isExporting}
-                        className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-200/70 dark:hover:bg-zinc-800 transition"
+                        className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-md-on-surface-variant hover:bg-gray-200/70 dark:hover:bg-zinc-800 transition"
                     >
                         İptal
                     </button>

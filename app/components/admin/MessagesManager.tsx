@@ -252,15 +252,15 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
     return (
         <div className="flex flex-col gap-6 animate-fadeIn pb-12 w-full max-w-full min-w-0">
             {/* Header Control Card */}
-            <div className="bg-white/70 dark:bg-zinc-900/70 backdrop-blur-2xl p-5 md:p-6 rounded-3xl border border-white/20 dark:border-white/10 shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 w-full min-w-0">
+            <div className="bg-md-surface-container backdrop-blur-2xl p-5 md:p-6 rounded-3xl border border-white/20 dark:border-white/10 shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 w-full min-w-0">
                 <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-violet-600 text-white flex items-center justify-center text-xl shadow-lg shadow-violet-500/25 shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-fuchsia-600 to-violet-600 text-white flex items-center justify-center text-xl shadow-lg shadow-none shrink-0">
                         <FaEnvelope />
                     </div>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="text-xl font-bold text-gray-900 dark:text-white truncate">Gelen İletişim Mesajları</h2>
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
+                            <h2 className="text-xl font-bold text-md-on-surface truncate">Gelen İletişim Mesajları</h2>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-md-primary-container text-md-on-primary-container border border-md-primary/20">
                                 {messages.length} Mesaj
                             </span>
                             {todayCount > 0 && (
@@ -269,7 +269,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                 </span>
                             )}
                         </div>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+                        <p className="text-xs text-md-on-surface-variant mt-0.5 truncate">
                             Web sitenizin iletişim formundan gelen tüm ziyaretçi mesajları
                         </p>
                     </div>
@@ -301,7 +301,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                         <button
                             onClick={exportJSON}
                             disabled={filteredMessages.length === 0}
-                            className="px-3 py-2 bg-violet-50 dark:bg-violet-950/40 hover:bg-violet-100 dark:hover:bg-violet-900/40 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
+                            className="px-3 py-2 bg-md-primary-container/40 hover:bg-violet-100 dark:hover:bg-violet-900/40 text-md-on-primary-container border border-md-primary/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 disabled:opacity-40"
                             title="JSON olarak indir"
                         >
                             <FaFileCode className="text-sm" />
@@ -323,19 +323,19 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                 {/* Left: Message List Column */}
                 <div className={`md:col-span-5 lg:col-span-4 flex flex-col gap-3.5 ${selectedMessage ? "hidden md:flex" : "flex"}`}>
                     {/* Search Input Card */}
-                    <div className="bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl p-3.5 rounded-2xl border border-white/20 dark:border-white/10 shadow-sm relative">
-                        <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400 text-xs" />
+                    <div className="bg-md-surface-container backdrop-blur-xl p-3.5 rounded-2xl border border-white/20 dark:border-white/10 shadow-sm relative">
+                        <FaSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-md-on-surface-variant text-xs" />
                         <input
                             type="text"
                             placeholder="İsim, e-posta, konu veya içerik ara..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-8 pr-8 py-2 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-violet-500 transition-all placeholder-gray-400"
+                            className="w-full pl-8 pr-8 py-2 bg-md-surface-container-low border border-md-outline-variant/50 rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-md-primary transition-all placeholder-md-on-surface-variant/60"
                         />
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery("")}
-                                className="absolute right-6 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xs"
+                                className="absolute right-6 top-1/2 -translate-y-1/2 p-1 text-md-on-surface-variant hover:text-md-on-surface-variant dark:hover:text-gray-200 text-xs"
                             >
                                 <FaTimes />
                             </button>
@@ -343,15 +343,15 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                     </div>
 
                     {/* Messages Scroll List */}
-                    <div className="flex-1 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl rounded-3xl border border-white/20 dark:border-white/10 shadow-sm p-2 overflow-y-auto max-h-[600px] space-y-2 custom-scrollbar">
+                    <div className="flex-1 bg-md-surface-container backdrop-blur-xl rounded-3xl border border-white/20 dark:border-white/10 shadow-sm p-2 overflow-y-auto max-h-[600px] space-y-2 custom-scrollbar">
                         {isLoading && messages.length === 0 ? (
                             <div className="space-y-2.5 p-2">
                                 {[1, 2, 3, 4].map(i => (
-                                    <div key={i} className="p-4 rounded-2xl bg-gray-100 dark:bg-zinc-800 animate-pulse h-20" />
+                                    <div key={i} className="p-4 rounded-2xl bg-md-surface-container-high animate-pulse h-20" />
                                 ))}
                             </div>
                         ) : filteredMessages.length === 0 ? (
-                            <div className="py-16 px-4 text-center flex flex-col items-center justify-center gap-2 text-gray-400">
+                            <div className="py-16 px-4 text-center flex flex-col items-center justify-center gap-2 text-md-on-surface-variant">
                                 <FaInbox className="text-3xl text-gray-300 dark:text-zinc-700" />
                                 <p className="text-xs font-medium">
                                     {searchQuery ? "Aramanıza uygun mesaj bulunamadı." : "Henüz gelen mesaj bulunmuyor."}
@@ -368,7 +368,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                         onClick={() => setSelectedMessage(msg)}
                                         className={`p-3.5 rounded-2xl cursor-pointer border transition-all relative group flex flex-col gap-1.5 ${
                                             isSelected
-                                                ? "bg-violet-500/10 border-violet-500/50 shadow-md ring-1 ring-violet-500/30"
+                                                ? "bg-md-primary/10 border-md-primary/60 shadow-md ring-1 ring-md-primary/30"
                                                 : "bg-white/50 dark:bg-zinc-800/40 border-transparent hover:bg-white/80 dark:hover:bg-zinc-800/80 hover:border-gray-200 dark:hover:border-zinc-700"
                                         }`}
                                     >
@@ -377,7 +377,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                                 <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet-600 to-fuchsia-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0 shadow-sm">
                                                     {getInitials(msg.name)}
                                                 </div>
-                                                <span className="font-bold text-xs text-gray-900 dark:text-white truncate" title={msg.name}>
+                                                <span className="font-bold text-xs text-md-on-surface truncate" title={msg.name}>
                                                     {msg.name}
                                                 </span>
                                             </div>
@@ -386,24 +386,24 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                                 {timeInfo.isToday && (
                                                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Bugün gelen mesaj" />
                                                 )}
-                                                <span className="text-[10px] text-gray-400 font-medium">
+                                                <span className="text-[10px] text-md-on-surface-variant font-medium">
                                                     {timeInfo.relative}
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <p className="text-xs font-semibold text-gray-800 dark:text-gray-200 truncate">
+                                        <p className="text-xs font-semibold text-md-on-surface truncate">
                                             {msg.subject}
                                         </p>
 
-                                        <p className="text-[11px] text-gray-500 dark:text-gray-400 line-clamp-1">
+                                        <p className="text-[11px] text-md-on-surface-variant line-clamp-1">
                                             {msg.message}
                                         </p>
 
                                         {/* Quick Delete Button */}
                                         <button
                                             onClick={(e) => handleDeleteMessage(msg.id, e)}
-                                            className="absolute top-3 right-3 p-1.5 text-gray-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg opacity-0 group-hover:opacity-100 transition-all"
+                                            className="absolute top-3 right-3 p-1.5 text-md-on-surface-variant hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg opacity-0 group-hover:opacity-100 transition-all"
                                             title="Mesajı Sil"
                                         >
                                             <FaTrash size={11} />
@@ -418,14 +418,14 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                 {/* Right: Message Detail Column */}
                 <div className={`md:col-span-7 lg:col-span-8 flex flex-col ${!selectedMessage ? "hidden md:flex" : "flex"}`}>
                     {selectedMessage ? (
-                        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-xl overflow-hidden flex flex-col h-full min-h-[550px]">
+                        <div className="bg-md-surface-container backdrop-blur-2xl rounded-3xl border border-white/20 dark:border-white/10 shadow-xl overflow-hidden flex flex-col h-full min-h-[550px]">
                             {/* Detail Header */}
-                            <div className="p-5 md:p-6 border-b border-gray-100 dark:border-white/5 flex flex-col gap-4 bg-gradient-to-r from-violet-500/5 to-fuchsia-500/5">
+                            <div className="p-5 md:p-6 border-b border-gray-100 dark:border-white/5 flex flex-col gap-4 bg-md-surface-container-low">
                                 {/* Mobile Back Button & Actions */}
                                 <div className="flex items-center justify-between">
                                     <button
                                         onClick={() => setSelectedMessage(null)}
-                                        className="md:hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-xs font-bold flex items-center gap-1.5"
+                                        className="md:hidden px-3 py-1.5 rounded-xl bg-md-surface-container-high text-xs font-bold flex items-center gap-1.5"
                                     >
                                         <FaChevronLeft className="text-xs" /> Mesajlara Dön
                                     </button>
@@ -433,7 +433,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                     <div className="flex items-center gap-2 ml-auto">
                                         <a
                                             href={`mailto:${selectedMessage.email}?subject=Re: ${encodeURIComponent(selectedMessage.subject)}`}
-                                            className="px-3.5 py-1.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
+                                            className="px-3.5 py-1.5 bg-md-primary hover:opacity-90 text-md-on-primary rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition"
                                         >
                                             <FaReply className="text-xs" /> Yanıtla
                                         </a>
@@ -441,7 +441,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                         <button
                                             onClick={() => handleDeleteMessage(selectedMessage.id)}
                                             disabled={deletingId === selectedMessage.id}
-                                            className="p-2 text-gray-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition"
+                                            className="p-2 text-md-on-surface-variant hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition"
                                             title="Mesajı Sil"
                                         >
                                             {deletingId === selectedMessage.id ? (
@@ -455,7 +455,7 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
 
                                 {/* Subject & Sender Overview */}
                                 <div>
-                                    <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white leading-snug">
+                                    <h3 className="text-lg md:text-xl font-bold text-md-on-surface leading-snug">
                                         {selectedMessage.subject}
                                     </h3>
 
@@ -465,20 +465,20 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                                 {getInitials(selectedMessage.name)}
                                             </div>
                                             <div>
-                                                <div className="font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-                                                    <FaUser className="text-gray-400 text-[10px]" />
+                                                <div className="font-bold text-md-on-surface flex items-center gap-1.5">
+                                                    <FaUser className="text-md-on-surface-variant text-[10px]" />
                                                     {selectedMessage.name}
                                                 </div>
-                                                <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 mt-0.5 font-mono text-[11px]">
+                                                <div className="flex items-center gap-1.5 text-md-on-surface-variant mt-0.5 font-mono text-[11px]">
                                                     <a
                                                         href={`mailto:${selectedMessage.email}`}
-                                                        className="text-violet-600 dark:text-violet-400 hover:underline"
+                                                        className="text-md-primary hover:underline"
                                                     >
                                                         {selectedMessage.email}
                                                     </a>
                                                     <button
                                                         onClick={() => handleCopy(selectedMessage.email, "msg-email")}
-                                                        className="p-1 rounded hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 transition"
+                                                        className="p-1 rounded hover:bg-md-surface-container-high text-md-on-surface-variant hover:text-md-on-surface-variant transition"
                                                         title="E-posta Kopyala"
                                                     >
                                                         {copiedField === "msg-email" ? <FaCheck className="text-emerald-500 text-[10px]" /> : <FaCopy className="text-[10px]" />}
@@ -487,12 +487,12 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                                             </div>
                                         </div>
 
-                                        <div className="flex flex-col sm:items-end text-gray-400 text-[11px]">
+                                        <div className="flex flex-col sm:items-end text-md-on-surface-variant text-[11px]">
                                             <span className="flex items-center gap-1.5 font-medium">
                                                 <FaClock className="text-[10px]" />
                                                 {formatTimeInfo(selectedMessage.timestamp).formatted}
                                             </span>
-                                            <span className="text-[10px] text-gray-500">
+                                            <span className="text-[10px] text-md-on-surface-variant">
                                                 ({formatTimeInfo(selectedMessage.timestamp).relative})
                                             </span>
                                         </div>
@@ -503,27 +503,27 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                             {/* Message Body */}
                             <div className="p-5 md:p-8 flex-1 overflow-y-auto">
                                 <div className="flex items-center justify-between mb-3">
-                                    <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Mesaj İçeriği</span>
+                                    <span className="text-xs font-bold text-md-on-surface-variant uppercase tracking-wider">Mesaj İçeriği</span>
                                     <button
                                         onClick={() => handleCopy(selectedMessage.message, "msg-body")}
-                                        className="text-xs text-violet-600 dark:text-violet-400 font-bold hover:underline flex items-center gap-1.5"
+                                        className="text-xs text-md-primary font-bold hover:underline flex items-center gap-1.5"
                                     >
                                         {copiedField === "msg-body" ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
                                         <span>{copiedField === "msg-body" ? "Kopyalandı" : "Metni Kopyala"}</span>
                                     </button>
                                 </div>
 
-                                <div className="p-6 rounded-2xl bg-gray-50 dark:bg-zinc-800/50 border border-gray-100 dark:border-white/5 text-gray-800 dark:text-gray-200 text-sm leading-relaxed whitespace-pre-wrap font-sans selection:bg-violet-500/20">
+                                <div className="p-6 rounded-2xl bg-md-surface-container-low border border-gray-100 dark:border-white/5 text-md-on-surface text-sm leading-relaxed whitespace-pre-wrap font-sans selection:bg-md-primary-container">
                                     {selectedMessage.message}
                                 </div>
                             </div>
 
                             {/* Detail Footer Info */}
-                            <div className="p-4 md:p-5 border-t border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-zinc-800/30 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+                            <div className="p-4 md:p-5 border-t border-gray-100 dark:border-white/5 bg-md-surface-container-low flex flex-wrap items-center justify-between gap-2 text-[11px] text-md-on-surface-variant">
                                 <span className="font-mono truncate">ID: {selectedMessage.id}</span>
                                 <div className="flex items-center gap-3">
                                     {selectedMessage.ip_address && (
-                                        <span className="font-mono text-gray-500 dark:text-gray-400">
+                                        <span className="font-mono text-md-on-surface-variant">
                                             IP: {selectedMessage.ip_address}
                                         </span>
                                     )}
@@ -536,10 +536,10 @@ export default function MessagesManager({ authToken }: MessagesManagerProps) {
                             </div>
                         </div>
                     ) : (
-                        <div className="h-full min-h-[500px] flex flex-col items-center justify-center p-12 text-gray-400 bg-white/40 dark:bg-zinc-900/40 rounded-3xl border border-dashed border-gray-200 dark:border-zinc-800">
+                        <div className="h-full min-h-[500px] flex flex-col items-center justify-center p-12 text-md-on-surface-variant bg-white/40 dark:bg-zinc-900/40 rounded-3xl border border-dashed border-md-outline-variant/40">
                             <FaEnvelope className="text-4xl text-gray-300 dark:text-zinc-700 mb-3" />
                             <p className="font-semibold text-sm">Görüntülemek için soldan bir mesaj seçin.</p>
-                            <p className="text-xs text-gray-500 mt-1">Mesaj detayları, yanıt seçenekleri ve iletişim bilgileri burada görünecektir.</p>
+                            <p className="text-xs text-md-on-surface-variant mt-1">Mesaj detayları, yanıt seçenekleri ve iletişim bilgileri burada görünecektir.</p>
                         </div>
                     )}
                 </div>

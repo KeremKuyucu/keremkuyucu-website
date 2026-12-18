@@ -2,28 +2,42 @@
 
 import { useState, useEffect, useCallback, Suspense } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useTheme } from "next-themes";
 import {
-    FaLock,
-    FaStickyNote,
-    FaSignOutAlt,
-    FaChartBar,
-    FaWallet,
-    FaEnvelope,
-    FaServer,
-    FaLink,
-    FaCreditCard,
-    FaThLarge,
-    FaBars,
-    FaTimes,
-    FaChevronLeft,
-    FaChevronRight,
-    FaExternalLinkAlt,
-    FaShieldAlt,
-    FaBug
-} from "react-icons/fa";
+    BarChart3,
+    Bug,
+    ChevronLeft,
+    ChevronRight,
+    CreditCard,
+    ExternalLink,
+    LayoutGrid,
+    Link2,
+    Lock,
+    LogOut,
+    Mail,
+    Menu,
+    Moon,
+    Palette,
+    Server,
+    ShieldCheck,
+    StickyNote,
+    Sun,
+    Wallet,
+    X,
+} from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { createClient } from "@/lib/supabase/client";
+
+type M3Seed = "lavender" | "sage" | "ocean" | "terracotta";
+
+const SEEDS: { id: M3Seed; label: string; swatch: string }[] = [
+    { id: "lavender", label: "Lavender", swatch: "#9A82DB" },
+    { id: "sage", label: "Sage", swatch: "#6AA873" },
+    { id: "ocean", label: "Ocean", swatch: "#6B9BF2" },
+    { id: "terracotta", label: "Terracotta", swatch: "#DC8267" },
+];
 
 // --- Props interface for all admin module components ---
 interface AdminModuleProps {
@@ -36,14 +50,14 @@ function ModuleLoadingSkeleton() {
     return (
         <div className="w-full space-y-6 animate-pulse">
             {/* Header skeleton */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-gray-200/60 dark:border-zinc-800/60">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-md-outline-variant/40">
                 <div className="space-y-2">
-                    <div className="h-8 w-48 bg-gray-200/80 dark:bg-zinc-800/80 rounded-xl" />
-                    <div className="h-4 w-72 bg-gray-100 dark:bg-zinc-900 rounded-lg" />
+                    <div className="h-8 w-48 bg-md-surface-container-high rounded-2xl" />
+                    <div className="h-4 w-72 bg-md-surface-container rounded-xl" />
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="h-10 w-24 bg-gray-200/80 dark:bg-zinc-800/80 rounded-xl" />
-                    <div className="h-10 w-32 bg-gray-200/80 dark:bg-zinc-800/80 rounded-xl" />
+                    <div className="h-10 w-24 bg-md-surface-container-high rounded-full" />
+                    <div className="h-10 w-32 bg-md-surface-container-high rounded-full" />
                 </div>
             </div>
 
@@ -52,30 +66,30 @@ function ModuleLoadingSkeleton() {
                 {[1, 2, 3, 4].map((i) => (
                     <div
                         key={i}
-                        className="h-28 bg-white/70 dark:bg-zinc-900/70 border border-gray-200/60 dark:border-zinc-800/60 rounded-2xl p-5 flex flex-col justify-between"
+                        className="h-28 bg-md-surface-container rounded-[24px] p-5 flex flex-col justify-between"
                     >
                         <div className="flex justify-between items-center">
-                            <div className="h-4 w-20 bg-gray-200/80 dark:bg-zinc-800/80 rounded" />
-                            <div className="w-8 h-8 rounded-lg bg-gray-200/80 dark:bg-zinc-800/80" />
+                            <div className="h-4 w-20 bg-md-surface-container-high rounded-lg" />
+                            <div className="w-8 h-8 rounded-xl bg-md-surface-container-high" />
                         </div>
-                        <div className="h-7 w-28 bg-gray-200/80 dark:bg-zinc-800/80 rounded-lg" />
+                        <div className="h-7 w-28 bg-md-surface-container-high rounded-xl" />
                     </div>
                 ))}
             </div>
 
             {/* Main content table/chart skeleton */}
-            <div className="h-96 bg-white/70 dark:bg-zinc-900/70 border border-gray-200/60 dark:border-zinc-800/60 rounded-3xl p-6 flex flex-col justify-between">
+            <div className="h-96 bg-md-surface-container rounded-[28px] p-6 flex flex-col justify-between">
                 <div className="flex justify-between items-center">
-                    <div className="h-5 w-36 bg-gray-200/80 dark:bg-zinc-800/80 rounded-lg" />
-                    <div className="h-8 w-44 bg-gray-200/80 dark:bg-zinc-800/80 rounded-xl" />
+                    <div className="h-5 w-36 bg-md-surface-container-high rounded-xl" />
+                    <div className="h-8 w-44 bg-md-surface-container-high rounded-full" />
                 </div>
                 <div className="space-y-3 my-auto">
-                    <div className="h-4 bg-gray-100 dark:bg-zinc-800/50 rounded-lg w-full" />
-                    <div className="h-4 bg-gray-100 dark:bg-zinc-800/50 rounded-lg w-5/6" />
-                    <div className="h-4 bg-gray-100 dark:bg-zinc-800/50 rounded-lg w-4/6" />
-                    <div className="h-4 bg-gray-100 dark:bg-zinc-800/50 rounded-lg w-3/6" />
+                    <div className="h-4 bg-md-surface-container-high rounded-full w-full" />
+                    <div className="h-4 bg-md-surface-container-high rounded-full w-5/6" />
+                    <div className="h-4 bg-md-surface-container-high rounded-full w-4/6" />
+                    <div className="h-4 bg-md-surface-container-high rounded-full w-3/6" />
                 </div>
-                <div className="h-4 w-32 bg-gray-100 dark:bg-zinc-900 rounded" />
+                <div className="h-4 w-32 bg-md-surface-container-high rounded-full" />
             </div>
         </div>
     );
@@ -139,61 +153,65 @@ const MODULES: AdminModule[] = [
     {
         id: "overview",
         label: "Genel Bakış",
-        icon: FaThLarge,
-        component: OverviewDashboard
+        icon: LayoutGrid,
+        component: OverviewDashboard,
     },
     {
         id: "notes",
         label: "Notlar",
-        icon: FaStickyNote,
-        component: NotesManager
+        icon: StickyNote,
+        component: NotesManager,
     },
     {
         id: "messages",
         label: "Mesajlar",
-        icon: FaEnvelope,
-        component: MessagesManager
+        icon: Mail,
+        component: MessagesManager,
     },
     {
         id: "analytics",
         label: "Analiz",
-        icon: FaChartBar,
-        component: AnalyticsManager
+        icon: BarChart3,
+        component: AnalyticsManager,
     },
     {
         id: "error-logs",
         label: "Hata Analizi",
-        icon: FaBug,
-        component: ErrorLogsManager
+        icon: Bug,
+        component: ErrorLogsManager,
     },
     {
         id: "expenses",
         label: "Harcamalar",
-        icon: FaWallet,
-        component: ExpenseTracker
+        icon: Wallet,
+        component: ExpenseTracker,
     },
     {
         id: "subscriptions",
         label: "Abonelikler",
-        icon: FaCreditCard,
-        component: SubscriptionManager
+        icon: CreditCard,
+        component: SubscriptionManager,
     },
     {
         id: "links",
         label: "Kısa Linkler",
-        icon: FaLink,
-        component: LinkManager
+        icon: Link2,
+        component: LinkManager,
     },
     {
         id: "monitor",
         label: "Monitör",
-        icon: FaServer,
-        component: MonitorManager
-    }
+        icon: Server,
+        component: MonitorManager,
+    },
 ];
 
 function AdminDashboardContent() {
     const searchParams = useSearchParams();
+    const { resolvedTheme, setTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+    const [seed, setSeed] = useState<M3Seed>("lavender");
+    const [paletteOpen, setPaletteOpen] = useState(false);
 
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [checkingAuth, setCheckingAuth] = useState(true);
@@ -217,6 +235,43 @@ function AdminDashboardContent() {
     // Sidebar States
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    // Restore M3 seed from localStorage
+    useEffect(() => {
+        setMounted(true);
+        try {
+            const saved = localStorage.getItem("m3-seed") as M3Seed | null;
+            if (saved && SEEDS.some((s) => s.id === saved)) {
+                setSeed(saved);
+                if (saved === "lavender") {
+                    document.documentElement.removeAttribute("data-m3-seed");
+                } else {
+                    document.documentElement.setAttribute("data-m3-seed", saved);
+                }
+            }
+        } catch {
+            // Ignore storage errors
+        }
+    }, []);
+
+    const applySeed = (nextSeed: M3Seed) => {
+        setSeed(nextSeed);
+        setPaletteOpen(false);
+        if (nextSeed === "lavender") {
+            document.documentElement.removeAttribute("data-m3-seed");
+        } else {
+            document.documentElement.setAttribute("data-m3-seed", nextSeed);
+        }
+        try {
+            localStorage.setItem("m3-seed", nextSeed);
+        } catch {
+            // Ignore storage errors
+        }
+    };
+
+    const toggleTheme = () => {
+        setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    };
 
     // Tab change handler that updates both React state and browser URL query param
     const handleTabChange = useCallback((moduleId: string) => {
@@ -371,14 +426,14 @@ function AdminDashboardContent() {
     // --- Loading State ---
     if (checkingAuth) {
         return (
-            <div className="min-h-screen flex items-center justify-center p-4 bg-[#fafafa] dark:bg-black relative overflow-hidden">
-                <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-violet-500/10 blur-[100px]" />
-                <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-fuchsia-500/10 blur-[100px]" />
+            <div className="min-h-screen flex items-center justify-center p-4 bg-md-surface text-md-on-surface relative overflow-hidden">
+                <div className="absolute top-[-20%] right-[-10%] w-[520px] h-[520px] rounded-full bg-md-primary-container/35 blur-[110px]" />
+                <div className="absolute bottom-[-20%] left-[-10%] w-[520px] h-[520px] rounded-full bg-md-tertiary-container/35 blur-[110px]" />
                 <div className="flex flex-col items-center gap-4 relative z-10">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-xl shadow-violet-500/25 animate-pulse">
-                        <FaShieldAlt className="text-2xl" />
+                    <div className="w-16 h-16 rounded-[22px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center animate-pulse">
+                        <ShieldCheck className="w-7 h-7" />
                     </div>
-                    <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 animate-pulse">
+                    <p className="text-sm font-medium text-md-on-surface-variant animate-pulse">
                         Yönetici oturumu kontrol ediliyor...
                     </p>
                 </div>
@@ -389,31 +444,31 @@ function AdminDashboardContent() {
     // --- Render Login Screen ---
     if (!isAuthenticated) {
         return (
-            <div className="min-h-screen flex items-center justify-center p-4 bg-[#fafafa] dark:bg-black relative overflow-hidden">
-                {/* Background Blobs */}
-                <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-violet-500/10 blur-[100px]" />
-                <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-fuchsia-500/10 blur-[100px]" />
+            <div className="min-h-screen flex items-center justify-center p-4 bg-md-surface text-md-on-surface relative overflow-hidden">
+                {/* Subtle M3 Tonal Blobs */}
+                <div className="absolute top-[-20%] right-[-10%] w-[560px] h-[560px] rounded-full bg-md-primary-container/35 blur-[110px]" />
+                <div className="absolute bottom-[-20%] left-[-10%] w-[560px] h-[560px] rounded-full bg-md-tertiary-container/35 blur-[110px]" />
 
-                <div className="w-full max-w-md bg-white/70 dark:bg-zinc-900/70 backdrop-blur-2xl p-8 md:p-10 rounded-3xl border border-white/60 dark:border-zinc-800 shadow-2xl flex flex-col items-center gap-6 relative z-10">
-                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-xl shadow-violet-500/25">
-                        <FaShieldAlt className="text-3xl" />
+                <div className="w-full max-w-md bg-md-surface-container p-8 sm:p-10 rounded-[32px] flex flex-col items-center gap-6 relative z-10">
+                    <div className="w-18 h-18 rounded-[22px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
+                        <ShieldCheck className="w-8 h-8" />
                     </div>
 
                     <div className="text-center">
-                        <h1 className="text-2xl font-black text-gray-900 dark:text-white tracking-tight mb-2">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-md-on-surface tracking-tight mb-2">
                             Yönetim Paneli
                         </h1>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                        <p className="text-md-on-surface-variant text-sm leading-relaxed">
                             Panele erişmek için yetkili Google hesabınız ile oturum açın.
                         </p>
                     </div>
 
-                    <div className="w-full space-y-4">
+                    <div className="w-full space-y-3">
                         <button
                             type="button"
                             onClick={handleGoogleLogin}
                             disabled={isLoading}
-                            className="w-full py-4 px-6 bg-white dark:bg-zinc-800/90 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-zinc-700/80 rounded-2xl font-bold text-base hover:bg-gray-50 dark:hover:bg-zinc-700 active:scale-[0.98] transition-all disabled:opacity-50 shadow-md hover:shadow-lg flex items-center justify-center gap-3 cursor-pointer group"
+                            className="w-full h-13 px-6 rounded-full bg-md-surface-container-highest hover:bg-md-secondary-container text-md-on-surface hover:text-md-on-secondary-container font-bold text-sm sm:text-base m3-shape-transition active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3 cursor-pointer group"
                         >
                             <FcGoogle className="text-2xl group-hover:scale-110 transition-transform shrink-0" />
                             <span>{isLoading ? "Yönlendiriliyor..." : "Google ile Giriş Yap"}</span>
@@ -421,14 +476,23 @@ function AdminDashboardContent() {
                     </div>
 
                     {errorMessage && (
-                        <div className="w-full py-3 px-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 text-sm font-medium rounded-xl text-center">
+                        <div className="w-full py-3 px-4 bg-md-error-container text-md-on-error-container text-sm font-medium rounded-[16px] text-center">
                             {errorMessage}
                         </div>
                     )}
 
-                    <div className="text-[11px] text-gray-400 dark:text-gray-500 text-center flex items-center gap-1.5">
-                        <FaLock className="text-[10px]" />
-                        <span>Yalnızca yetkilendirilmiş Google hesapları erişebilir.</span>
+                    <div className="w-full pt-2 flex items-center justify-between text-xs text-md-on-surface-variant">
+                        <span className="inline-flex items-center gap-1.5">
+                            <Lock className="w-3.5 h-3.5" />
+                            <span>Yalnızca yetkili hesaplar</span>
+                        </span>
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-1 font-medium text-md-primary hover:underline"
+                        >
+                            <span>Siteye dön</span>
+                            <ExternalLink className="w-3 h-3" />
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -438,31 +502,32 @@ function AdminDashboardContent() {
     const currentModule = MODULES.find((m) => m.id === activeTab) || MODULES[0];
     const ActiveComponent = currentModule.component;
 
-    // --- Render Modern Dashboard Layout with Sidebar ---
+    // --- Render M3 Expressive Dashboard Layout ---
     return (
-        <div className="min-h-screen bg-[#fafafa] dark:bg-black font-sans text-gray-900 dark:text-gray-100 flex flex-col md:flex-row antialiased">
-            
-            {/* Desktop Left Sidebar */}
+        <div className="min-h-screen bg-md-surface font-sans text-md-on-surface flex flex-col md:flex-row antialiased">
+            {/* Desktop Left Navigation Drawer / Rail */}
             <aside
-                className={`hidden md:flex flex-col justify-between sticky top-0 h-screen transition-all duration-300 ease-in-out z-30 border-r border-gray-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-2xl ${
-                    isSidebarCollapsed ? "w-20" : "w-64"
+                className={`hidden md:flex flex-col justify-between sticky top-0 h-screen transition-all duration-300 ease-in-out z-30 bg-md-surface-container-low ${
+                    isSidebarCollapsed ? "w-[88px]" : "w-64"
                 }`}
             >
                 {/* Sidebar Header */}
                 <div>
-                    <div className="p-5 flex items-center justify-between border-b border-gray-100 dark:border-zinc-800/80">
+                    <div className={`p-4 flex items-center ${isSidebarCollapsed ? "justify-center flex-col gap-3" : "justify-between"} border-b border-md-outline-variant/30`}>
                         <div className="flex items-center gap-3 overflow-hidden">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-bold shrink-0 shadow-md shadow-violet-500/20">
-                                <FaShieldAlt className="text-lg" />
+                            <div className="w-11 h-11 rounded-[16px] hover:rounded-full m3-shape-transition bg-md-primary-container text-md-on-primary-container flex items-center justify-center font-bold shrink-0">
+                                KK
                             </div>
                             {!isSidebarCollapsed && (
                                 <div className="truncate">
-                                    <h2 className="text-sm font-black tracking-tight text-gray-900 dark:text-white leading-tight">
+                                    <h2 className="text-sm font-bold tracking-tight text-md-on-surface leading-tight">
                                         Kerem KK
                                     </h2>
-                                    <div className="flex items-center gap-1.5 text-[11px] text-gray-500">
+                                    <div className="flex items-center gap-1.5 text-[11px] text-md-on-surface-variant mt-0.5">
                                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                                        <span className="truncate max-w-[130px]" title={userEmail ?? undefined}>{userEmail ?? "Süper Yönetici"}</span>
+                                        <span className="truncate max-w-[130px]" title={userEmail ?? undefined}>
+                                            {userEmail ?? "Yönetici"}
+                                        </span>
                                     </div>
                                 </div>
                             )}
@@ -470,18 +535,19 @@ function AdminDashboardContent() {
 
                         {/* Collapse Toggle Button */}
                         <button
+                            type="button"
                             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                            className="p-2 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800/80 transition-colors"
+                            className="w-8 h-8 rounded-full text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high flex items-center justify-center transition-colors cursor-pointer shrink-0"
                             title={isSidebarCollapsed ? "Genişlet" : "Daralt"}
                         >
-                            {isSidebarCollapsed ? <FaChevronRight className="text-xs" /> : <FaChevronLeft className="text-xs" />}
+                            {isSidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
                         </button>
                     </div>
 
                     {/* Navigation Items */}
                     <nav className="p-3 space-y-1">
                         {!isSidebarCollapsed && (
-                            <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-md-on-surface-variant">
                                 Modüller
                             </div>
                         )}
@@ -491,19 +557,17 @@ function AdminDashboardContent() {
                             return (
                                 <button
                                     key={module.id}
+                                    type="button"
                                     onClick={() => handleTabChange(module.id)}
                                     title={isSidebarCollapsed ? module.label : undefined}
-                                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all relative group cursor-pointer ${
+                                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm m3-shape-transition group cursor-pointer ${
                                         isActive
-                                            ? "bg-violet-600/10 text-violet-600 dark:text-violet-400 font-bold"
-                                            : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/60 dark:hover:bg-zinc-900/60"
-                                    } ${isSidebarCollapsed ? "justify-center" : ""}`}
+                                            ? "bg-md-secondary-container text-md-on-secondary-container font-bold"
+                                            : "text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high font-medium"
+                                    } ${isSidebarCollapsed ? "justify-center px-0" : ""}`}
                                 >
-                                    <Icon className={`text-base shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
+                                    <Icon className={`w-[18px] h-[18px] shrink-0 transition-transform ${isActive ? "scale-105" : "group-hover:scale-105"}`} />
                                     {!isSidebarCollapsed && <span className="truncate">{module.label}</span>}
-                                    {isActive && (
-                                        <span className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-violet-600 rounded-l-full" />
-                                    )}
                                 </button>
                             );
                         })}
@@ -511,56 +575,151 @@ function AdminDashboardContent() {
                 </div>
 
                 {/* Sidebar Footer */}
-                <div className="p-3 border-t border-gray-100 dark:border-zinc-800/80 space-y-1">
+                <div className="p-3 border-t border-md-outline-variant/30 space-y-1.5 relative">
+                    {/* Theme & Seed Controls */}
+                    <div className={`flex items-center gap-1.5 ${isSidebarCollapsed ? "flex-col" : "px-1 pb-1"}`}>
+                        <button
+                            type="button"
+                            onClick={() => setPaletteOpen((prev) => !prev)}
+                            title="Material You renk paleti"
+                            aria-label="Renk paleti"
+                            className="w-9 h-9 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                            <Palette className="w-4 h-4" />
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            title="Açık / Koyu tema"
+                            aria-label="Temayı değiştir"
+                            className="w-9 h-9 rounded-full bg-md-surface-container hover:bg-md-surface-container-highest text-md-on-surface flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                            {mounted && resolvedTheme === "dark" ? (
+                                <Sun className="w-4 h-4" />
+                            ) : (
+                                <Moon className="w-4 h-4" />
+                            )}
+                        </button>
+                    </div>
+
+                    {paletteOpen && (
+                        <div className="absolute left-full ml-2 bottom-24 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg z-50">
+                            {SEEDS.map((s) => (
+                                <button
+                                    key={s.id}
+                                    type="button"
+                                    onClick={() => applySeed(s.id)}
+                                    title={s.label}
+                                    aria-label={s.label}
+                                    className={`w-7 h-7 rounded-full cursor-pointer transition-transform hover:scale-110 ${
+                                        seed === s.id
+                                            ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
+                                            : ""
+                                    }`}
+                                    style={{ backgroundColor: s.swatch }}
+                                />
+                            ))}
+                        </div>
+                    )}
+
                     <a
                         href="/"
                         target="_blank"
                         rel="noreferrer"
-                        title={isSidebarCollapsed ? "Web Sitesine Git" : undefined}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/60 dark:hover:bg-zinc-900/60 transition-all ${
-                            isSidebarCollapsed ? "justify-center" : ""
+                        title={isSidebarCollapsed ? "Siteyi Aç" : undefined}
+                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high transition-colors ${
+                            isSidebarCollapsed ? "justify-center px-0" : ""
                         }`}
                     >
-                        <FaExternalLinkAlt className="text-xs shrink-0" />
+                        <ExternalLink className="w-4 h-4 shrink-0" />
                         {!isSidebarCollapsed && <span>Siteyi Aç</span>}
                     </a>
 
                     <button
+                        type="button"
                         onClick={handleLogout}
                         title={isSidebarCollapsed ? "Çıkış Yap" : undefined}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all cursor-pointer ${
-                            isSidebarCollapsed ? "justify-center" : ""
+                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium text-md-error hover:bg-md-error-container/50 transition-colors cursor-pointer ${
+                            isSidebarCollapsed ? "justify-center px-0" : ""
                         }`}
                     >
-                        <FaSignOutAlt className="text-sm shrink-0" />
+                        <LogOut className="w-4 h-4 shrink-0" />
                         {!isSidebarCollapsed && <span>Çıkış Yap</span>}
                     </button>
                 </div>
             </aside>
 
             {/* Mobile Header Bar */}
-            <div className="md:hidden sticky top-0 z-40 flex items-center justify-between p-4 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl border-b border-gray-200 dark:border-zinc-800">
+            <header className="md:hidden sticky top-0 z-40 h-16 px-4 flex items-center justify-between bg-md-surface/95 backdrop-blur-sm border-b border-md-outline-variant/30">
                 <div className="flex items-center gap-3">
                     <button
+                        type="button"
                         onClick={() => setIsMobileMenuOpen(true)}
-                        className="p-2 rounded-xl bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300"
+                        className="w-10 h-10 rounded-full bg-md-surface-container text-md-on-surface flex items-center justify-center cursor-pointer"
+                        aria-label="Menüyü aç"
                     >
-                        <FaBars className="text-lg" />
+                        <Menu className="w-5 h-5" />
                     </button>
                     <div className="flex items-center gap-2">
-                        <currentModule.icon className="text-violet-500" />
-                        <span className="font-bold text-sm">{currentModule.label}</span>
+                        <currentModule.icon className="w-4 h-4 text-md-primary" />
+                        <span className="font-bold text-sm text-md-on-surface">{currentModule.label}</span>
                     </div>
                 </div>
 
-                <button
-                    onClick={handleLogout}
-                    className="p-2 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30"
-                    title="Çıkış"
-                >
-                    <FaSignOutAlt />
-                </button>
-            </div>
+                <div className="relative flex items-center gap-1.5">
+                    <button
+                        type="button"
+                        onClick={() => setPaletteOpen((prev) => !prev)}
+                        aria-label="Renk paleti"
+                        className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center cursor-pointer"
+                    >
+                        <Palette className="w-4 h-4" />
+                    </button>
+
+                    {paletteOpen && (
+                        <div className="absolute right-0 top-12 p-2.5 rounded-[20px] bg-md-surface-container-high flex items-center gap-2 shadow-lg z-50">
+                            {SEEDS.map((s) => (
+                                <button
+                                    key={s.id}
+                                    type="button"
+                                    onClick={() => applySeed(s.id)}
+                                    title={s.label}
+                                    aria-label={s.label}
+                                    className={`w-7 h-7 rounded-full cursor-pointer ${
+                                        seed === s.id
+                                            ? "ring-2 ring-md-on-surface ring-offset-2 ring-offset-md-surface-container-high"
+                                            : ""
+                                    }`}
+                                    style={{ backgroundColor: s.swatch }}
+                                />
+                            ))}
+                        </div>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        aria-label="Temayı değiştir"
+                        className="w-9 h-9 rounded-full bg-md-surface-container text-md-on-surface inline-flex items-center justify-center cursor-pointer"
+                    >
+                        {mounted && resolvedTheme === "dark" ? (
+                            <Sun className="w-4 h-4" />
+                        ) : (
+                            <Moon className="w-4 h-4" />
+                        )}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-9 h-9 rounded-full text-md-error hover:bg-md-error-container/50 inline-flex items-center justify-center cursor-pointer"
+                        title="Çıkış"
+                    >
+                        <LogOut className="w-4 h-4" />
+                    </button>
+                </div>
+            </header>
 
             {/* Mobile Drawer Overlay */}
             {isMobileMenuOpen && (
@@ -568,27 +727,30 @@ function AdminDashboardContent() {
                     {/* Backdrop */}
                     <div
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+                        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
                     />
 
                     {/* Drawer Content */}
-                    <div className="relative w-72 max-w-[80vw] bg-white dark:bg-zinc-950 h-full p-4 flex flex-col justify-between z-10 shadow-2xl">
+                    <div className="relative w-72 max-w-[82vw] bg-md-surface-container-low h-full p-4 rounded-r-[28px] flex flex-col justify-between z-10 shadow-2xl">
                         <div>
-                            <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-zinc-800 mb-4">
+                            <div className="flex items-center justify-between pb-4 border-b border-md-outline-variant/30 mb-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-bold">
-                                        <FaShieldAlt />
+                                    <div className="w-10 h-10 rounded-[14px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center font-bold">
+                                        KK
                                     </div>
                                     <div>
-                                        <div className="text-sm font-bold">Kerem KK</div>
-                                        <div className="text-xs text-emerald-500 font-semibold truncate max-w-[150px]" title={userEmail ?? undefined}>{userEmail ?? "Oturum Açık"}</div>
+                                        <div className="text-sm font-bold text-md-on-surface">Kerem KK</div>
+                                        <div className="text-xs text-md-on-surface-variant truncate max-w-[150px]" title={userEmail ?? undefined}>
+                                            {userEmail ?? "Oturum Açık"}
+                                        </div>
                                     </div>
                                 </div>
                                 <button
+                                    type="button"
                                     onClick={() => setIsMobileMenuOpen(false)}
-                                    className="p-2 rounded-lg text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-800"
+                                    className="w-9 h-9 rounded-full text-md-on-surface-variant hover:bg-md-surface-container-high flex items-center justify-center"
                                 >
-                                    <FaTimes />
+                                    <X className="w-4 h-4" />
                                 </button>
                             </div>
 
@@ -599,17 +761,18 @@ function AdminDashboardContent() {
                                     return (
                                         <button
                                             key={module.id}
+                                            type="button"
                                             onClick={() => {
                                                 handleTabChange(module.id);
                                                 setIsMobileMenuOpen(false);
                                             }}
-                                            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                                            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm transition-colors ${
                                                 isActive
-                                                    ? "bg-violet-600/10 text-violet-600 dark:text-violet-400 font-bold"
-                                                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-900"
+                                                    ? "bg-md-secondary-container text-md-on-secondary-container font-bold"
+                                                    : "text-md-on-surface-variant hover:bg-md-surface-container-high font-medium"
                                             }`}
                                         >
-                                            <Icon className="text-base shrink-0" />
+                                            <Icon className="w-[18px] h-[18px] shrink-0" />
                                             <span>{module.label}</span>
                                         </button>
                                     );
@@ -617,21 +780,22 @@ function AdminDashboardContent() {
                             </nav>
                         </div>
 
-                        <div className="pt-4 border-t border-gray-100 dark:border-zinc-800 space-y-1">
+                        <div className="pt-4 border-t border-md-outline-variant/30 space-y-1">
                             <a
                                 href="/"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-500"
+                                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium text-md-on-surface-variant hover:bg-md-surface-container-high"
                             >
-                                <FaExternalLinkAlt className="text-xs shrink-0" />
+                                <ExternalLink className="w-4 h-4 shrink-0" />
                                 <span>Siteyi Aç</span>
                             </a>
                             <button
+                                type="button"
                                 onClick={handleLogout}
-                                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-red-500"
+                                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium text-md-error hover:bg-md-error-container/50"
                             >
-                                <FaSignOutAlt className="text-sm shrink-0" />
+                                <LogOut className="w-4 h-4 shrink-0" />
                                 <span>Çıkış Yap</span>
                             </button>
                         </div>
@@ -641,21 +805,22 @@ function AdminDashboardContent() {
 
             {/* Main Content Area */}
             <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-                {/* Desktop Top Navbar Bar */}
-                <div className="hidden md:flex justify-between items-center px-8 py-4 bg-white/40 dark:bg-zinc-950/40 backdrop-blur-xl border-b border-gray-200/60 dark:border-zinc-800/60 sticky top-0 z-20">
+                {/* Desktop Top App Bar */}
+                <div className="hidden md:flex justify-between items-center px-8 py-4 bg-md-surface/90 backdrop-blur-md border-b border-md-outline-variant/30 sticky top-0 z-20">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-violet-600/10 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center text-sm font-bold">
-                            <currentModule.icon />
+                        <div className="w-9 h-9 rounded-[12px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
+                            <currentModule.icon className="w-[18px] h-[18px]" />
                         </div>
-                        <div>
-                            <span className="text-xs text-gray-400">Yönetim Paneli /</span>{" "}
-                            <span className="text-sm font-bold text-gray-900 dark:text-white">{currentModule.label}</span>
+                        <div className="flex items-center gap-1.5 text-sm">
+                            <span className="text-md-on-surface-variant">Yönetim Paneli</span>
+                            <span className="text-md-outline">/</span>
+                            <span className="font-bold text-md-on-surface">{currentModule.label}</span>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs text-gray-500">
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5 border border-emerald-500/20">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <div className="flex items-center gap-3 text-xs">
+                        <span className="px-3 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container font-bold inline-flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                             Canlı Bağlantı
                         </span>
                     </div>
@@ -678,14 +843,14 @@ function AdminDashboardContent() {
 // Global page loading fallback for Next.js Suspense boundary
 function AdminPageLoadingFallback() {
     return (
-        <div className="min-h-screen flex items-center justify-center p-4 bg-[#fafafa] dark:bg-black relative overflow-hidden">
-            <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-violet-500/10 blur-[100px]" />
-            <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-fuchsia-500/10 blur-[100px]" />
+        <div className="min-h-screen flex items-center justify-center p-4 bg-md-surface text-md-on-surface relative overflow-hidden">
+            <div className="absolute top-[-20%] right-[-10%] w-[520px] h-[520px] rounded-full bg-md-primary-container/35 blur-[110px]" />
+            <div className="absolute bottom-[-20%] left-[-10%] w-[520px] h-[520px] rounded-full bg-md-tertiary-container/35 blur-[110px]" />
             <div className="flex flex-col items-center gap-4 relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-xl shadow-violet-500/25 animate-pulse">
-                    <FaShieldAlt className="text-2xl" />
+                <div className="w-16 h-16 rounded-[22px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center animate-pulse">
+                    <ShieldCheck className="w-7 h-7" />
                 </div>
-                <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 animate-pulse">
+                <p className="text-sm font-medium text-md-on-surface-variant animate-pulse">
                     Yönetici paneli yükleniyor...
                 </p>
             </div>
