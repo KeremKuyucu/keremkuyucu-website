@@ -59,7 +59,7 @@ const FooterComponent: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <a
-            href="https://github.com/KeremKuyucu/keremkuyucu-website"
+            href="https://github.com/KeremKuyucu/kuyucu.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-surface-container-high hover:bg-md-surface-container-highest text-md-on-surface text-xs sm:text-sm font-medium transition-colors"

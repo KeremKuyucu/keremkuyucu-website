@@ -1,4 +1,4 @@
-# keremkuyucu-website
+# kuyucu.dev
 
 Personal portfolio website, shared authentication portal, and personal admin dashboard for **Kerem Kuyucu** ([kuyucu.dev](https://kuyucu.dev)).
 
@@ -46,8 +46,8 @@ Built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and Supa
 1. Clone the repository and install dependencies:
 
    ```bash
-   git clone https://github.com/KeremKuyucu/keremkuyucu-website.git
-   cd keremkuyucu-website
+   git clone https://github.com/KeremKuyucu/kuyucu.dev.git
+   cd kuyucu.dev
    npm install
    ```
 
